@@ -1,0 +1,1303 @@
+{
+ "generatedBy": "art/tools/generate.mjs",
+ "license": "Original work created for Mavrillion; see art/LICENSE-ART.md",
+ "pixelScale": "1 art px = 1 virtual px; scene height 180 virtual px",
+ "assets": [
+  {
+   "name": "player_side_0",
+   "file": "vehicles/player_side_0.png",
+   "w": 56,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player driving right, wheel frame 0"
+  },
+  {
+   "name": "player_side_1",
+   "file": "vehicles/player_side_1.png",
+   "w": 56,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player driving right, wheel frame 1"
+  },
+  {
+   "name": "player_side_2",
+   "file": "vehicles/player_side_2.png",
+   "w": 56,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player driving right, wheel frame 2"
+  },
+  {
+   "name": "player_side_3",
+   "file": "vehicles/player_side_3.png",
+   "w": 56,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player driving right, wheel frame 3"
+  },
+  {
+   "name": "player_side_brake",
+   "file": "vehicles/player_side_brake.png",
+   "w": 56,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player braking / stopping"
+  },
+  {
+   "name": "player_turn",
+   "file": "vehicles/player_turn.png",
+   "w": 58,
+   "h": 28,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player mid-turn into a stall (45 degrees)"
+  },
+  {
+   "name": "player_turn_brake",
+   "file": "vehicles/player_turn_brake.png",
+   "w": 58,
+   "h": 28,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Mid-turn with brake lights"
+  },
+  {
+   "name": "player_rear",
+   "file": "vehicles/player_rear.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player parked (nose-in)"
+  },
+  {
+   "name": "player_rear_brake",
+   "file": "vehicles/player_rear_brake.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Player settling into stall"
+  },
+  {
+   "name": "car_shadow_side",
+   "file": "vehicles/car_shadow_side.png",
+   "w": 54,
+   "h": 5,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "inAtlas": true,
+   "usage": "Ground shadow under side-view car"
+  },
+  {
+   "name": "car_shadow_rear",
+   "file": "vehicles/car_shadow_rear.png",
+   "w": 26,
+   "h": 4,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "inAtlas": true,
+   "usage": "Ground shadow under rear-view car"
+  },
+  {
+   "name": "wheel_0",
+   "file": "vehicles/wheel_0.png",
+   "w": 9,
+   "h": 9,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "inAtlas": true,
+   "usage": "Standalone wheel frame (if wheels are animated separately)"
+  },
+  {
+   "name": "wheel_1",
+   "file": "vehicles/wheel_1.png",
+   "w": 9,
+   "h": 9,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "inAtlas": true,
+   "usage": "Standalone wheel frame (if wheels are animated separately)"
+  },
+  {
+   "name": "wheel_2",
+   "file": "vehicles/wheel_2.png",
+   "w": 9,
+   "h": 9,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "inAtlas": true,
+   "usage": "Standalone wheel frame (if wheels are animated separately)"
+  },
+  {
+   "name": "wheel_3",
+   "file": "vehicles/wheel_3.png",
+   "w": 9,
+   "h": 9,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "inAtlas": true,
+   "usage": "Standalone wheel frame (if wheels are animated separately)"
+  },
+  {
+   "name": "car_rear_sedan_red",
+   "file": "vehicles/parked/car_rear_sedan_red.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked red sedan"
+  },
+  {
+   "name": "car_rear_sedan_blue",
+   "file": "vehicles/parked/car_rear_sedan_blue.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked blue sedan"
+  },
+  {
+   "name": "car_rear_sedan_silver",
+   "file": "vehicles/parked/car_rear_sedan_silver.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked silver sedan"
+  },
+  {
+   "name": "car_rear_sedan_white",
+   "file": "vehicles/parked/car_rear_sedan_white.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked white sedan"
+  },
+  {
+   "name": "car_rear_sedan_black",
+   "file": "vehicles/parked/car_rear_sedan_black.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked black sedan"
+  },
+  {
+   "name": "car_rear_sedan_green",
+   "file": "vehicles/parked/car_rear_sedan_green.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked green sedan"
+  },
+  {
+   "name": "car_rear_sedan_yellow",
+   "file": "vehicles/parked/car_rear_sedan_yellow.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked yellow sedan"
+  },
+  {
+   "name": "car_rear_sedan_teal",
+   "file": "vehicles/parked/car_rear_sedan_teal.png",
+   "w": 24,
+   "h": 17,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked teal sedan"
+  },
+  {
+   "name": "car_rear_hatch_red",
+   "file": "vehicles/parked/car_rear_hatch_red.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked red hatch"
+  },
+  {
+   "name": "car_rear_hatch_blue",
+   "file": "vehicles/parked/car_rear_hatch_blue.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked blue hatch"
+  },
+  {
+   "name": "car_rear_hatch_silver",
+   "file": "vehicles/parked/car_rear_hatch_silver.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked silver hatch"
+  },
+  {
+   "name": "car_rear_hatch_white",
+   "file": "vehicles/parked/car_rear_hatch_white.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked white hatch"
+  },
+  {
+   "name": "car_rear_hatch_black",
+   "file": "vehicles/parked/car_rear_hatch_black.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked black hatch"
+  },
+  {
+   "name": "car_rear_hatch_green",
+   "file": "vehicles/parked/car_rear_hatch_green.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked green hatch"
+  },
+  {
+   "name": "car_rear_hatch_yellow",
+   "file": "vehicles/parked/car_rear_hatch_yellow.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked yellow hatch"
+  },
+  {
+   "name": "car_rear_hatch_teal",
+   "file": "vehicles/parked/car_rear_hatch_teal.png",
+   "w": 23,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked teal hatch"
+  },
+  {
+   "name": "car_rear_suv_red",
+   "file": "vehicles/parked/car_rear_suv_red.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked red suv"
+  },
+  {
+   "name": "car_rear_suv_blue",
+   "file": "vehicles/parked/car_rear_suv_blue.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked blue suv"
+  },
+  {
+   "name": "car_rear_suv_silver",
+   "file": "vehicles/parked/car_rear_suv_silver.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked silver suv"
+  },
+  {
+   "name": "car_rear_suv_white",
+   "file": "vehicles/parked/car_rear_suv_white.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked white suv"
+  },
+  {
+   "name": "car_rear_suv_black",
+   "file": "vehicles/parked/car_rear_suv_black.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked black suv"
+  },
+  {
+   "name": "car_rear_suv_green",
+   "file": "vehicles/parked/car_rear_suv_green.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked green suv"
+  },
+  {
+   "name": "car_rear_suv_yellow",
+   "file": "vehicles/parked/car_rear_suv_yellow.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked yellow suv"
+  },
+  {
+   "name": "car_rear_suv_teal",
+   "file": "vehicles/parked/car_rear_suv_teal.png",
+   "w": 26,
+   "h": 21,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked teal suv"
+  },
+  {
+   "name": "car_rear_pickup_red",
+   "file": "vehicles/parked/car_rear_pickup_red.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked red pickup"
+  },
+  {
+   "name": "car_rear_pickup_blue",
+   "file": "vehicles/parked/car_rear_pickup_blue.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked blue pickup"
+  },
+  {
+   "name": "car_rear_pickup_silver",
+   "file": "vehicles/parked/car_rear_pickup_silver.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked silver pickup"
+  },
+  {
+   "name": "car_rear_pickup_white",
+   "file": "vehicles/parked/car_rear_pickup_white.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked white pickup"
+  },
+  {
+   "name": "car_rear_pickup_black",
+   "file": "vehicles/parked/car_rear_pickup_black.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked black pickup"
+  },
+  {
+   "name": "car_rear_pickup_green",
+   "file": "vehicles/parked/car_rear_pickup_green.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked green pickup"
+  },
+  {
+   "name": "car_rear_pickup_yellow",
+   "file": "vehicles/parked/car_rear_pickup_yellow.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked yellow pickup"
+  },
+  {
+   "name": "car_rear_pickup_teal",
+   "file": "vehicles/parked/car_rear_pickup_teal.png",
+   "w": 26,
+   "h": 22,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked teal pickup"
+  },
+  {
+   "name": "car_rear_van_red",
+   "file": "vehicles/parked/car_rear_van_red.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked red van"
+  },
+  {
+   "name": "car_rear_van_blue",
+   "file": "vehicles/parked/car_rear_van_blue.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked blue van"
+  },
+  {
+   "name": "car_rear_van_silver",
+   "file": "vehicles/parked/car_rear_van_silver.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked silver van"
+  },
+  {
+   "name": "car_rear_van_white",
+   "file": "vehicles/parked/car_rear_van_white.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked white van"
+  },
+  {
+   "name": "car_rear_van_black",
+   "file": "vehicles/parked/car_rear_van_black.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked black van"
+  },
+  {
+   "name": "car_rear_van_green",
+   "file": "vehicles/parked/car_rear_van_green.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked green van"
+  },
+  {
+   "name": "car_rear_van_yellow",
+   "file": "vehicles/parked/car_rear_van_yellow.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked yellow van"
+  },
+  {
+   "name": "car_rear_van_teal",
+   "file": "vehicles/parked/car_rear_van_teal.png",
+   "w": 26,
+   "h": 24,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parked teal van"
+  },
+  {
+   "name": "seir",
+   "file": "buildings/seir.png",
+   "w": 208,
+   "h": 86,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "SEIR-inspired landmark (mid layer)"
+  },
+  {
+   "name": "brick_hall",
+   "file": "buildings/brick_hall.png",
+   "w": 148,
+   "h": 66,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Brick academic hall (mid layer)"
+  },
+  {
+   "name": "garage",
+   "file": "buildings/garage.png",
+   "w": 164,
+   "h": 62,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parking garage near entrance (mid layer)"
+  },
+  {
+   "name": "lab_block",
+   "file": "buildings/lab_block.png",
+   "w": 120,
+   "h": 58,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Glass/concrete teaching lab (mid layer)"
+  },
+  {
+   "name": "bridge",
+   "file": "buildings/bridge.png",
+   "w": 200,
+   "h": 40,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Interpretive Mitchell Street bridge (mid layer)"
+  },
+  {
+   "name": "far_campus",
+   "file": "buildings/far_campus.png",
+   "w": 384,
+   "h": 46,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Distant skyline strip, repeat horizontally (far layer)"
+  },
+  {
+   "name": "tree_live_oak",
+   "file": "vegetation/tree_live_oak.png",
+   "w": 72,
+   "h": 50,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Live oak"
+  },
+  {
+   "name": "tree_elm",
+   "file": "vegetation/tree_elm.png",
+   "w": 44,
+   "h": 60,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Cedar elm"
+  },
+  {
+   "name": "tree_crape",
+   "file": "vegetation/tree_crape.png",
+   "w": 30,
+   "h": 34,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Crape myrtle"
+  },
+  {
+   "name": "shrub",
+   "file": "vegetation/shrub.png",
+   "w": 24,
+   "h": 12,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Low shrub (foreground)"
+  },
+  {
+   "name": "lamp_post",
+   "file": "props/lamp_post.png",
+   "w": 16,
+   "h": 60,
+   "anchor": {
+    "x": 0.4375,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Lot lamp post with banner"
+  },
+  {
+   "name": "sign_lot49",
+   "file": "props/sign_lot49.png",
+   "w": 60,
+   "h": 38,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Lot 49 entrance monument"
+  },
+  {
+   "name": "sign_p",
+   "file": "props/sign_p.png",
+   "w": 14,
+   "h": 32,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Parking 'P' sign"
+  },
+  {
+   "name": "sign_student",
+   "file": "props/sign_student.png",
+   "w": 33,
+   "h": 36,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Student parking sign"
+  },
+  {
+   "name": "sign_accessible",
+   "file": "props/sign_accessible.png",
+   "w": 14,
+   "h": 32,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Accessible stall sign (no gameplay meaning)"
+  },
+  {
+   "name": "wheel_stop",
+   "file": "props/wheel_stop.png",
+   "w": 22,
+   "h": 4,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Concrete wheel stop at stall head"
+  },
+  {
+   "name": "trash_can",
+   "file": "props/trash_can.png",
+   "w": 8,
+   "h": 12,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Trash can"
+  },
+  {
+   "name": "student_0_0",
+   "file": "props/student_0_0.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 0, walk frame 0"
+  },
+  {
+   "name": "student_0_1",
+   "file": "props/student_0_1.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 0, walk frame 1"
+  },
+  {
+   "name": "student_1_0",
+   "file": "props/student_1_0.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 1, walk frame 0"
+  },
+  {
+   "name": "student_1_1",
+   "file": "props/student_1_1.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 1, walk frame 1"
+  },
+  {
+   "name": "student_2_0",
+   "file": "props/student_2_0.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 2, walk frame 0"
+  },
+  {
+   "name": "student_2_1",
+   "file": "props/student_2_1.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 2, walk frame 1"
+  },
+  {
+   "name": "student_3_0",
+   "file": "props/student_3_0.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 3, walk frame 0"
+  },
+  {
+   "name": "student_3_1",
+   "file": "props/student_3_1.png",
+   "w": 9,
+   "h": 18,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Pedestrian 3, walk frame 1"
+  },
+  {
+   "name": "sky_gradient",
+   "file": "sky/sky_gradient.png",
+   "w": 16,
+   "h": 100,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Dithered sky, stretch horizontally (TilingSprite)"
+  },
+  {
+   "name": "sun",
+   "file": "sky/sun.png",
+   "w": 28,
+   "h": 28,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "inAtlas": true,
+   "usage": "Sun (screen-fixed, upper left)"
+  },
+  {
+   "name": "cloud_l",
+   "file": "sky/cloud_l.png",
+   "w": 64,
+   "h": 20,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Large cloud"
+  },
+  {
+   "name": "cloud_m",
+   "file": "sky/cloud_m.png",
+   "w": 44,
+   "h": 15,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Medium cloud"
+  },
+  {
+   "name": "cloud_s",
+   "file": "sky/cloud_s.png",
+   "w": 28,
+   "h": 10,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "inAtlas": true,
+   "usage": "Small cloud"
+  },
+  {
+   "name": "asphalt_0",
+   "file": "tiles/asphalt_0.png",
+   "w": 16,
+   "h": 16,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Asphalt variant 0"
+  },
+  {
+   "name": "asphalt_1",
+   "file": "tiles/asphalt_1.png",
+   "w": 16,
+   "h": 16,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Asphalt variant 1"
+  },
+  {
+   "name": "asphalt_2",
+   "file": "tiles/asphalt_2.png",
+   "w": 16,
+   "h": 16,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Asphalt variant 2"
+  },
+  {
+   "name": "stall_line",
+   "file": "tiles/stall_line.png",
+   "w": 16,
+   "h": 16,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Asphalt with stall line on the left edge"
+  },
+  {
+   "name": "aisle_arrow",
+   "file": "tiles/aisle_arrow.png",
+   "w": 32,
+   "h": 16,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Painted direction arrow (32x16)"
+  },
+  {
+   "name": "access_hatch",
+   "file": "tiles/access_hatch.png",
+   "w": 16,
+   "h": 16,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Blue hatching for accessible stall aisle"
+  },
+  {
+   "name": "sidewalk",
+   "file": "tiles/sidewalk.png",
+   "w": 16,
+   "h": 8,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Back sidewalk (16x8)"
+  },
+  {
+   "name": "curb_back",
+   "file": "tiles/curb_back.png",
+   "w": 16,
+   "h": 4,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Curb between sidewalk and stalls (16x4)"
+  },
+  {
+   "name": "curb_front",
+   "file": "tiles/curb_front.png",
+   "w": 16,
+   "h": 4,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Front curb (16x4)"
+  },
+  {
+   "name": "grass",
+   "file": "tiles/grass.png",
+   "w": 16,
+   "h": 8,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Grass strip (16x8)"
+  },
+  {
+   "name": "ui_title",
+   "file": "ui/ui_title.png",
+   "w": 126,
+   "h": 22,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "MAVRILLION title treatment (scale x2 or x3)"
+  },
+  {
+   "name": "ui_panel_9s",
+   "file": "ui/ui_panel_9s.png",
+   "w": 24,
+   "h": 24,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "9-slice panel, 8px borders"
+  },
+  {
+   "name": "ui_button_9s",
+   "file": "ui/ui_button_9s.png",
+   "w": 24,
+   "h": 16,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "9-slice button, 6px borders"
+  },
+  {
+   "name": "ui_badge_common",
+   "file": "ui/ui_badge_common.png",
+   "w": 55,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Rarity badge: COMMON (10)"
+  },
+  {
+   "name": "ui_badge_familiar",
+   "file": "ui/ui_badge_familiar.png",
+   "w": 55,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Rarity badge: FAMILIAR (25)"
+  },
+  {
+   "name": "ui_badge_uncommon",
+   "file": "ui/ui_badge_uncommon.png",
+   "w": 55,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Rarity badge: UNCOMMON (45)"
+  },
+  {
+   "name": "ui_badge_rare",
+   "file": "ui/ui_badge_rare.png",
+   "w": 55,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Rarity badge: RARE (70)"
+  },
+  {
+   "name": "ui_badge_exceptional",
+   "file": "ui/ui_badge_exceptional.png",
+   "w": 55,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Rarity badge: EXCEPTIONAL (90)"
+  },
+  {
+   "name": "ui_badge_mavrillion",
+   "file": "ui/ui_badge_mavrillion.png",
+   "w": 55,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Rarity badge: MAVRILLION (100)"
+  },
+  {
+   "name": "ui_icon_sound",
+   "file": "ui/ui_icon_sound.png",
+   "w": 11,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Icon: sound"
+  },
+  {
+   "name": "ui_icon_mute",
+   "file": "ui/ui_icon_mute.png",
+   "w": 11,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Icon: mute"
+  },
+  {
+   "name": "ui_icon_music",
+   "file": "ui/ui_icon_music.png",
+   "w": 11,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Icon: music"
+  },
+  {
+   "name": "ui_icon_help",
+   "file": "ui/ui_icon_help.png",
+   "w": 11,
+   "h": 11,
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "inAtlas": true,
+   "usage": "Icon: help"
+  }
+ ]
+}
