@@ -2,92 +2,157 @@
 
 import { useEffect, useRef, useState } from "react";
 import Panel, { Button } from "./Panel";
+import type { DeadlineClock } from "@/lib/client/deadline";
+import { MAX_ANSWER_LENGTH } from "@/lib/game/config";
+import type { Hint } from "@/lib/game/machine";
+import type { PublicRound } from "@/lib/game/types";
 
 interface Props {
-  prompt: string;
-  durationMs: number;
-  startedAt: number; // performance.now() at receipt
-  submitting: boolean;
-  /** Increments each time the server rejects an answer, to trigger feedback. */
-  incorrectCount: number;
+  round: PublicRound;
+  clock: DeadlineClock;
+  score: number;
+  /** True while the round is playable and the input accepts submissions. */
+  active: boolean;
+  pendingFinish: "skip" | "timeout" | null;
+  hint: Hint;
+  incorrect: number;
   onSubmit: (answer: string) => void;
   onSkip: () => void;
   onTimeUp: () => void;
 }
 
+const HINT_TEXT: Record<Hint, string> = {
+  none: "",
+  incorrect: "Not recognized. Try again.",
+  ambiguous: "That could mean more than one answer. Be more specific.",
+  network: "Connection problem. Your answer was not judged. Try again.",
+};
+
 export default function Question(p: Props) {
   const [text, setText] = useState("");
-  const [remaining, setRemaining] = useState(p.durationMs);
+  const [remaining, setRemaining] = useState(p.clock.remainingMs());
   const inputRef = useRef<HTMLInputElement>(null);
-  const timeUpRef = useRef(p.onTimeUp);
-  timeUpRef.current = p.onTimeUp;
+  const onTimeUp = useRef(p.onTimeUp);
+  onTimeUp.current = p.onTimeUp;
 
+  // Smooth display: derived from the absolute deadline on every frame.
   useEffect(() => {
-    const id = setInterval(() => {
-      const left = Math.max(0, p.durationMs - (performance.now() - p.startedAt));
-      setRemaining(left);
-      if (left <= 0) {
-        clearInterval(id);
-        timeUpRef.current();
-      }
-    }, 100);
-    return () => clearInterval(id);
-  }, [p.durationMs, p.startedAt]);
+    let raf = 0;
+    const loop = () => {
+      setRemaining(p.clock.remainingMs());
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    const vis = () => setRemaining(p.clock.remainingMs());
+    document.addEventListener("visibilitychange", vis);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", vis);
+    };
+  }, [p.clock]);
 
+  // Time-up detection uses timers (which still fire, throttled, in hidden tabs) and a
+  // visibility check; the deadline itself never moves, so hiding the tab adds no time.
   useEffect(() => {
-    if (p.incorrectCount > 0) {
-      setText("");
-      inputRef.current?.focus();
-    }
-  }, [p.incorrectCount]);
+    if (!p.active) return;
+    let id: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      clearTimeout(id);
+      const left = p.clock.remainingMs();
+      if (left <= 0) onTimeUp.current();
+      else id = setTimeout(check, Math.min(left + 30, 1000));
+    };
+    check();
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      clearTimeout(id);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [p.active, p.clock]);
 
-  const pct = (remaining / p.durationMs) * 100;
+  // Predictable focus: back in the input whenever the round is playable again.
+  useEffect(() => {
+    if (p.active) inputRef.current?.focus();
+  }, [p.active]);
+  useEffect(() => {
+    if (p.incorrect > 0) setText("");
+  }, [p.incorrect]);
+
+  const pct = Math.min(100, (remaining / p.round.durationMs) * 100);
   const seconds = Math.ceil(remaining / 1000);
+  const low = seconds <= 5;
+  const busy = !p.active;
 
   return (
-    <Panel>
+    <Panel label="Question">
       <div className="flex items-center justify-between text-xs font-bold uppercase">
-        <span>Round 1 of 1</span>
-        <span className={seconds <= 5 ? "text-red-600" : ""}>{seconds}s</span>
+        <span>
+          Round {p.round.index + 1} of {p.round.total} · {p.round.category}
+        </span>
+        <span aria-label={`Score ${p.score}`}>{p.score} pts</span>
       </div>
-      <div className="mt-1 h-3 border-2 border-slate-900 bg-slate-200">
+      <div className="mt-1 flex items-center gap-2">
         <div
-          className={`h-full ${seconds <= 5 ? "bg-red-500" : "bg-emerald-500"}`}
-          style={{ width: `${pct}%` }}
-        />
+          className="h-3 flex-1 border-2 border-slate-900 bg-slate-200"
+          role="progressbar"
+          aria-label="Time remaining"
+          aria-valuemin={0}
+          aria-valuemax={p.round.durationMs / 1000}
+          aria-valuenow={seconds}
+        >
+          <div
+            className={`h-full ${low ? "bg-red-500" : "bg-emerald-500"}`}
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <span className={`w-10 text-right text-sm font-bold ${low ? "text-red-600" : ""}`} role="timer">
+          {seconds}s
+        </span>
       </div>
-      <p className="mt-3 text-lg font-bold">{p.prompt}</p>
+      <p className="mt-2 text-lg font-bold">{p.round.prompt}</p>
       <form
-        className="mt-3 flex gap-2"
+        className="mt-2 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          if (text.trim() && !p.submitting) p.onSubmit(text.trim());
+          const v = text.trim();
+          if (v && p.active) p.onSubmit(v);
         }}
       >
         <input
-          key={p.incorrectCount}
           ref={inputRef}
-          autoFocus
+          aria-label="Your answer"
           value={text}
-          maxLength={100}
+          readOnly={busy}
+          maxLength={MAX_ANSWER_LENGTH}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type your answer"
           autoComplete="off"
           autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
           enterKeyHint="send"
           className={`min-w-0 flex-1 border-4 border-slate-900 px-2 py-2 text-base ${
-            p.incorrectCount ? "shake" : ""
+            p.hint === "incorrect" || p.hint === "ambiguous" ? "shake" : ""
           }`}
+          key={p.incorrect}
         />
-        <Button type="submit" disabled={p.submitting || !text.trim()}>
+        <Button type="submit" aria-label="Submit answer" disabled={busy || !text.trim()}>
           Go
         </Button>
       </form>
       <div className="mt-2 flex items-center justify-between text-xs">
-        <span className="text-red-700">
-          {p.incorrectCount > 0 ? "Not recognized. Try again." : "\u00a0"}
+        <span
+          role="status"
+          aria-live="polite"
+          className={p.hint === "network" ? "text-amber-800" : "text-red-700"}
+        >
+          {busy && !p.pendingFinish
+            ? "Checking…"
+            : p.pendingFinish === "timeout"
+              ? "Time's up…"
+              : HINT_TEXT[p.hint] || "\u00a0"}
         </span>
-        <button className="underline" onClick={p.onSkip}>
+        <button className="underline disabled:opacity-50" onClick={p.onSkip} disabled={busy}>
           Skip (0 pts)
         </button>
       </div>

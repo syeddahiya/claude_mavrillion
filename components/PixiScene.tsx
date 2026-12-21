@@ -6,7 +6,8 @@ import type { SceneController } from "@/lib/scene/scene";
 /**
  * Mounts the PixiJS scene once and keeps it for the whole session.
  * Game state changes never remount this component (it is rendered outside
- * any conditional UI in <Game />).
+ * any conditional UI in <Game />). Strict-Mode safe: an abort signal makes a
+ * superseded async init destroy itself instead of appending a second canvas.
  */
 export default function PixiScene({ onReady }: { onReady: (c: SceneController) => void }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -16,13 +17,14 @@ export default function PixiScene({ onReady }: { onReady: (c: SceneController) =
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
-    let cancelled = false;
+    const ctl = new AbortController();
     let controller: SceneController | null = null;
 
     // Dynamic import keeps pixi.js out of the server render.
     import("@/lib/scene/scene").then(async ({ createScene }) => {
-      const c = await createScene(host);
-      if (cancelled) {
+      const c = await createScene(host, ctl.signal);
+      if (!c) return;
+      if (ctl.signal.aborted) {
         c.destroy();
         return;
       }
@@ -31,10 +33,10 @@ export default function PixiScene({ onReady }: { onReady: (c: SceneController) =
     });
 
     return () => {
-      cancelled = true;
+      ctl.abort();
       controller?.destroy();
     };
   }, []);
 
-  return <div ref={hostRef} className="fixed inset-0 -z-0 overflow-hidden" aria-hidden />;
+  return <div ref={hostRef} id="scene-host" className="fixed inset-0 overflow-hidden" aria-hidden />;
 }

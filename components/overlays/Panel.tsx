@@ -1,9 +1,22 @@
-export default function Panel({ children }: { children: React.ReactNode }) {
+export default function Panel({
+  children,
+  scroll = false,
+  label,
+}: {
+  children: React.ReactNode;
+  scroll?: boolean;
+  label?: string;
+}) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 flex justify-center p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-      <div className="pointer-events-auto w-full max-w-md border-4 border-slate-900 bg-white/95 p-4 text-slate-900 shadow-[6px_6px_0_#0f172a]">
+    <div className="pointer-events-none fixed inset-x-0 top-0 flex justify-center p-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:p-3">
+      <section
+        aria-label={label}
+        className={`pointer-events-auto w-full max-w-md border-4 border-slate-900 bg-white/95 p-3 text-slate-900 shadow-[6px_6px_0_#0f172a] sm:p-4 ${
+          scroll ? "max-h-[calc(100dvh-1rem)] overflow-y-auto" : ""
+        }`}
+      >
         {children}
-      </div>
+      </section>
     </div>
   );
 }
