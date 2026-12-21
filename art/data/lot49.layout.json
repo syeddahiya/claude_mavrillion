@@ -1,0 +1,2105 @@
+{
+ "$schema": "./lot49.layout.schema.md",
+ "version": 1,
+ "note": "Development challenge layout. Deterministic (seeded) and committed as data; occupancy never changes per player.",
+ "world": {
+  "virtualHeight": 180,
+  "tile": 16,
+  "width": 3648,
+  "y": {
+   "skyBottom": 100,
+   "farBase": 93,
+   "midBase": 97,
+   "treelineBase": 98,
+   "sidewalkTop": 96,
+   "curbBackTop": 104,
+   "stallTop": 108,
+   "stallBottom": 140,
+   "aisleTop": 140,
+   "laneWheelY": 165,
+   "aisleBottom": 172,
+   "curbFrontTop": 172,
+   "grassTop": 176,
+   "parkedCarBottom": 137
+  },
+  "stall": {
+   "firstX": 384,
+   "width": 32,
+   "depth": 32,
+   "count": 96
+  },
+  "camera": {
+   "leadFraction": 0.35,
+   "minX": 0
+  },
+  "spawnX": 120,
+  "route": {
+   "startX": 400,
+   "endX": 3440,
+   "maxScore": 700
+  }
+ },
+ "layers": [
+  {
+   "id": "sky",
+   "parallax": 0
+  },
+  {
+   "id": "clouds",
+   "parallax": 0.05,
+   "driftPxPerSec": 3
+  },
+  {
+   "id": "far",
+   "parallax": 0.15
+  },
+  {
+   "id": "mid",
+   "parallax": 0.45
+  },
+  {
+   "id": "treeline",
+   "parallax": 0.75
+  },
+  {
+   "id": "lot",
+   "parallax": 1
+  },
+  {
+   "id": "player",
+   "parallax": 1
+  },
+  {
+   "id": "fore",
+   "parallax": 1.25
+  }
+ ],
+ "zones": [
+  {
+   "id": "crowded",
+   "scoreFrom": 0,
+   "scoreTo": 175,
+   "occupancy": 1,
+   "maxBlockedRun": 3,
+   "mood": "Packed rows near the entrance",
+   "startX": 400,
+   "endX": 1160
+  },
+  {
+   "id": "middle",
+   "scoreFrom": 175,
+   "scoreTo": 385,
+   "occupancy": 0.75,
+   "maxBlockedRun": 3,
+   "mood": "Gaps start to open up",
+   "startX": 1160,
+   "endX": 2072
+  },
+  {
+   "id": "rare",
+   "scoreFrom": 385,
+   "scoreTo": 560,
+   "occupancy": 0.35,
+   "maxBlockedRun": 2,
+   "mood": "Visibly emptier, more trees",
+   "startX": 2072,
+   "endX": 2832
+  },
+  {
+   "id": "exceptional",
+   "scoreFrom": 560,
+   "scoreTo": 665,
+   "occupancy": 0.2,
+   "maxBlockedRun": 1,
+   "mood": "Open shaded spaces",
+   "startX": 2832,
+   "endX": 3288
+  },
+  {
+   "id": "final",
+   "scoreFrom": 665,
+   "scoreTo": 700.01,
+   "occupancy": 0,
+   "maxBlockedRun": 0,
+   "mood": "Front-row spaces facing SEIR across the bridge",
+   "startX": 3288,
+   "endX": 3440
+  }
+ ],
+ "stalls": [
+  {
+   "id": "L49-001",
+   "index": 0,
+   "x": 384,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 400,
+   "orientation": "nose-north",
+   "kind": "accessible",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "yellow"
+   }
+  },
+  {
+   "id": "L49-002",
+   "index": 1,
+   "x": 416,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 432,
+   "orientation": "nose-north",
+   "kind": "accessible",
+   "zone": "crowded",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-003",
+   "index": 2,
+   "x": 448,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 464,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "green"
+   }
+  },
+  {
+   "id": "L49-004",
+   "index": 3,
+   "x": 480,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 496,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-005",
+   "index": 4,
+   "x": 512,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 528,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "suv",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-006",
+   "index": 5,
+   "x": 544,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 560,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-007",
+   "index": 6,
+   "x": 576,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 592,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-008",
+   "index": 7,
+   "x": 608,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 624,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "suv",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-009",
+   "index": 8,
+   "x": 640,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 656,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "black"
+   }
+  },
+  {
+   "id": "L49-010",
+   "index": 9,
+   "x": 672,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 688,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "red"
+   }
+  },
+  {
+   "id": "L49-011",
+   "index": 10,
+   "x": 704,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 720,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-012",
+   "index": 11,
+   "x": 736,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 752,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "red"
+   }
+  },
+  {
+   "id": "L49-013",
+   "index": 12,
+   "x": 768,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 784,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-014",
+   "index": 13,
+   "x": 800,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 816,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "teal"
+   }
+  },
+  {
+   "id": "L49-015",
+   "index": 14,
+   "x": 832,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 848,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-016",
+   "index": 15,
+   "x": 864,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 880,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-017",
+   "index": 16,
+   "x": 896,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 912,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-018",
+   "index": 17,
+   "x": 928,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 944,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "green"
+   }
+  },
+  {
+   "id": "L49-019",
+   "index": 18,
+   "x": 960,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 976,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-020",
+   "index": 19,
+   "x": 992,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1008,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "suv",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-021",
+   "index": 20,
+   "x": 1024,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1040,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-022",
+   "index": 21,
+   "x": 1056,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1072,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "teal"
+   }
+  },
+  {
+   "id": "L49-023",
+   "index": 22,
+   "x": 1088,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1104,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-024",
+   "index": 23,
+   "x": 1120,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1136,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "crowded",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-025",
+   "index": 24,
+   "x": 1152,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1168,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-026",
+   "index": 25,
+   "x": 1184,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1200,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "black"
+   }
+  },
+  {
+   "id": "L49-027",
+   "index": 26,
+   "x": 1216,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1232,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-028",
+   "index": 27,
+   "x": 1248,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1264,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "suv",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-029",
+   "index": 28,
+   "x": 1280,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1296,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-030",
+   "index": 29,
+   "x": 1312,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1328,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-031",
+   "index": 30,
+   "x": 1344,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1360,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "red"
+   }
+  },
+  {
+   "id": "L49-032",
+   "index": 31,
+   "x": 1376,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1392,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-033",
+   "index": 32,
+   "x": 1408,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1424,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "green"
+   }
+  },
+  {
+   "id": "L49-034",
+   "index": 33,
+   "x": 1440,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1456,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "teal"
+   }
+  },
+  {
+   "id": "L49-035",
+   "index": 34,
+   "x": 1472,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1488,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-036",
+   "index": 35,
+   "x": 1504,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1520,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "yellow"
+   }
+  },
+  {
+   "id": "L49-037",
+   "index": 36,
+   "x": 1536,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1552,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "blue"
+   }
+  },
+  {
+   "id": "L49-038",
+   "index": 37,
+   "x": 1568,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1584,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-039",
+   "index": 38,
+   "x": 1600,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1616,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "red"
+   }
+  },
+  {
+   "id": "L49-040",
+   "index": 39,
+   "x": 1632,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1648,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "suv",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-041",
+   "index": 40,
+   "x": 1664,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1680,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-042",
+   "index": 41,
+   "x": 1696,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1712,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-043",
+   "index": 42,
+   "x": 1728,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1744,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "black"
+   }
+  },
+  {
+   "id": "L49-044",
+   "index": 43,
+   "x": 1760,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1776,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-045",
+   "index": 44,
+   "x": 1792,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1808,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-046",
+   "index": 45,
+   "x": 1824,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1840,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "red"
+   }
+  },
+  {
+   "id": "L49-047",
+   "index": 46,
+   "x": 1856,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1872,
+   "orientation": "nose-north",
+   "kind": "accessible",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-048",
+   "index": 47,
+   "x": 1888,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1904,
+   "orientation": "nose-north",
+   "kind": "accessible",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-049",
+   "index": 48,
+   "x": 1920,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1936,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-050",
+   "index": 49,
+   "x": 1952,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 1968,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "blue"
+   }
+  },
+  {
+   "id": "L49-051",
+   "index": 50,
+   "x": 1984,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2000,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "teal"
+   }
+  },
+  {
+   "id": "L49-052",
+   "index": 51,
+   "x": 2016,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2032,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-053",
+   "index": 52,
+   "x": 2048,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2064,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "middle",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "black"
+   }
+  },
+  {
+   "id": "L49-054",
+   "index": 53,
+   "x": 2080,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2096,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-055",
+   "index": 54,
+   "x": 2112,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2128,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-056",
+   "index": 55,
+   "x": 2144,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2160,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-057",
+   "index": 56,
+   "x": 2176,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2192,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-058",
+   "index": 57,
+   "x": 2208,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2224,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-059",
+   "index": 58,
+   "x": 2240,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2256,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-060",
+   "index": 59,
+   "x": 2272,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2288,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-061",
+   "index": 60,
+   "x": 2304,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2320,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "suv",
+    "paint": "silver"
+   }
+  },
+  {
+   "id": "L49-062",
+   "index": 61,
+   "x": 2336,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2352,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-063",
+   "index": 62,
+   "x": 2368,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2384,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-064",
+   "index": 63,
+   "x": 2400,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2416,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-065",
+   "index": 64,
+   "x": 2432,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2448,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "yellow"
+   }
+  },
+  {
+   "id": "L49-066",
+   "index": 65,
+   "x": 2464,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2480,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-067",
+   "index": 66,
+   "x": 2496,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2512,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "red"
+   }
+  },
+  {
+   "id": "L49-068",
+   "index": 67,
+   "x": 2528,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2544,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-069",
+   "index": 68,
+   "x": 2560,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2576,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "yellow"
+   }
+  },
+  {
+   "id": "L49-070",
+   "index": 69,
+   "x": 2592,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2608,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-071",
+   "index": 70,
+   "x": 2624,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2640,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "pickup",
+    "paint": "teal"
+   }
+  },
+  {
+   "id": "L49-072",
+   "index": 71,
+   "x": 2656,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2672,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-073",
+   "index": 72,
+   "x": 2688,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2704,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "sedan",
+    "paint": "white"
+   }
+  },
+  {
+   "id": "L49-074",
+   "index": 73,
+   "x": 2720,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2736,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-075",
+   "index": 74,
+   "x": 2752,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2768,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "hatch",
+    "paint": "green"
+   }
+  },
+  {
+   "id": "L49-076",
+   "index": 75,
+   "x": 2784,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2800,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "rare",
+   "occupied": true,
+   "car": {
+    "model": "van",
+    "paint": "blue"
+   }
+  },
+  {
+   "id": "L49-077",
+   "index": 76,
+   "x": 2816,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2832,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-078",
+   "index": 77,
+   "x": 2848,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2864,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-079",
+   "index": 78,
+   "x": 2880,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2896,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-080",
+   "index": 79,
+   "x": 2912,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2928,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-081",
+   "index": 80,
+   "x": 2944,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2960,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-082",
+   "index": 81,
+   "x": 2976,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 2992,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-083",
+   "index": 82,
+   "x": 3008,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3024,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-084",
+   "index": 83,
+   "x": 3040,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3056,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-085",
+   "index": 84,
+   "x": 3072,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3088,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-086",
+   "index": 85,
+   "x": 3104,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3120,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": true,
+   "car": {
+    "model": "suv",
+    "paint": "blue"
+   }
+  },
+  {
+   "id": "L49-087",
+   "index": 86,
+   "x": 3136,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3152,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-088",
+   "index": 87,
+   "x": 3168,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3184,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-089",
+   "index": 88,
+   "x": 3200,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3216,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-090",
+   "index": 89,
+   "x": 3232,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3248,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-091",
+   "index": 90,
+   "x": 3264,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3280,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "exceptional",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-092",
+   "index": 91,
+   "x": 3296,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3312,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "final",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-093",
+   "index": 92,
+   "x": 3328,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3344,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "final",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-094",
+   "index": 93,
+   "x": 3360,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3376,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "final",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-095",
+   "index": 94,
+   "x": 3392,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3408,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "final",
+   "occupied": false,
+   "car": null
+  },
+  {
+   "id": "L49-096",
+   "index": 95,
+   "x": 3424,
+   "y": 108,
+   "w": 32,
+   "h": 32,
+   "cx": 3440,
+   "orientation": "nose-north",
+   "kind": "standard",
+   "zone": "final",
+   "occupied": false,
+   "car": null
+  }
+ ],
+ "scenery": [
+  {
+   "layer": "sky",
+   "sprite": "sun",
+   "x": 40,
+   "y": 10,
+   "screenFixed": true
+  },
+  {
+   "layer": "clouds",
+   "sprite": "cloud_l",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "layer": "clouds",
+   "sprite": "cloud_s",
+   "x": 150,
+   "y": 12
+  },
+  {
+   "layer": "clouds",
+   "sprite": "cloud_m",
+   "x": 240,
+   "y": 25
+  },
+  {
+   "layer": "clouds",
+   "sprite": "cloud_l",
+   "x": 380,
+   "y": 6
+  },
+  {
+   "layer": "clouds",
+   "sprite": "cloud_s",
+   "x": 520,
+   "y": 36
+  },
+  {
+   "layer": "clouds",
+   "sprite": "cloud_m",
+   "x": 610,
+   "y": 15
+  },
+  {
+   "layer": "mid",
+   "sprite": "garage",
+   "x": 145,
+   "y": 35
+  },
+  {
+   "layer": "mid",
+   "sprite": "lab_block",
+   "x": 567,
+   "y": 39
+  },
+  {
+   "layer": "mid",
+   "sprite": "brick_hall",
+   "x": 913,
+   "y": 31
+  },
+  {
+   "layer": "mid",
+   "sprite": "lab_block",
+   "x": 1197,
+   "y": 39
+  },
+  {
+   "layer": "mid",
+   "sprite": "bridge",
+   "x": 1409,
+   "y": 57
+  },
+  {
+   "layer": "mid",
+   "sprite": "seir",
+   "x": 1567,
+   "y": 11
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 45,
+   "y": 48
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 164,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 299,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 432,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 538,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 670,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 739,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 831,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 947,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 1063,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 1172,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 1263,
+   "y": 48
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 1345,
+   "y": 48
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 1447,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 1523,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 1618,
+   "y": 48
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 1707,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 1794,
+   "y": 48
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_elm",
+   "x": 1897,
+   "y": 38
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 1998,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_crape",
+   "x": 2127,
+   "y": 64
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 2182,
+   "y": 48
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 2241,
+   "y": 48
+  },
+  {
+   "layer": "treeline",
+   "sprite": "tree_live_oak",
+   "x": 2308,
+   "y": 48
+  },
+  {
+   "layer": "lot",
+   "sprite": "sign_lot49",
+   "x": 196,
+   "y": 68,
+   "note": "Entrance monument"
+  },
+  {
+   "layer": "lot",
+   "sprite": "sign_student",
+   "x": 300,
+   "y": 68
+  },
+  {
+   "layer": "lot",
+   "sprite": "sign_p",
+   "x": 352,
+   "y": 72
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 473,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 665,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 857,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 1049,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 1241,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 1433,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 1625,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 1817,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 2009,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 2201,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 2393,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 2585,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 2777,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 2969,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 3161,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "lamp_post",
+   "x": 3353,
+   "y": 44
+  },
+  {
+   "layer": "lot",
+   "sprite": "trash_can",
+   "x": 700,
+   "y": 92
+  },
+  {
+   "layer": "lot",
+   "sprite": "trash_can",
+   "x": 1900,
+   "y": 92
+  },
+  {
+   "layer": "lot",
+   "sprite": "trash_can",
+   "x": 3000,
+   "y": 92
+  },
+  {
+   "layer": "lot",
+   "sprite": "tree_live_oak",
+   "x": 3516,
+   "y": 116,
+   "note": "End-of-lot island"
+  },
+  {
+   "layer": "lot",
+   "sprite": "shrub",
+   "x": 3476,
+   "y": 128
+  },
+  {
+   "layer": "lot",
+   "sprite": "tree_crape",
+   "x": 3596,
+   "y": 110
+  },
+  {
+   "layer": "lot",
+   "sprite": "shrub",
+   "x": 3566,
+   "y": 160
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 140,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 445,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 727,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 999,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 1294,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 1634,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 1921,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 2277,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 2578,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 2954,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 3224,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 3498,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 3813,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 4146,
+   "y": 170
+  },
+  {
+   "layer": "fore",
+   "sprite": "shrub",
+   "x": 4505,
+   "y": 170
+  },
+  {
+   "layer": "lot",
+   "sprite": "sign_accessible",
+   "x": 393,
+   "y": 72
+  },
+  {
+   "layer": "lot",
+   "sprite": "sign_accessible",
+   "x": 425,
+   "y": 72
+  },
+  {
+   "layer": "lot",
+   "sprite": "sign_accessible",
+   "x": 1865,
+   "y": 72
+  },
+  {
+   "layer": "lot",
+   "sprite": "sign_accessible",
+   "x": 1897,
+   "y": 72
+  }
+ ],
+ "validation": {
+  "maxDistancePx": 118.62857142857138,
+  "maxDistancePoints": 27.3
+ }
+}

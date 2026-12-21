@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mavrillion art preview (standalone, not the game)</title>
+<style>
+  :root {
+    --navy: #123f7a; --blue: #1d5fae; --orange: #f07c22; --cream: #f6f7f8; --ink: #1b1d2a;
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2f7fd6; font: 14px/1.35 ui-monospace, Menlo, Consolas, monospace; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; image-rendering: pixelated; }
+  .hud {
+    position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom));
+    max-width: min(560px, calc(100vw - 16px)); color: var(--cream);
+    background: rgb(18 63 122 / 0.9); border: 2px solid var(--cream); outline: 2px solid var(--ink);
+    border-radius: 4px; padding: 8px 10px; box-shadow: 4px 4px 0 rgb(27 29 42 / 0.5);
+  }
+  .hud h1 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.08em; color: #ffab5c; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  button {
+    font: inherit; font-weight: 700; color: var(--ink); background: var(--orange); border: 2px solid var(--ink);
+    border-bottom-width: 4px; border-radius: 3px; padding: 4px 8px; cursor: pointer; min-height: 32px;
+  }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fff3b0; outline-offset: 1px; }
+  button.secondary { background: var(--cream); }
+  input[type=range] { width: 160px; }
+  .stat { color: #c2e2fa; }
+  .hud.min .body { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Mavrillion Lot 49 art preview"></canvas>
+<div class="hud" id="hud">
+  <h1>MAVRILLION · ART PREVIEW <button class="secondary" id="toggle" aria-label="Collapse controls" style="min-height:0;padding:0 6px;float:right">–</button></h1>
+  <div class="body">
+    <div class="stat" id="stat">loading…</div>
+    <div class="row">
+      <button id="run">Sample run</button>
+      <button id="perfect">Perfect 700</button>
+      <button id="zero">Zero</button>
+      <button id="park">Park now</button>
+      <button class="secondary" id="reset">Reset</button>
+    </div>
+    <div class="row">
+      <label for="score">Score</label>
+      <input id="score" type="range" min="0" max="700" step="5" value="0" />
+      <label><input type="checkbox" id="rm" /> Reduced motion</label>
+    </div>
+  </div>
+</div>
+<script type="module" src="./preview.js"></script>
+</body>
+</html>
