@@ -1,65 +1,88 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { MAX_SCORE } from "@/lib/game/config";
 import { createDeadlineClock } from "@/lib/client/deadline";
 import {
-  CAR_WIDTH, FREE_EVERY, ROUTE_LENGTH, SLOT_PITCH, SLOT_WIDTH, buildSlots, chooseParkingSlot,
-  occupancyAt, parkedCarBounds, scoreToWorldX,
+  AHEAD_TOLERANCE, CAR_WIDTH, LOT_END, ROUTE_END, ROUTE_START, SLOT_COUNT, SLOT_WIDTH, WORLD_W, ZONES,
+  buildSlots, chooseParkingSlot, parkedCarBounds, scoreToWorldX,
 } from "@/lib/scene/world";
 
 describe("world mapping", () => {
-  it("maps 0 to the entrance and 700 to the end of the route, monotonically", () => {
-    expect(scoreToWorldX(0)).toBe(0);
-    expect(scoreToWorldX(MAX_SCORE)).toBe(ROUTE_LENGTH);
-    expect(scoreToWorldX(9999)).toBe(ROUTE_LENGTH);
+  it("maps 0 to the first stall and 700 to the last, monotonically", () => {
+    expect(scoreToWorldX(0)).toBe(ROUTE_START);
+    expect(scoreToWorldX(MAX_SCORE)).toBe(ROUTE_END);
+    expect(scoreToWorldX(9999)).toBe(ROUTE_END);
+    expect(scoreToWorldX(-5)).toBe(ROUTE_START);
     // Rarer answers move farther.
     expect(scoreToWorldX(100)).toBeGreaterThan(scoreToWorldX(70));
     expect(scoreToWorldX(70)).toBeGreaterThan(scoreToWorldX(10));
+    expect(scoreToWorldX(100) - scoreToWorldX(0)).toBeGreaterThan(400);
   });
-  it("gets less crowded toward the end, deterministically", () => {
-    expect(occupancyAt(0)).toBeGreaterThan(occupancyAt(ROUTE_LENGTH / 2));
-    expect(occupancyAt(ROUTE_LENGTH / 2)).toBeGreaterThan(occupancyAt(ROUTE_LENGTH));
-    expect(buildSlots()).toEqual(buildSlots());
+  it("loads the committed layout deterministically", () => {
+    const slots = buildSlots();
+    expect(slots).toHaveLength(SLOT_COUNT);
+    expect(buildSlots()).toEqual(slots);
+    expect(new Set(slots.map((s) => s.name)).size).toBe(SLOT_COUNT);
+    expect(LOT_END).toBeLessThan(WORLD_W);
+  });
+  it("is identical to the art pack's layout source", () => {
+    const art = readFileSync("art/data/lot49.layout.json", "utf8");
+    const game = readFileSync("lib/scene/lot49.layout.json", "utf8");
+    expect(game).toBe(art);
+  });
+  it("gets less crowded by zone, from packed to open", () => {
+    const slots = buildSlots();
+    const occ = ZONES.map((z) => {
+      const inZone = slots.filter((s) => s.x >= z.startX && s.x <= z.endX);
+      return inZone.length ? inZone.filter((s) => s.occupied).length / inZone.length : 0;
+    });
+    expect(occ[0]).toBeGreaterThan(occ[1]);
+    expect(occ[1]).toBeGreaterThan(occ[2]);
+    expect(occ[occ.length - 1]).toBe(0);
   });
 });
 
 describe("parking", () => {
   const slots = buildSlots();
-  it("always selects an unoccupied slot, for every supported score", () => {
+  it("always selects a free, standard stall for every supported score, near the earned spot", () => {
     for (let score = 0; score <= MAX_SCORE; score++) {
-      const s = chooseParkingSlot(slots, scoreToWorldX(score));
+      const x = scoreToWorldX(score);
+      const s = chooseParkingSlot(slots, x);
       expect(s.occupied).toBe(false);
-      expect(Math.abs(s.x - scoreToWorldX(score))).toBeLessThanOrEqual(FREE_EVERY * SLOT_PITCH);
+      expect(s.kind).toBe("standard");
+      expect(Math.abs(s.x - x)).toBeLessThanOrEqual(125);
+      expect(s.x).toBeGreaterThanOrEqual(x - AHEAD_TOLERANCE);
     }
   });
-  it("fits the car inside the slot and clear of every occupied neighbour", () => {
-    expect(CAR_WIDTH).toBeLessThan(SLOT_WIDTH);
+  it("never assigns an accessible stall", () => {
+    expect(slots.some((s) => s.kind === "accessible")).toBe(true);
+    for (let score = 0; score <= MAX_SCORE; score++)
+      expect(chooseParkingSlot(slots, scoreToWorldX(score)).kind).toBe("standard");
+  });
+  it("fits the car inside the stall with clearance from occupied neighbours", () => {
+    expect(CAR_WIDTH + 4).toBeLessThanOrEqual(SLOT_WIDTH);
     for (let score = 0; score <= MAX_SCORE; score += 5) {
       const s = chooseParkingSlot(slots, scoreToWorldX(score));
       const car = parkedCarBounds(s);
-      expect(car.left).toBeGreaterThanOrEqual(s.x - s.width / 2);
-      expect(car.right).toBeLessThanOrEqual(s.x + s.width / 2);
+      expect(car.left).toBeGreaterThanOrEqual(s.left);
+      expect(car.right).toBeLessThanOrEqual(s.left + s.width);
       for (const o of slots.filter((o) => o.occupied)) {
         const ob = parkedCarBounds(o);
         expect(car.right <= ob.left || car.left >= ob.right).toBe(true);
       }
     }
   });
-  it("is deterministic and prefers a slot ahead of the earned position", () => {
+  it("is deterministic and prefers a stall ahead of the earned position", () => {
     const x = scoreToWorldX(300);
     const a = chooseParkingSlot(slots, x);
     expect(chooseParkingSlot(slots, x)).toEqual(a);
-    expect(a.x).toBeGreaterThanOrEqual(x);
+    expect(a.x).toBeGreaterThanOrEqual(x - AHEAD_TOLERANCE);
   });
-  it("uses a documented overflow bay when no slot is free", () => {
+  it("uses a documented overflow bay when no stall is free", () => {
     const full = slots.map((s) => ({ ...s, occupied: true }));
     const s = chooseParkingSlot(full, 500);
     expect(s.occupied).toBe(false);
-    expect(s.x).toBe(full[full.length - 1].x + SLOT_PITCH);
-  });
-  it("leaves the end of the lot open", () => {
-    const tail = slots.filter((s) => s.x > ROUTE_LENGTH + 100);
-    expect(tail.length).toBeGreaterThan(0);
-    expect(tail.every((s) => !s.occupied)).toBe(true);
+    expect(s.x).toBe(full[full.length - 1].x + SLOT_WIDTH);
   });
 });
 
