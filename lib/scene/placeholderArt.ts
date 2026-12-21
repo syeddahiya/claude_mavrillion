@@ -3,8 +3,8 @@ import { Container, Graphics } from "pixi.js";
 /** Virtual (pre-scale) scene height in "pixel-art pixels". */
 export const VIRTUAL_H = 180;
 export const HORIZON_Y = 100;
-export const LANE_Y = 150;
-export const STALL_Y = 112;
+export const LANE_Y = 158; // keep equal to world.ts LANE_Y
+export const STALL_Y = 112; // matches SLOT_TOP_Y in world.ts
 
 /** Width of every repeating parallax tile. */
 export const TILE_W = 320;
@@ -77,24 +77,22 @@ export function treeTile(): Graphics {
   return g;
 }
 
-/** Asphalt lot with painted stalls and a few parked placeholder cars. */
+/** Asphalt, curb and lane dashes only. Stalls and parked cars are world objects (world.ts). */
 export function lotTile(): Graphics {
   const g = new Graphics();
   g.rect(0, HORIZON_Y, TILE_W, VIRTUAL_H - HORIZON_Y).fill(0x4b4f58);
   g.rect(0, HORIZON_Y, TILE_W, 3).fill(0x8a8f99); // curb
-  const r = rng(5);
-  const palette = [0xd84a4a, 0x4a7fd8, 0xe8c547, 0xf2f2f2, 0x6b4ad8];
-  for (let x = 0; x <= TILE_W; x += 40) {
-    g.rect(x, STALL_Y, 2, 28).fill(0xe9e9e9);
-    if (x < TILE_W && r() > 0.35) {
-      const c = palette[Math.floor(r() * palette.length)];
-      g.rect(x + 7, STALL_Y + 8, 26, 12).fill(c);
-      g.rect(x + 12, STALL_Y + 3, 16, 7).fill(c);
-      g.rect(x + 14, STALL_Y + 5, 12, 4).fill(0xcfe9ff);
-    }
-  }
-  // lane dashes
-  for (let x = 0; x < TILE_W; x += 32) g.rect(x, LANE_Y + 10, 16, 2).fill(0xe8d34a);
+  // lane dashes (period divides TILE_W so the tile repeats seamlessly)
+  for (let x = 0; x < TILE_W; x += 32) g.rect(x, LANE_Y + 8, 16, 2).fill(0xe8d34a);
+  return g;
+}
+
+/** Painted stall lines for one slot, centred on x=0 with top at y=0. */
+export function stallLines(width: number, depth: number): Graphics {
+  const g = new Graphics();
+  g.rect(-width / 2 - 1, 0, 2, depth).fill(0xe9e9e9);
+  g.rect(width / 2 - 1, 0, 2, depth).fill(0xe9e9e9);
+  g.rect(-width / 2, depth - 1, width, 1).fill(0xc9ced6);
   return g;
 }
 
@@ -103,11 +101,11 @@ export interface CarSprite {
   wheels: Graphics[];
 }
 
-export function makeCar(): CarSprite {
+export function makeCar(bodyColor = 0xd62f3a): CarSprite {
   const container = new Container();
   const body = new Graphics();
-  body.rect(-18, -10, 36, 9).fill(0xd62f3a);
-  body.rect(-10, -17, 20, 8).fill(0xd62f3a);
+  body.rect(-18, -10, 36, 9).fill(bodyColor);
+  body.rect(-10, -17, 20, 8).fill(bodyColor);
   body.rect(-8, -15, 7, 5).fill(0xcfe9ff);
   body.rect(1, -15, 7, 5).fill(0xcfe9ff);
   body.rect(15, -8, 3, 3).fill(0xfff2a8);

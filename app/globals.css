@@ -20,3 +20,7 @@ canvas {
   75% { transform: translateX(6px); }
 }
 .shake { animation: shake 0.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shake { animation: none; }
+}

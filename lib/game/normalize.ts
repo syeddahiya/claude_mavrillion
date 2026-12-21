@@ -34,28 +34,43 @@ export function maxEdits(len: number): number {
   return len <= 8 ? 1 : 2;
 }
 
+export type MatchResult =
+  | { kind: "match"; answer: Answer }
+  | { kind: "none" }
+  | { kind: "ambiguous" };
+
+function digits(s: string): string {
+  return s.replace(/\D/g, "");
+}
+
 /**
- * Match order per spec: normalized text + curated aliases first, then bounded
- * fuzzy matching. If the fuzzy step is ambiguous (two different answers equally
- * close) nothing is awarded; a later version should ask the player to confirm.
+ * Match order per spec: normalized canonical label and curated aliases first,
+ * then conservative fuzzy matching. Fuzzy matches must keep the same first
+ * letter and the same digits (so "lot 48" never matches "lot 49"). If two
+ * different answers tie at the best distance the result is ambiguous and
+ * nothing is awarded.
  */
-export function matchAnswer(input: string, answers: Answer[]): Answer | null {
+export function resolveAnswer(input: string, answers: Answer[]): MatchResult {
   const text = normalize(input);
-  if (!text) return null;
+  if (!text) return { kind: "none" };
 
   const forms = answers.flatMap((a) =>
     [a.label, ...a.aliases].map((f) => ({ answer: a, form: normalize(f) })),
   );
 
-  const exact = forms.find((f) => f.form === text);
-  if (exact) return exact.answer;
+  const exact = forms.filter((f) => f.form === text);
+  if (exact.length) {
+    const ids = new Set(exact.map((e) => e.answer.id));
+    return ids.size === 1 ? { kind: "match", answer: exact[0].answer } : { kind: "ambiguous" };
+  }
 
   const limit = maxEdits(text.length);
-  if (limit === 0) return null;
+  if (limit === 0) return { kind: "none" };
 
   let best = Infinity;
   const hits = new Map<string, Answer>();
   for (const { answer, form } of forms) {
+    if (form[0] !== text[0] || digits(form) !== digits(text)) continue;
     if (Math.abs(form.length - text.length) > limit) continue;
     const d = levenshtein(text, form);
     if (d > limit) continue;
@@ -65,5 +80,11 @@ export function matchAnswer(input: string, answers: Answer[]): Answer | null {
     }
     if (d === best) hits.set(answer.id, answer);
   }
-  return hits.size === 1 ? [...hits.values()][0] : null;
+  if (hits.size === 1) return { kind: "match", answer: [...hits.values()][0] };
+  return hits.size > 1 ? { kind: "ambiguous" } : { kind: "none" };
+}
+
+export function matchAnswer(input: string, answers: Answer[]): Answer | null {
+  const r = resolveAnswer(input, answers);
+  return r.kind === "match" ? r.answer : null;
 }
