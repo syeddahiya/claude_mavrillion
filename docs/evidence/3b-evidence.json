@@ -1,0 +1,1181 @@
+{
+  "capturedAt": "2026-12-21T20:34:25.674Z",
+  "base": "http://localhost:3100",
+  "renderer": "headless Chromium, SwiftShader software WebGL",
+  "states": {
+    "desktop-opening": {
+      "car": {
+        "x": 316,
+        "y": 502,
+        "w": 137,
+        "h": 79
+      },
+      "carInView": true,
+      "carCoveredByUiFraction": 0,
+      "texts": [
+        {
+          "text": "0 of 7 played",
+          "x": 24,
+          "y": 30,
+          "w": 120.671875,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 1092.25,
+          "y": 40.5,
+          "w": 51.75,
+          "h": 17,
+          "size": 14,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0 m",
+          "x": 281.984375,
+          "y": 628,
+          "w": 36.03125,
+          "h": 17,
+          "size": 13,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0",
+          "x": 296.9140625,
+          "y": 697,
+          "w": 6.171875,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "100",
+          "x": 387.8984375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "200",
+          "x": 485.0390625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "300",
+          "x": 582.1796875,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "400",
+          "x": 679.3203125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "500",
+          "x": 776.4609375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "600",
+          "x": 873.6015625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "700 m",
+          "x": 970.7578125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 37,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Daily campus trivia · Lot 49",
+          "x": 489.5,
+          "y": 50.390625,
+          "w": 300.984375,
+          "h": 22,
+          "size": 12,
+          "weight": 700,
+          "color": "rgb(242, 236, 223)"
+        },
+        {
+          "text": "Mavrillion",
+          "x": 427.796875,
+          "y": 76.390625,
+          "w": 424.40625,
+          "h": 87.390625,
+          "size": 92,
+          "weight": 900,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "7 questions, 25 seconds each. The rarer ",
+          "x": 416,
+          "y": 175.78125,
+          "w": 448,
+          "h": 44,
+          "size": 16,
+          "weight": 600,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Score up to 700. Independent student pro",
+          "x": 451.28125,
+          "y": 312.28125,
+          "w": 377.4375,
+          "h": 22.5,
+          "size": 11,
+          "weight": 400,
+          "color": "rgb(242, 236, 223)"
+        }
+      ],
+      "errors": []
+    },
+    "mobile-opening": {
+      "car": {
+        "x": 27,
+        "y": 680,
+        "w": 103,
+        "h": 60
+      },
+      "carInView": true,
+      "carCoveredByUiFraction": 0,
+      "texts": [
+        {
+          "text": "0 of 7 played",
+          "x": 16,
+          "y": 30,
+          "w": 120.671875,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 210.25,
+          "y": 40.5,
+          "w": 51.75,
+          "h": 17,
+          "size": 14,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0 m",
+          "x": 1.984375,
+          "y": 752,
+          "w": 36.03125,
+          "h": 17,
+          "size": 13,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0",
+          "x": 16.9140625,
+          "y": 821,
+          "w": 6.171875,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "700 m",
+          "x": 360.7578125,
+          "y": 821,
+          "w": 18.484375,
+          "h": 37,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Daily campus trivia · Lot 49",
+          "x": 56.21875,
+          "y": 75.953125,
+          "w": 277.5625,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(242, 236, 223)"
+        },
+        {
+          "text": "Mavrillion",
+          "x": 93.5,
+          "y": 102.453125,
+          "w": 202.984375,
+          "h": 41.796875,
+          "size": 44,
+          "weight": 900,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "7 questions, 25 seconds each. The rarer ",
+          "x": 24,
+          "y": 156.25,
+          "w": 342,
+          "h": 61.875,
+          "size": 15,
+          "weight": 600,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Score up to 700. Independent student pro",
+          "x": 24,
+          "y": 310.625,
+          "w": 342,
+          "h": 39,
+          "size": 11,
+          "weight": 400,
+          "color": "rgb(242, 236, 223)"
+        }
+      ],
+      "errors": []
+    },
+    "desktop-question": {
+      "car": {
+        "x": 316,
+        "y": 502,
+        "w": 137,
+        "h": 79
+      },
+      "carInView": true,
+      "carCoveredByUiFraction": 0,
+      "texts": [
+        {
+          "text": "Round 1 of 7",
+          "x": 24,
+          "y": 30,
+          "w": 120,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 1092.25,
+          "y": 40.5,
+          "w": 51.75,
+          "h": 17,
+          "size": 14,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0 m",
+          "x": 281.984375,
+          "y": 628,
+          "w": 36.03125,
+          "h": 17,
+          "size": 13,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0",
+          "x": 296.9140625,
+          "y": 697,
+          "w": 6.171875,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "100",
+          "x": 387.8984375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "200",
+          "x": 485.0390625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "300",
+          "x": 582.1796875,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "400",
+          "x": 679.3203125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "500",
+          "x": 776.4609375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "600",
+          "x": 873.6015625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "700 m",
+          "x": 970.7578125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 37,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Campus buildings",
+          "x": 553.1875,
+          "y": 70,
+          "w": 173.625,
+          "h": 22,
+          "size": 12,
+          "weight": 700,
+          "color": "rgb(242, 236, 223)"
+        },
+        {
+          "text": "Name a building on the UTA campus.",
+          "x": 280,
+          "y": 98,
+          "w": 720,
+          "h": 37.5,
+          "size": 30,
+          "weight": 800,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "23",
+          "x": 293.515625,
+          "y": 162.75,
+          "w": 20.953125,
+          "h": 25.5,
+          "size": 17,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        }
+      ]
+    },
+    "desktop-round2-question": {
+      "car": {
+        "x": 463,
+        "y": 502,
+        "w": 137,
+        "h": 79
+      },
+      "carInView": true,
+      "carCoveredByUiFraction": 0,
+      "texts": [
+        {
+          "text": "Round 1 of 7",
+          "x": 24,
+          "y": 30,
+          "w": 120,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 1092.25,
+          "y": 40.5,
+          "w": 51.75,
+          "h": 17,
+          "size": 14,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "58 m",
+          "x": 334.0234375,
+          "y": 628,
+          "w": 44.046875,
+          "h": 17,
+          "size": 13,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0",
+          "x": 296.9140625,
+          "y": 697,
+          "w": 6.171875,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "100",
+          "x": 387.8984375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "200",
+          "x": 485.0390625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "300",
+          "x": 582.1796875,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "400",
+          "x": 679.3203125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "500",
+          "x": 776.4609375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "600",
+          "x": 873.6015625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "700 m",
+          "x": 970.7578125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 37,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Rare",
+          "x": 546.328125,
+          "y": 70,
+          "w": 187.328125,
+          "h": 84,
+          "size": 56,
+          "weight": 900,
+          "color": "rgb(164, 173, 255)"
+        },
+        {
+          "text": "Preston Hall",
+          "x": 558.84375,
+          "y": 158,
+          "w": 162.28125,
+          "h": 42,
+          "size": 28,
+          "weight": 800,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "+70 pts",
+          "x": 595.609375,
+          "y": 204,
+          "w": 88.75,
+          "h": 32,
+          "size": 24,
+          "weight": 700,
+          "color": "rgb(164, 173, 255)"
+        },
+        {
+          "text": "pts",
+          "x": 654.78125,
+          "y": 212,
+          "w": 29.578125,
+          "h": 20,
+          "size": 16,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        }
+      ]
+    },
+    "desktop-round": {
+      "errors": []
+    },
+    "mobile-question": {
+      "car": {
+        "x": 27,
+        "y": 680,
+        "w": 103,
+        "h": 60
+      },
+      "carInView": true,
+      "carCoveredByUiFraction": 0,
+      "texts": [
+        {
+          "text": "Round 1 of 7",
+          "x": 16,
+          "y": 30,
+          "w": 120,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 210.25,
+          "y": 40.5,
+          "w": 51.75,
+          "h": 17,
+          "size": 14,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0 m",
+          "x": 1.984375,
+          "y": 752,
+          "w": 36.03125,
+          "h": 17,
+          "size": 13,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0",
+          "x": 16.9140625,
+          "y": 821,
+          "w": 6.171875,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "700 m",
+          "x": 360.7578125,
+          "y": 821,
+          "w": 18.484375,
+          "h": 37,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Campus buildings",
+          "x": 114.578125,
+          "y": 70,
+          "w": 160.828125,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(242, 236, 223)"
+        },
+        {
+          "text": "Name a building on the UTA campus.",
+          "x": 16,
+          "y": 98.5,
+          "w": 358,
+          "h": 25,
+          "size": 20,
+          "weight": 800,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "23",
+          "x": 29.515625,
+          "y": 150.75,
+          "w": 20.953125,
+          "h": 25.5,
+          "size": 17,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        }
+      ]
+    },
+    "mobile-question-keyboard": {
+      "car": {
+        "x": 30,
+        "y": 354,
+        "w": 97,
+        "h": 56
+      },
+      "carInView": true,
+      "carCoveredByUiFraction": 0,
+      "texts": [
+        {
+          "text": "Round 1 of 7",
+          "x": 16,
+          "y": 30,
+          "w": 120,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 210.25,
+          "y": 40.5,
+          "w": 51.75,
+          "h": 17,
+          "size": 14,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0 m",
+          "x": 1.984375,
+          "y": 416,
+          "w": 36.03125,
+          "h": 17,
+          "size": 13,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0",
+          "x": 16.9140625,
+          "y": 485,
+          "w": 6.171875,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "700 m",
+          "x": 360.7578125,
+          "y": 485,
+          "w": 18.484375,
+          "h": 37,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Campus buildings",
+          "x": 114.578125,
+          "y": 70,
+          "w": 160.828125,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(242, 236, 223)"
+        },
+        {
+          "text": "Name a building on the UTA campus.",
+          "x": 16,
+          "y": 98.5,
+          "w": 358,
+          "h": 25,
+          "size": 20,
+          "weight": 800,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "24",
+          "x": 29.515625,
+          "y": 150.75,
+          "w": 20.953125,
+          "h": 25.5,
+          "size": 17,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        }
+      ]
+    },
+    "desktop-results": {
+      "car": {
+        "x": 391,
+        "y": 428,
+        "w": 137,
+        "h": 79
+      },
+      "carInView": true,
+      "carCoveredByUiFraction": 0,
+      "texts": [
+        {
+          "text": "7 of 7 played",
+          "x": 24,
+          "y": 30,
+          "w": 120,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 1092.25,
+          "y": 40.5,
+          "w": 51.75,
+          "h": 17,
+          "size": 14,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "420 m",
+          "x": 681.9765625,
+          "y": 628,
+          "w": 52.046875,
+          "h": 17,
+          "size": 13,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "0",
+          "x": 296.9140625,
+          "y": 697,
+          "w": 6.171875,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "100",
+          "x": 387.8984375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "200",
+          "x": 485.0390625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "300",
+          "x": 582.1796875,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "400",
+          "x": 679.3203125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "500",
+          "x": 776.4609375,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "600",
+          "x": 873.6015625,
+          "y": 697,
+          "w": 18.484375,
+          "h": 13,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "700 m",
+          "x": 970.7578125,
+          "y": 697,
+          "w": 18.484375,
+          "h": 37,
+          "size": 10,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "Parked · Quieter rows",
+          "x": 537.25,
+          "y": 68,
+          "w": 205.484375,
+          "h": 22.5,
+          "size": 11,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "420 / 700",
+          "x": 527.640625,
+          "y": 94.5,
+          "w": 224.71875,
+          "h": 64,
+          "size": 64,
+          "weight": 700,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "/ 700",
+          "x": 645.921875,
+          "y": 117.5,
+          "w": 106.4375,
+          "h": 36,
+          "size": 28.8,
+          "weight": 400,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "420 m through Lot 49",
+          "x": 559,
+          "y": 162.5,
+          "w": 161.984375,
+          "h": 24,
+          "size": 16,
+          "weight": 600,
+          "color": "rgb(255, 253, 246)"
+        },
+        {
+          "text": "90",
+          "x": 502.5625,
+          "y": 209.5,
+          "w": 17.25,
+          "h": 14,
+          "size": 14,
+          "weight": 700,
+          "color": "rgb(20, 35, 59)"
+        },
+        {
+          "text": "10",
+          "x": 544.5625,
+          "y": 209.5,
+          "w": 17.25,
+          "h": 14,
+          "size": 14,
+          "weight": 700,
+          "color": "rgb(20, 35, 59)"
+        },
+        {
+          "text": "10",
+          "x": 586.5625,
+          "y": 209.5,
+          "w": 17.25,
+          "h": 14,
+          "size": 14,
+          "weight": 700,
+          "color": "rgb(20, 35, 59)"
+        },
+        {
+          "text": "10",
+          "x": 628.5625,
+          "y": 209.5,
+          "w": 17.25,
+          "h": 14,
+          "size": 14,
+          "weight": 700,
+          "color": "rgb(20, 35, 59)"
+        },
+        {
+          "text": "100",
+          "x": 667.1875,
+          "y": 209.5,
+          "w": 25.875,
+          "h": 14,
+          "size": 14,
+          "weight": 700,
+          "color": "rgb(20, 35, 59)"
+        },
+        {
+          "text": "100",
+          "x": 711.0625,
+          "y": 209.5,
+          "w": 25.875,
+          "h": 14,
+          "size": 14,
+          "weight": 700,
+          "color": "rgb(20, 35, 59)"
+        },
+        {
+          "text": "100",
+          "x": 754.9375,
+          "y": 209.5,
+          "w": 25.875,
+          "h": 14,
+          "size": 14,
+          "weight": 700,
+          "color": "rgb(20, 35, 59)"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "rareRound": {
+    "frames": [
+      {
+        "ms": 268,
+        "file": "docs/screens/3b/film/rare-00.jpg"
+      },
+      {
+        "ms": 1737,
+        "file": "docs/screens/3b/film/rare-01.jpg"
+      },
+      {
+        "ms": 6420,
+        "file": "docs/screens/3b/film/rare-02.jpg"
+      }
+    ],
+    "sync": [
+      {
+        "ms": 268,
+        "carX": 0,
+        "metres": 0,
+        "readout": "0 m",
+        "question": false
+      },
+      {
+        "ms": 1177,
+        "carX": 0,
+        "metres": 0,
+        "readout": "0 m",
+        "question": false
+      },
+      {
+        "ms": 1445,
+        "carX": 0,
+        "metres": 0,
+        "readout": "0 m",
+        "question": false
+      },
+      {
+        "ms": 1737,
+        "carX": 0,
+        "metres": 0,
+        "readout": "0 m",
+        "question": false
+      },
+      {
+        "ms": 5912,
+        "carX": 504,
+        "metres": 14.4,
+        "readout": "14 m",
+        "question": false
+      },
+      {
+        "ms": 6154,
+        "carX": 616.9,
+        "metres": 17.6,
+        "readout": "18 m",
+        "question": false
+      },
+      {
+        "ms": 6420,
+        "carX": 738.3,
+        "metres": 21.1,
+        "readout": "21 m",
+        "question": false
+      },
+      {
+        "ms": 8496,
+        "carX": 1676.3,
+        "metres": 47.9,
+        "readout": "48 m",
+        "question": false
+      },
+      {
+        "ms": 8797,
+        "carX": 1799.8,
+        "metres": 51.4,
+        "readout": "51 m",
+        "question": false
+      }
+    ],
+    "perFrameSync": {
+      "frames": 33,
+      "framesWhileMoving": 21,
+      "mismatchesOver1m": 0,
+      "first": {
+        "t": 20314.200000000186,
+        "scene": 0,
+        "shown": 0
+      },
+      "last": {
+        "t": 29278.5,
+        "scene": 54.7,
+        "shown": 55
+      }
+    }
+  },
+  "tenVsHundred": {
+    "ten": {
+      "button": "+10 Common",
+      "worldUnits": 350,
+      "label": "Preview: 10 m (last drive +10 m in 4.17 s)"
+    },
+    "hundred": {
+      "button": "+100 Mavrillion",
+      "worldUnits": 3500,
+      "label": "Preview: 100 m (last drive +100 m in 11.55 s)"
+    }
+  },
+  "premiumParking": {
+    "label": "247"
+  },
+  "performance": {
+    "high": {
+      "fps": 10,
+      "frameMsP95": 100,
+      "updateMsAvg": 0.91,
+      "quality": "high",
+      "bakeScale": 1.5,
+      "sprites": 370
+    },
+    "low": {
+      "fps": 10,
+      "frameMsP95": 100,
+      "updateMsAvg": 0.86,
+      "quality": "low",
+      "bakeScale": 1.5,
+      "sprites": 372
+    }
+  },
+  "devErrors": [],
+  "performanceDpr1": {
+    "high": {
+      "idle": {
+        "fps": 12.857551033366137,
+        "frameMsP95": 83.40000000000055,
+        "updateMsAvg": 0.75,
+        "quality": "high",
+        "bakeScale": 0.75,
+        "sprites": 378
+      },
+      "driving": {
+        "fps": 12.906912587688185,
+        "frameMsP95": 99.89999999999964,
+        "updateMsAvg": 0.76,
+        "quality": "high",
+        "bakeScale": 0.75,
+        "sprites": 377
+      }
+    },
+    "low": {
+      "idle": {
+        "fps": 13.079803148962613,
+        "frameMsP95": 100,
+        "updateMsAvg": 0.8,
+        "quality": "low",
+        "bakeScale": 0.75,
+        "sprites": 377
+      },
+      "driving": {
+        "fps": 12.766840260230765,
+        "frameMsP95": 100,
+        "updateMsAvg": 0.76,
+        "quality": "low",
+        "bakeScale": 0.75,
+        "sprites": 376
+      }
+    }
+  },
+  "finalRun": {
+    "carX": "14805.0",
+    "carScreen": "392,428,137,79",
+    "metres": "420.0",
+    "parkedSlot": "153"
+  }
+}

@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Panel, { Button } from "./Panel";
 import type { DeadlineClock } from "@/lib/client/deadline";
 import { MAX_ANSWER_LENGTH } from "@/lib/game/config";
 import type { Hint } from "@/lib/game/machine";
 import type { PublicRound } from "@/lib/game/types";
+import { ArrowIcon } from "@/components/ui/icons";
 
 interface Props {
   round: PublicRound;
   clock: DeadlineClock;
-  score: number;
   /** True while the round is playable and the input accepts submissions. */
   active: boolean;
   pendingFinish: "skip" | "timeout" | null;
@@ -28,6 +27,11 @@ const HINT_TEXT: Record<Hint, string> = {
   network: "Connection problem. Your answer was not judged. Try again.",
 };
 
+/**
+ * The question floats in the quiet sky region above the campus. Logic is
+ * unchanged from Milestone 2 (absolute server deadline, focus kept for fast
+ * retries); only the presentation is new.
+ */
 export default function Question(p: Props) {
   const [text, setText] = useState("");
   const [remaining, setRemaining] = useState(p.clock.remainingMs());
@@ -35,7 +39,6 @@ export default function Question(p: Props) {
   const onTimeUp = useRef(p.onTimeUp);
   onTimeUp.current = p.onTimeUp;
 
-  // Smooth display: derived from the absolute deadline on every frame.
   useEffect(() => {
     let raf = 0;
     const loop = () => {
@@ -51,8 +54,6 @@ export default function Question(p: Props) {
     };
   }, [p.clock]);
 
-  // Time-up detection uses timers (which still fire, throttled, in hidden tabs) and a
-  // visibility check; the deadline itself never moves, so hiding the tab adds no time.
   useEffect(() => {
     if (!p.active) return;
     let id: ReturnType<typeof setTimeout> | undefined;
@@ -70,92 +71,100 @@ export default function Question(p: Props) {
     };
   }, [p.active, p.clock]);
 
-  // Predictable focus: back in the input whenever the round is playable again.
   useEffect(() => {
-    if (p.active) inputRef.current?.focus();
+    if (p.active) inputRef.current?.focus({ preventScroll: true });
   }, [p.active]);
   useEffect(() => {
     if (p.incorrect > 0) setText("");
   }, [p.incorrect]);
 
-  const pct = Math.min(100, (remaining / p.round.durationMs) * 100);
+  const frac = Math.min(1, remaining / p.round.durationMs);
   const seconds = Math.ceil(remaining / 1000);
   const low = seconds <= 5;
   const busy = !p.active;
+  const wrong = p.hint === "incorrect" || p.hint === "ambiguous";
+  const C = 2 * Math.PI * 19;
 
   return (
-    <Panel label="Question">
-      <div className="flex items-center justify-between text-xs font-bold uppercase">
-        <span>
-          Round {p.round.index + 1} of {p.round.total} · {p.round.category}
-        </span>
-        <span aria-label={`Score ${p.score}`}>{p.score} pts</span>
-      </div>
-      <div className="mt-1 flex items-center gap-2">
-        <div
-          className="h-3 flex-1 border-2 border-slate-900 bg-slate-200"
-          role="progressbar"
-          aria-label="Time remaining"
-          aria-valuemin={0}
-          aria-valuemax={p.round.durationMs / 1000}
-          aria-valuenow={seconds}
+    <section aria-label="Question" className="pointer-events-none fixed inset-x-0 z-10 flex justify-center px-4" style={{ top: "calc(max(12px, env(safe-area-inset-top)) + 58px)" }}>
+      <div className="scrim rise-in w-full max-w-[720px]">
+        <p className="halo plate mx-auto w-fit text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-soft)] sm:text-xs">
+          {p.round.category}
+        </p>
+        <h2 className="halo-strong mt-1.5 text-balance text-center text-[clamp(20px,3.1vw,30px)] font-extrabold leading-tight">
+          {p.round.prompt}
+        </h2>
+        <form
+          className="pointer-events-auto mt-4 flex items-center gap-2.5"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const v = text.trim();
+            if (v && p.active) p.onSubmit(v);
+          }}
         >
           <div
-            className={`h-full ${low ? "bg-red-500" : "bg-emerald-500"}`}
-            style={{ width: `${pct}%` }}
+            className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[rgba(7,17,36,0.72)]"
+            role="timer"
+            aria-label={`${seconds} seconds left`}
+          >
+            <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90" aria-hidden>
+              <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,253,246,0.35)" strokeWidth="3" />
+              <circle
+                cx="22"
+                cy="22"
+                r="19"
+                fill="none"
+                stroke={low ? "#ffb35a" : "#fffdf6"}
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray={C}
+                strokeDashoffset={C * (1 - frac)}
+              />
+            </svg>
+            <span className={`relative font-mono text-[17px] font-bold tabular-nums ${low ? "text-[#ffd09a]" : ""}`}>{seconds}</span>
+          </div>
+          <input
+            ref={inputRef}
+            aria-label="Your answer"
+            aria-describedby="answer-status"
+            aria-invalid={wrong || undefined}
+            value={text}
+            readOnly={busy}
+            maxLength={MAX_ANSWER_LENGTH}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Type your answer"
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="send"
+            key={p.incorrect}
+            className={`glass-field h-12 min-w-0 flex-1 rounded-full px-5 text-[18px] font-semibold text-[var(--ink)] placeholder:text-[rgba(255,253,246,0.8)] focus:border-[var(--accent)] focus:outline-none focus-visible:outline-none ${
+              wrong ? "shake border-[#ffb39a]" : ""
+            }`}
           />
+          <button
+            type="submit"
+            aria-label="Submit answer"
+            disabled={busy || !text.trim()}
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#b9501a] text-white ring-2 ring-white/85 shadow-[0_4px_12px_rgba(120,50,10,0.4)] transition hover:bg-[#a84714] disabled:bg-[rgba(12,28,52,0.5)] disabled:ring-white/50"
+          >
+            <ArrowIcon />
+          </button>
+        </form>
+        <div className="mt-2 flex min-h-6 items-center justify-between gap-3 px-1 text-sm">
+          <span id="answer-status" role="status" aria-live="polite" className={`halo font-semibold ${p.hint === "network" ? "text-[#ffe2a8]" : "text-[#ffd6c9]"}`}>
+            {busy && !p.pendingFinish
+              ? "Checking…"
+              : p.pendingFinish === "timeout"
+                ? "Time's up…"
+                : HINT_TEXT[p.hint] || "\u00a0"}
+          </span>
+          <button className="halo pointer-events-auto rounded-full px-2 py-1 font-semibold text-[var(--ink-soft)] underline-offset-4 hover:underline disabled:opacity-50" onClick={p.onSkip} disabled={busy}>
+            Skip · 0 pts
+          </button>
         </div>
-        <span className={`w-10 text-right text-sm font-bold ${low ? "text-red-600" : ""}`} role="timer">
-          {seconds}s
-        </span>
       </div>
-      <p className="mt-2 text-lg font-bold">{p.round.prompt}</p>
-      <form
-        className="mt-2 flex gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const v = text.trim();
-          if (v && p.active) p.onSubmit(v);
-        }}
-      >
-        <input
-          ref={inputRef}
-          aria-label="Your answer"
-          value={text}
-          readOnly={busy}
-          maxLength={MAX_ANSWER_LENGTH}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Type your answer"
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          enterKeyHint="send"
-          className={`min-w-0 flex-1 border-4 border-slate-900 px-2 py-2 text-base ${
-            p.hint === "incorrect" || p.hint === "ambiguous" ? "shake" : ""
-          }`}
-          key={p.incorrect}
-        />
-        <Button type="submit" aria-label="Submit answer" disabled={busy || !text.trim()}>
-          Go
-        </Button>
-      </form>
-      <div className="mt-2 flex items-center justify-between text-xs">
-        <span
-          role="status"
-          aria-live="polite"
-          className={p.hint === "network" ? "text-amber-800" : "text-red-700"}
-        >
-          {busy && !p.pendingFinish
-            ? "Checking…"
-            : p.pendingFinish === "timeout"
-              ? "Time's up…"
-              : HINT_TEXT[p.hint] || "\u00a0"}
-        </span>
-        <button className="underline disabled:opacity-50" onClick={p.onSkip} disabled={busy}>
-          Skip (0 pts)
-        </button>
-      </div>
-    </Panel>
+    </section>
   );
 }
