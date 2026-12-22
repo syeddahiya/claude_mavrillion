@@ -22,15 +22,6 @@ export type Category =
   | "Student life"
   | "Parking";
 
-export interface Question {
-  id: string;
-  category: Category;
-  prompt: string;
-  answers: Answer[];
-  /** Whether the answer list was checked against a cited public source. See docs/CONTENT.md. */
-  evidence: "verified" | "needs-check";
-}
-
 export type Outcome = "accepted" | "timeout" | "skip";
 
 /** One finished round as the server records it. */
@@ -57,19 +48,35 @@ export interface PublicRound {
 }
 
 export interface RoundEnd {
-  token: string;
   result: RoundResult;
   /** Authoritative cumulative score after this round. */
   score: number;
   done: boolean;
 }
 
-export type BeginResponse = { token: string; runId: string; round: PublicRound };
+/** A run as the server holds it. */
+export interface RunView {
+  runId: string;
+  results: RoundResult[];
+  score: number;
+  done: boolean;
+  /** The open round, or null when none is running. */
+  round: PublicRound | null;
+}
+
+export interface TodayResponse {
+  /** Arlington calendar date. */
+  date: string;
+  /** False when no challenge was published for this date. */
+  available: boolean;
+  /** This browser's run for the date, if it has one. */
+  run: RunView | null;
+}
 
 export type AnswerResponse =
   | ({ status: "accepted" } & RoundEnd)
   | ({ status: "expired" } & RoundEnd)
-  | { status: "incorrect"; ambiguous: boolean };
+  | { status: "incorrect"; ambiguous: boolean; limit?: boolean };
 
 export type FinishResponse = RoundEnd;
 
@@ -89,5 +96,5 @@ export interface ResultsResponse {
 
 export interface ApiError {
   error: string;
-  code: "bad_request" | "invalid_token" | "invalid_state" | "too_early" | "not_complete";
+  code: "bad_request" | "invalid_run" | "invalid_state" | "too_early" | "not_complete" | "no_challenge";
 }

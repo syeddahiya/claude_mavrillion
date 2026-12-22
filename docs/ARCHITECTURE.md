@@ -1,9 +1,10 @@
 # Architecture
 
 ```
-Browser                                   Server (Next.js route handlers, stateless)
+Browser                                   Server (Next.js route handlers) + Postgres
 -------                                   ------------------------------------------
-<Game> reducer (lib/game/machine.ts)      /api/run/start   new run + round 0
+<Game> reducer (lib/game/machine.ts)      /api/today       where this browser stands
+                                          /api/run/start   start or resume today's run
   INTRO > STARTING_ROUND > QUESTION_ACTIVE /api/run/next    next round (starts its clock)
   > VALIDATING_ANSWER > ANSWER_REVEAL      /api/run/answer  judge answer (retries allowed)
   > VEHICLE_MOVEMENT > (loop) | FINAL_PARKING > RESULTS
@@ -18,11 +19,12 @@ conditionals; SceneController API
 - **Score authority.** The server returns the cumulative score with every round end; the
   reducer copies it and the scene only receives it (`driveToScore`). Neither React nor Pixi computes scores.
   The tier/points table lives once in `lib/game/config.ts`, imported by client and server.
-- **Stateless signed run token** (`lib/game/run.ts`): `{runId, round index, active round start, results}`
-  signed with HMAC-SHA256. Each response returns the next token; a token between rounds cannot
-  be answered, so a round cannot award points or advance twice from the same new state. Replay
-  limitation documented in README.
-- **Timer.** The server sets `deadlineAt = roundStart + 25 s` when the round is served. The client
+- **Server-held runs** (`lib/game/run.ts`): the client sends a run id and round number, never a
+  score or time. A request about a round that already ended returns the recorded result, so
+  retries are safe and a double submit cannot score twice.
+- **Resume.** `/api/today` reports the run without starting a clock. A round that expired while
+  the player was away is recorded as a timeout. A run belongs to the day it started on.
+- **Timer.** The server sets `deadlineAt = roundStart + 25 s` when the round is opened. The client
   clock (`lib/client/deadline.ts`) estimates server time from `serverNow` plus the monotonic
   `performance.now()`, so hidden tabs, throttled timers and slow frames cannot add time.
   Boundary: an answer received at or before `deadlineAt + 1.5 s` (latency grace) is judged;
@@ -51,15 +53,17 @@ conditionals; SceneController API
   with no token, run id, IP or user agent. The default sink keeps nothing; a database sink can be
   installed later to find frequent accepted and rejected answers. No public route reads it, and
   a failing sink cannot affect gameplay.
-- **Content stays server-side.** `data/challenge.ts` is `server-only`; the production bundle was
-  grep-checked for answer text. Pre-completion responses never contain answers.
+- **Content stays server-side.** Answers are read from the database by server code only. Pre-completion responses never contain answers.
 
 ## Database
 
 Supabase Postgres, reached only from server code and scripts through the `postgres` package
 (no ORM, no Supabase SDK). Every table has row level security with no policies, so Supabase's
-public API exposes nothing. Schema changes are numbered SQL files. The game does not read the
-database yet.
+public API exposes nothing. Schema changes are numbered SQL files.
+
+A browser gets a random `mav_guest` cookie (HttpOnly) on its first run; only its hash is stored.
+`guest_runs` is unique per browser and Arlington date. Every change to a run happens in a
+transaction that locks its row.
 
 ## Matching pipeline (`lib/game/normalize.ts`)
 

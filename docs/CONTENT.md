@@ -32,7 +32,8 @@ Publishing rules:
 
 # Development challenge content
 
-The game still plays `data/challenge.ts` until runs move to the database.
+The sample questions below are in `content/example/`. `npm run db:demo` publishes them to a
+development database; do not run it against the launch database.
 
 **Rarity tiers are provisional.** They are judgment calls from the author, not measured player
 data, and must be calibrated before publication (spec section 3). Answer lists are not exhaustive.

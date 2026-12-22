@@ -1,10 +1,9 @@
-import { beginRound } from "@/lib/game/run";
-import { ctx, readJson, respond } from "@/lib/game/http";
+import { context, currentGuest, readJson, respond } from "@/lib/game/http";
+import { nextRound } from "@/lib/game/run";
 
 export const dynamic = "force-dynamic";
 
-/** Start the next round; the 25-second clock starts when this response is made. */
 export async function POST(req: Request) {
   const b = await readJson(req);
-  return respond(beginRound(ctx, b.token ?? ""));
+  return respond(await nextRound(context(), await currentGuest(), b.runId));
 }

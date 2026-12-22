@@ -1,4 +1,5 @@
 // Browser smoke test: node scripts/smoke.mjs [baseUrl]
+// The server needs a database with a challenge for today (npm run db:migrate && npm run db:demo).
 // Plays all seven rounds at desktop and mobile sizes; checks the canvas stays mounted
 // (same element, exactly one), rounds advance with no Next button, the car parks,
 // results appear over the scene, and there are no console errors.
@@ -43,6 +44,13 @@ for (const size of sizes) {
   for (let round = 0; round < 7; round++) {
     await input.waitFor({ timeout: 30_000 });
     await page.getByRole("list", { name: `Round ${round + 1} of 7` }).waitFor();
+    if (round === 1) {
+      // A refresh mid-round resumes the same round.
+      await page.reload();
+      await page.getByRole("button", { name: /^resume$/i }).click();
+      await page.getByRole("list", { name: "Round 2 of 7" }).waitFor();
+      await page.evaluate(() => (document.querySelector("canvas").dataset.marker = "same"));
+    }
     if (round === 0) {
       await input.fill("Zzzz");
       await input.press("Enter");
@@ -75,8 +83,15 @@ for (const size of sizes) {
   console.log(`\n== ${size.name} ==`);
   console.log(log.join("\n"));
   console.log(text.split("\n").slice(0, 4).join(" / "), "| parked slot:", host.parkedSlot, "| metres:", host.metres);
-  const ok = (await canvasOk()) && errors.length === 0 && host.parkedSlot !== undefined;
-  console.log("canvas persisted:", await canvasOk(), "| console errors:", errors.length, errors);
+  const persisted = await canvasOk();
+  // One run a day: after a refresh the finished result is shown, not a new game.
+  const score = text.match(/(\d+)\s*\/ 700/)?.[1];
+  await page.reload();
+  await page.getByRole("button", { name: /view today's result/i }).click();
+  await page.getByRole("region", { name: "Results" }).filter({ hasText: `${score}` }).waitFor({ timeout: 30_000 });
+  console.log("result still there after refresh:", score);
+  const ok = persisted && errors.length === 0 && host.parkedSlot !== undefined && score !== undefined;
+  console.log("canvas persisted:", persisted, "| console errors:", errors.length, errors);
   if (!ok) failed = true;
   await browser.close();
 }

@@ -8,8 +8,8 @@ parking spot is at the end.
 This is an independent student project. It is not an official UTA service.
 
 **Where it stands:** an early build, aimed at launching on January 4, 2027. It is not online yet,
-so you run it on your own computer. It plays one fixed set of sample questions, saves nothing,
-and needs no account and no database.
+so you run it on your own computer. It needs a database for its daily questions and saved games
+(a free Supabase project works), and for now has only sample questions.
 
 ## How to play
 
@@ -32,7 +32,7 @@ and needs no account and no database.
 
 ## Run it on your computer
 
-You need about five minutes and an internet connection. It works on Windows, macOS and Linux.
+You need about fifteen minutes and an internet connection. It works on Windows, macOS and Linux.
 
 ### 1. Install Node.js
 
@@ -61,20 +61,37 @@ Without Git: on the GitHub page, click **Code**, then **Download ZIP**. Unzip it
 terminal go into the unzipped folder with `cd` (for example `cd Downloads/claude_mavrillion-main`).
 You are in the right folder if it has a file called `package.json`.
 
-### 3. Install and start
+### 3. Create a database
+
+1. Make a free account at [supabase.com](https://supabase.com) and create a project for
+   development. Note the database password you choose.
+2. In the project, click **Connect** and copy the **Transaction pooler** connection string.
+3. In the project folder, copy the file `.env.example` to `.env.local`. Put the string after
+   `DATABASE_URL=`, with your password in place of the placeholder.
+
+`.env.local` holds a password. Never commit it or paste it anywhere else.
+
+### 4. Install and start
 
 ```
 npm install
+npm run db:migrate
+npm run db:demo
 npm run dev
 ```
 
-`npm install` downloads the libraries and only needs to run once. When `npm run dev` says it is
-ready, open **http://localhost:3000** in your browser and press **Play**.
+`npm install` downloads the libraries. `db:migrate` creates the tables and `db:demo` adds the
+sample questions for today and the next six days. **Only run `db:demo` on a development database,
+never the one for launch.** When `npm run dev` says it is ready, open **http://localhost:3000** in
+your browser and press **Play**.
 
 Leave the terminal open while you play. Press `Ctrl+C` in it to stop the game. Next time, you only
-need `npm run dev`.
+need `npm run dev`, plus `npm run db:demo` once the sample days have run out.
 
-No spoilers: the answers are in the code (`data/challenge.ts`), so don't open that file before
+You get one game per day in each browser. To play again, use the **Replay** button on the results
+screen (shown in development only).
+
+No spoilers: the sample answers are in `content/example/`, so don't open that folder before
 you play.
 
 ### If something goes wrong
@@ -83,6 +100,8 @@ you play.
 |---|---|
 | `npm` is "not recognized" or "command not found" | Install Node.js (step 1), then open a new terminal. |
 | PowerShell says running scripts is disabled | Use **Command Prompt** instead of PowerShell. |
+| "There is no challenge today" | Run `npm run db:demo` again. |
+| "Could not reach the server" | Check `DATABASE_URL` in `.env.local`, and that your Supabase project is not paused. |
 | `ENOENT ... package.json` | You are in the wrong folder. `cd` into the folder that has `package.json`. |
 | Errors about an unsupported Node version | Check `node -v` and install a newer version. |
 | Port 3000 is in use | The terminal prints another address, such as `http://localhost:3001`. Open that one. |
@@ -108,14 +127,7 @@ There is no linter set up yet.
 
 ### Production build
 
-`npm start` needs a secret for signing game sessions. Create a file called `.env.local` in the
-project folder containing one line, with your own long random text:
-
-```
-ROUND_SECRET=replace-this-with-a-long-random-string
-```
-
-Then run `npm run build` and `npm start`. Never commit `.env.local`.
+Run `npm run build`, then `npm start`. Both use `DATABASE_URL` from `.env.local`.
 
 ### Developer views
 
@@ -129,7 +141,7 @@ Then run `npm run build` and `npm start`. Never commit `.env.local`.
 ### Browser tests
 
 `scripts/smoke.mjs` plays a full game at desktop and phone sizes. It uses Playwright, which is not
-installed by default. With a production build and `ROUND_SECRET` set up as above:
+installed by default. It needs a database with a sample day for today (`npm run db:demo`):
 
 ```
 npm install --no-save playwright
@@ -144,14 +156,14 @@ Then, in a second terminal in the same folder:
 node scripts/smoke.mjs http://localhost:3100
 ```
 
-### Database (not used by the game yet)
+### Database and questions
 
-The first backend step is in place: the database tables (`db/migrations/`) and tools for writing
-and publishing daily question files. **You do not need any of this to play.** To work on it, copy
-`.env.example` to `.env.local`, set `DATABASE_URL` to a Postgres connection string (the project
-uses Supabase), and run `npm run db:migrate`. `npm run content:check` checks question files and
-needs no database. To include the database tests in `npm test`, set `TEST_DATABASE_URL` to a
-local Postgres; they create a temporary database and drop it.
+Tables are in `db/migrations/`. `npm run content:check` checks question files and needs no
+database; `npm run content:publish` writes approved days to `DATABASE_URL`. See
+[Question files and publishing](docs/CONTENT.md).
+
+`npm test` skips the database and game engine tests unless `TEST_DATABASE_URL` points to a local
+Postgres. The tests create temporary databases and drop them.
 
 ### More documentation
 
@@ -163,14 +175,14 @@ local Postgres; they create a temporary database and drop it.
 
 ## Known limitations
 
-- Nothing is stored on the server, so someone could replay an earlier request to redo a round
-  inside its 25 seconds. There is no one-game-per-day limit yet.
-- The timer starts when the server sends the question, so a slow connection costs a little time.
+- One game per browser per day is best effort: clearing cookies or using another device gives a
+  new one. There is no request rate limit yet, and guesses are capped at 30 per round.
+- The timer starts when the server opens the question, so a slow connection costs a little time.
 - The sample questions and rarity tiers are provisional, and the housing question is unverified.
   The answer lists are not complete.
 - An answer that could match two different accepted answers is rejected with a "be more specific"
   message.
-- No streaks, stats or daily schedule yet.
+- No streaks, stats or percentile yet.
 
 ## Licence
 

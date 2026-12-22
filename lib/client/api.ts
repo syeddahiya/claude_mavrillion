@@ -1,9 +1,10 @@
 import type {
   AnswerResponse,
   ApiError,
-  BeginResponse,
   FinishResponse,
   ResultsResponse,
+  RunView,
+  TodayResponse,
 } from "@/lib/game/types";
 
 export type ApiResult<T> =
@@ -68,13 +69,17 @@ async function post<T>(path: string, body: unknown, extraHeaders: Record<string,
 }
 
 export const api = {
-  start: () => post<BeginResponse>("/api/run/start", {}),
-  next: (token: string) => post<BeginResponse>("/api/run/next", { token }),
-  answer: (token: string, answer: string) => post<AnswerResponse>("/api/run/answer", { token, answer }),
-  finish: (token: string, reason: "skip" | "timeout") =>
-    post<FinishResponse>("/api/run/finish", { token, reason }),
-  results: (token: string) => {
+  today: () => post<TodayResponse>("/api/today", {}),
+  start: () => post<RunView>("/api/run/start", {}),
+  next: (runId: string) => post<RunView>("/api/run/next", { runId }),
+  answer: (runId: string, round: number, answer: string) =>
+    post<AnswerResponse>("/api/run/answer", { runId, round, answer }),
+  finish: (runId: string, round: number, reason: "skip" | "timeout") =>
+    post<FinishResponse>("/api/run/finish", { runId, round, reason }),
+  results: (runId: string) => {
     const key = devKey();
-    return post<ResultsResponse>("/api/run/results", { token }, key ? { "x-mav-dev-key": key } : {});
+    return post<ResultsResponse>("/api/run/results", { runId }, key ? { "x-mav-dev-key": key } : {});
   },
+  /** Development builds only: forget this browser so the day can be replayed. */
+  devReset: () => post<object>("/api/dev/reset", {}),
 };

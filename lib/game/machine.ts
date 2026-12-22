@@ -1,4 +1,4 @@
-import type { PublicRound, ResultsResponse, RoundResult } from "./types";
+import type { PublicRound, ResultsResponse, RoundResult, RunView } from "./types";
 
 /**
  * Pure game state machine. It holds no timers and calls no APIs; effects live
@@ -16,14 +16,13 @@ export type Phase =
   | "FINAL_PARKING"
   | "RESULTS";
 
-export type Hint = "none" | "incorrect" | "ambiguous" | "network";
+export type Hint = "none" | "incorrect" | "ambiguous" | "network" | "limit";
 
 export interface GameState {
   phase: Phase;
   /** Increments whenever a new round (or run) begins. */
   key: number;
   runId: string | null;
-  token: string | null;
   round: PublicRound | null;
   /** Authoritative: copied from server responses, never computed here. */
   score: number;
@@ -42,7 +41,6 @@ export const initialState: GameState = {
   phase: "INTRO",
   key: 0,
   runId: null,
-  token: null,
   round: null,
   score: 0,
   results: [],
@@ -56,16 +54,17 @@ export const initialState: GameState = {
 };
 
 export type Action =
-  | { type: "START_RUN" }
-  | { type: "ROUND_LOADED"; key: number; token: string; runId: string; round: PublicRound }
+  /** `resume` is the run the server already holds for today, if any. */
+  | { type: "START_RUN"; resume?: RunView | null }
+  | { type: "ROUND_LOADED"; key: number; view: RunView }
   | { type: "LOAD_FAILED"; key: number; message: string }
   | { type: "RETRY_LOAD" }
   | { type: "SUBMIT"; key: number }
-  | { type: "ANSWER_INCORRECT"; key: number; ambiguous: boolean }
+  | { type: "ANSWER_INCORRECT"; key: number; ambiguous: boolean; limit?: boolean }
   | { type: "REQUEST_FAILED"; key: number; silent?: boolean }
   | { type: "TIME_UP"; key: number }
   | { type: "SKIP"; key: number }
-  | { type: "ROUND_ENDED"; key: number; token: string; result: RoundResult; score: number; done: boolean }
+  | { type: "ROUND_ENDED"; key: number; result: RoundResult; score: number; done: boolean }
   | { type: "REVEAL_DONE"; key: number }
   | { type: "MOVE_DONE"; key: number }
   | { type: "CONTINUE"; key: number }
@@ -75,26 +74,36 @@ export type Action =
 
 export function reducer(s: GameState, a: Action): GameState {
   switch (a.type) {
-    case "START_RUN":
+    case "START_RUN": {
       if (s.phase !== "INTRO" && s.phase !== "RESULTS") return s;
-      return { ...initialState, phase: "STARTING_ROUND", key: s.key + 1 };
-    case "ROUND_LOADED":
+      const next: GameState = { ...initialState, phase: "STARTING_ROUND", key: s.key + 1 };
+      const r = a.resume;
+      if (!r) return next;
+      // A finished run goes straight to parking; an unfinished one asks for its round.
+      return { ...next, phase: r.done ? "FINAL_PARKING" : "STARTING_ROUND", runId: r.runId, results: r.results, score: r.score, done: r.done };
+    }
+    case "ROUND_LOADED": {
       if (s.phase !== "STARTING_ROUND" || a.key !== s.key) return s;
+      const { runId, results, score, done, round } = a.view;
       return {
         ...s,
-        phase: "QUESTION_ACTIVE",
-        token: a.token,
-        runId: a.runId,
-        round: a.round,
+        // The last round can time out while the player is away, leaving nothing to ask.
+        phase: done ? "FINAL_PARKING" : "QUESTION_ACTIVE",
+        runId,
+        results,
+        score,
+        done,
+        round,
         incorrect: 0,
         hint: "none",
         pendingFinish: null,
         moveDone: false,
         error: null,
       };
+    }
     case "LOAD_FAILED":
       if (s.phase !== "STARTING_ROUND" || a.key !== s.key) return s;
-      return s.results.length === 0
+      return s.runId === null
         ? { ...initialState, key: s.key, error: a.message }
         : { ...s, error: a.message };
     case "RETRY_LOAD":
@@ -108,7 +117,7 @@ export function reducer(s: GameState, a: Action): GameState {
         ...s,
         phase: "QUESTION_ACTIVE",
         incorrect: s.incorrect + 1,
-        hint: a.ambiguous ? "ambiguous" : "incorrect",
+        hint: a.limit ? "limit" : a.ambiguous ? "ambiguous" : "incorrect",
       };
     case "REQUEST_FAILED":
       if (s.phase !== "VALIDATING_ANSWER" || a.key !== s.key) return s;
@@ -125,7 +134,6 @@ export function reducer(s: GameState, a: Action): GameState {
       return {
         ...s,
         phase: "ANSWER_REVEAL",
-        token: a.token,
         results: [...s.results, a.result],
         score: a.score,
         done: a.done,

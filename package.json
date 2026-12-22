@@ -10,6 +10,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.ts",
+    "db:demo": "node --env-file-if-exists=.env.local scripts/demo-days.ts",
     "content:check": "node scripts/content.ts check",
     "content:publish": "node --env-file-if-exists=.env.local scripts/content.ts publish"
   },

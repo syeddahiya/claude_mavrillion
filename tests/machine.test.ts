@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { initialState, reducer, type Action, type GameState } from "@/lib/game/machine";
-import type { PublicRound, RoundResult } from "@/lib/game/types";
+import type { PublicRound, RoundResult, RunView } from "@/lib/game/types";
 
 const round: PublicRound = {
   index: 0, total: 7, category: "Geography", prompt: "p", durationMs: 25000, deadlineAt: 1, serverNow: 0,
@@ -8,12 +8,15 @@ const round: PublicRound = {
 const res = (index: number, points: number): RoundResult => ({
   index, outcome: points ? "accepted" : "skip", answerId: null, label: null, tier: null, points,
 });
+const view = (round_: PublicRound | null = round, over: Partial<RunView> = {}): RunView => ({
+  runId: "r", results: [], score: 0, done: false, round: round_, ...over,
+});
 const run = (actions: Action[], from: GameState = initialState) => actions.reduce(reducer, from);
 
 function toQuestion(): GameState {
   return run([
     { type: "START_RUN" },
-    { type: "ROUND_LOADED", key: 1, token: "t", runId: "r", round },
+    { type: "ROUND_LOADED", key: 1, view: view() },
   ]);
 }
 
@@ -23,7 +26,7 @@ describe("state machine", () => {
     expect(s.phase).toBe("QUESTION_ACTIVE");
     s = run([
       { type: "SUBMIT", key: 1 },
-      { type: "ROUND_ENDED", key: 1, token: "t2", result: res(0, 45), score: 45, done: false },
+      { type: "ROUND_ENDED", key: 1, result: res(0, 45), score: 45, done: false },
       { type: "REVEAL_DONE", key: 1 },
       { type: "MOVE_DONE", key: 1 },
       { type: "CONTINUE", key: 1 },
@@ -45,15 +48,15 @@ describe("state machine", () => {
   it("ignores stale callbacks from an earlier round", () => {
     const s = run([
       { type: "SUBMIT", key: 1 },
-      { type: "ROUND_ENDED", key: 1, token: "t2", result: res(0, 10), score: 10, done: false },
+      { type: "ROUND_ENDED", key: 1, result: res(0, 10), score: 10, done: false },
       { type: "REVEAL_DONE", key: 1 }, { type: "MOVE_DONE", key: 1 }, { type: "CONTINUE", key: 1 },
-      { type: "ROUND_LOADED", key: 2, token: "t3", runId: "r", round: { ...round, index: 1 } },
+      { type: "ROUND_LOADED", key: 2, view: view({ ...round, index: 1 }) },
     ], toQuestion());
     expect(s.phase).toBe("QUESTION_ACTIVE");
     // Round-1 timer / response firing late must not touch round 2.
     for (const a of [
       { type: "TIME_UP", key: 1 }, { type: "SKIP", key: 1 }, { type: "SUBMIT", key: 1 },
-      { type: "ROUND_ENDED", key: 1, token: "x", result: res(0, 100), score: 999, done: false },
+      { type: "ROUND_ENDED", key: 1, result: res(0, 100), score: 999, done: false },
     ] as Action[]) expect(reducer(s, a)).toBe(s);
   });
   it("rejects invalid transitions", () => {
@@ -66,7 +69,7 @@ describe("state machine", () => {
   it("does not let CONTINUE skip the vehicle movement", () => {
     const s = run([
       { type: "SUBMIT", key: 1 },
-      { type: "ROUND_ENDED", key: 1, token: "t2", result: res(0, 10), score: 10, done: false },
+      { type: "ROUND_ENDED", key: 1, result: res(0, 10), score: 10, done: false },
       { type: "REVEAL_DONE", key: 1 },
     ], toQuestion());
     expect(reducer(s, { type: "CONTINUE", key: 1 })).toBe(s);
@@ -82,7 +85,7 @@ describe("state machine", () => {
   it("seventh round goes FINAL_PARKING then RESULTS with server score", () => {
     const s = run([
       { type: "SUBMIT", key: 1 },
-      { type: "ROUND_ENDED", key: 1, token: "t9", result: res(6, 100), score: 700, done: true },
+      { type: "ROUND_ENDED", key: 1, result: res(6, 100), score: 700, done: true },
       { type: "REVEAL_DONE", key: 1 }, { type: "MOVE_DONE", key: 1 }, { type: "CONTINUE", key: 1 },
     ], toQuestion());
     expect(s.phase).toBe("FINAL_PARKING");
@@ -92,5 +95,22 @@ describe("state machine", () => {
   it("loading failure on the first round returns to the intro with an error", () => {
     const s = run([{ type: "START_RUN" }, { type: "LOAD_FAILED", key: 1, message: "x" }]);
     expect(s).toMatchObject({ phase: "INTRO", error: "x" });
+  });
+  it("resumes the server's run, and parks directly when it is already finished", () => {
+    const results = [res(0, 45), res(1, 0)];
+    let s = run([{ type: "START_RUN", resume: view(null, { results, score: 45 }) }]);
+    expect(s).toMatchObject({ phase: "STARTING_ROUND", runId: "r", score: 45 });
+    s = reducer(s, { type: "ROUND_LOADED", key: 1, view: view({ ...round, index: 2 }, { results, score: 45 }) });
+    expect(s).toMatchObject({ phase: "QUESTION_ACTIVE", score: 45 });
+    expect(s.results).toHaveLength(2);
+    const d = run([{ type: "START_RUN", resume: view(null, { done: true, score: 700 }) }]);
+    expect(d).toMatchObject({ phase: "FINAL_PARKING", score: 700 });
+  });
+  it("goes to parking if the last round expired while the player was away", () => {
+    const s = run([
+      { type: "START_RUN", resume: view(null, {}) },
+      { type: "ROUND_LOADED", key: 1, view: view(null, { done: true, score: 10 }) },
+    ]);
+    expect(s.phase).toBe("FINAL_PARKING");
   });
 });
