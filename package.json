@@ -2,16 +2,21 @@
   "name": "mavrillion",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.ts",
+    "content:check": "node scripts/content.ts check",
+    "content:publish": "node --env-file-if-exists=.env.local scripts/content.ts publish"
   },
   "dependencies": {
     "next": "^16.5.3",
     "pixi.js": "^8.24.0",
+    "postgres": "^4.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1"
@@ -24,5 +29,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.0",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

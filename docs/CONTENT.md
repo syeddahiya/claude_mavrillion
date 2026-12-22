@@ -1,4 +1,38 @@
+# Question files and publishing
+
+One JSON file per day in `content/days/`, named by its Arlington date (`2027-01-04.json`).
+**These files hold every answer. Do not commit one while the repository is public.**
+`content/example/` shows the format, using the already public development questions as drafts.
+
+Each file is `{ "questions": [ ...seven... ] }`, and each question has:
+
+| Field | Meaning |
+|---|---|
+| `id` | lowercase-with-hyphens; keep it when you reuse or recalibrate a question |
+| `category` | Campus buildings, Geography, History, Academics, Student life or Parking |
+| `prompt` | what the player reads |
+| `source` | where you verified the answers |
+| `approvedOn` | the date you reviewed it, or `null` for a draft |
+| `answers` | at least 5, each with `id`, `label`, `tier`, `aliases`; at least one `mavrillion` |
+
+```
+npm run content:check                    # check content/days (no database needed)
+npm run content:publish                  # write approved days to DATABASE_URL
+npm run content:check -- content/example # either command takes another folder
+```
+
+Publishing rules:
+
+- Nothing is written unless every file passes the check.
+- A day is published only when all seven questions are approved.
+- A future day can be changed by publishing again. A changed question is stored as a new version.
+- A day that has started (Arlington date) never changes, and past dates cannot be added.
+- Points are saved at publication, so later tuning does not alter published days until you republish a future one.
+- Deleting a file does not unpublish its day.
+
 # Development challenge content
+
+The game still plays `data/challenge.ts` until runs move to the database.
 
 **Rarity tiers are provisional.** They are judgment calls from the author, not measured player
 data, and must be calibrated before publication (spec section 3). Answer lists are not exhaustive.

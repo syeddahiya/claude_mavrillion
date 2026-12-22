@@ -33,6 +33,19 @@ drive +10 / +70 / +100 points, park, and show live FPS. It never calls the game 
 Production requires `ROUND_SECRET` (long random string) to sign run tokens; dev uses a fixed fallback.
 There is no ESLint config in this repo yet, so there is no lint script.
 
+## Database (step 1 of the backend)
+
+Tables are in `db/migrations/`; question files and publishing are described in `docs/CONTENT.md`.
+The game itself does not use the database yet. Needs Node 22.18 or newer.
+
+```
+cp .env.example .env.local   # then set DATABASE_URL (Supabase transaction pooler string)
+npm run db:migrate           # create or update the tables
+TEST_DATABASE_URL=postgres://... npm test   # also runs the database tests (skipped otherwise)
+```
+
+The database tests create a temporary database and drop it, so point them at a local Postgres.
+
 ## Known limitations
 
 - **Stateless server, replayable tokens.** Run state lives in an HMAC-signed token. Nothing is
