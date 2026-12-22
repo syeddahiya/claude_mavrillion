@@ -15,7 +15,7 @@ import { createDeadlineClock, type DeadlineClock } from "@/lib/client/deadline";
 import { getAudio, loadPrefs } from "@/lib/audio/audio";
 import { MAX_SCORE } from "@/lib/game/config";
 import { initialState, reducer } from "@/lib/game/machine";
-import type { Tier } from "@/lib/game/types";
+import type { TodayResponse, Tier } from "@/lib/game/types";
 import { driveDuration } from "@/lib/scene/motion";
 import type { SceneController } from "@/lib/scene/scene";
 import { UNITS_PER_GAME_METRE, buildSlots, parkingQuality } from "@/lib/scene/world";
@@ -44,6 +44,8 @@ export default function Game() {
   const [audioState, setAudioState] = useState<AudioState>({ music: true, sfx: true });
   const [parking, setParking] = useState<string | null>(null);
   const [devOpen, setDevOpen] = useState(false);
+  // What the server knows about this browser today. `undefined` while loading.
+  const [today, setToday] = useState<TodayResponse | null | undefined>(undefined);
   const sceneRef = useRef<SceneController | null>(null);
   const clock = useRef<DeadlineClock | null>(null);
   const inFlight = useRef(false); // synchronous guard against duplicate submissions
@@ -59,6 +61,18 @@ export default function Game() {
     setDevOpen(DEV_TOOLS && new URLSearchParams(window.location.search).has("dev"));
   }, []);
 
+  // On load and on returning to the intro: is there a run to resume or a result to view?
+  useEffect(() => {
+    if (state.phase !== "INTRO") return;
+    let cancelled = false;
+    api.today().then((r) => {
+      if (!cancelled) setToday(r.kind === "ok" ? r.data : null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [state.phase]);
+
   const onReady = useCallback((c: SceneController) => {
     sceneRef.current = c;
     setScene(c);
@@ -69,10 +83,15 @@ export default function Game() {
     sceneRef.current?.setMode(state.phase === "INTRO" ? "intro" : state.phase === "RESULTS" ? "results" : "play");
   }, [state.phase, scene]);
 
-  function play() {
+  async function play() {
     void audio.start();
     audio.ui();
-    dispatch({ type: "START_RUN" });
+    // Ask again: the page may have been open across midnight or played in another tab.
+    const r = await api.today();
+    const resume = r.kind === "ok" ? r.data.run : null;
+    // Put the car where the run left off while the question (or parking) comes up.
+    if (resume && !resume.done && resume.score > 0) void sceneRef.current?.driveToScore(resume.score, null);
+    dispatch({ type: "START_RUN", resume });
   }
 
   function setAudio(p: Partial<AudioState>) {
@@ -87,16 +106,18 @@ export default function Game() {
     let cancelled = false;
     const key = state.key;
     (async () => {
-      const r = state.token && state.results.length ? await api.next(state.token) : await api.start();
+      const r = state.runId ? await api.next(state.runId) : await api.start();
       if (cancelled) return;
       if (r.kind !== "ok") {
         dispatch({ type: "LOAD_FAILED", key, message: r.kind === "network" ? "Could not reach the server." : r.error.error });
         return;
       }
-      const { round, token, runId } = r.data;
-      clock.current = createDeadlineClock(round.deadlineAt, round.serverNow, r.sentPerf, r.recvPerf);
+      const { round, score } = r.data;
+      if (round) clock.current = createDeadlineClock(round.deadlineAt, round.serverNow, r.sentPerf, r.recvPerf);
+      // Only differs when the server holds more than this page had seen.
+      if (score > state.score) void sceneRef.current?.driveToScore(score, null);
       inFlight.current = false;
-      dispatch({ type: "ROUND_LOADED", key, token, runId, round });
+      dispatch({ type: "ROUND_LOADED", key, view: r.data });
     })();
     return () => {
       cancelled = true;
@@ -106,11 +127,11 @@ export default function Game() {
 
   // Skip / timeout: finish the round on the server.
   useEffect(() => {
-    if (state.phase !== "VALIDATING_ANSWER" || !state.pendingFinish || !state.token) return;
+    if (state.phase !== "VALIDATING_ANSWER" || !state.pendingFinish || !state.runId || !state.round) return;
     let cancelled = false;
-    const { key, token, pendingFinish } = state;
+    const { key, runId, round, pendingFinish } = state;
     (async () => {
-      const r = await api.finish(token, pendingFinish);
+      const r = await api.finish(runId, round.index, pendingFinish);
       if (cancelled) return;
       if (r.kind === "ok") {
         dispatch({ type: "ROUND_ENDED", key, ...r.data });
@@ -204,10 +225,10 @@ export default function Game() {
   }, [state.phase, state.key]);
 
   useEffect(() => {
-    if ((state.phase !== "FINAL_PARKING" && state.phase !== "RESULTS") || state.summary || !state.token) return;
+    if ((state.phase !== "FINAL_PARKING" && state.phase !== "RESULTS") || state.summary || !state.runId) return;
     let cancelled = false;
     const key = state.key;
-    api.results(state.token).then((r) => {
+    api.results(state.runId).then((r) => {
       if (!cancelled && r.kind === "ok") dispatch({ type: "RESULTS_LOADED", key, summary: r.data });
     });
     return () => {
@@ -217,19 +238,19 @@ export default function Game() {
   }, [state.phase, state.key, state.summary === null, resultsTry]);
 
   function submit(answer: string) {
-    if (state.phase !== "QUESTION_ACTIVE" || inFlight.current || !state.token) return;
+    if (state.phase !== "QUESTION_ACTIVE" || inFlight.current || !state.runId || !state.round) return;
     inFlight.current = true;
-    const { key, token } = state;
+    const { key, runId, round } = state;
     dispatch({ type: "SUBMIT", key });
-    api.answer(token, answer).then((r) => {
+    api.answer(runId, round.index, answer).then((r) => {
       inFlight.current = false;
       if (r.kind !== "ok") {
         dispatch({ type: "REQUEST_FAILED", key });
       } else if (r.data.status === "incorrect") {
-        dispatch({ type: "ANSWER_INCORRECT", key, ambiguous: r.data.ambiguous });
+        dispatch({ type: "ANSWER_INCORRECT", key, ambiguous: r.data.ambiguous, limit: r.data.limit });
       } else {
-        const { token: next, result, score, done } = r.data;
-        dispatch({ type: "ROUND_ENDED", key, token: next, result, score, done });
+        const { result, score, done } = r.data;
+        dispatch({ type: "ROUND_ENDED", key, result, score, done });
       }
     });
   }
@@ -254,7 +275,7 @@ export default function Game() {
       />
       <JourneyScale scene={scene} />
       {state.phase === "INTRO" && !devOpen && (
-        <Title onPlay={play} error={state.error} busy={false} />
+        <Title onPlay={play} error={state.error} today={today} />
       )}
       {state.phase === "STARTING_ROUND" && state.error && (
         <div className="fixed inset-x-0 top-24 z-10 flex justify-center px-4">
@@ -292,7 +313,9 @@ export default function Game() {
           results={state.results}
           summary={state.summary}
           onRetry={() => setResultsTry((n) => n + 1)}
-          onAgain={() => {
+          onAgain={async () => {
+            await api.devReset();
+            setToday(undefined);
             sceneRef.current?.reset();
             setParking(null);
             dispatch({ type: "RESET" });

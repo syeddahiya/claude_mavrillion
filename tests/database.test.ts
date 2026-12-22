@@ -4,31 +4,19 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { daysScheduled, publish } from "@/lib/content/publish";
-import { type Sql, connect } from "@/lib/db/connect";
+import type { Sql } from "@/lib/db/connect";
 import { migrate } from "@/lib/db/migrate";
 import { day } from "./fixtures/day";
+import { temporaryDatabase, url } from "./helpers/database";
 
-const url = process.env.TEST_DATABASE_URL;
 const TODAY = "2027-01-04";
 
 describe.skipIf(!url)("database", () => {
-  const name = `mav_test_${process.pid}_${Date.now()}`;
-  let admin: Sql;
   let sql: Sql;
+  let drop: () => Promise<void>;
 
-  beforeAll(async () => {
-    admin = connect(url!);
-    await admin.unsafe(`create database ${name}`);
-    const target = new URL(url!);
-    target.pathname = `/${name}`;
-    sql = connect(target.href);
-    await migrate(sql, "db/migrations");
-  });
-  afterAll(async () => {
-    await sql?.end();
-    await admin?.unsafe(`drop database if exists ${name}`);
-    await admin?.end();
-  });
+  beforeAll(async () => ({ sql, drop } = await temporaryDatabase()));
+  afterAll(() => drop?.());
 
   const statuses = async (...days: ReturnType<typeof day>[]) =>
     (await publish(sql, days, TODAY)).map((o) => o.status);

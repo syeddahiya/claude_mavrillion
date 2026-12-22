@@ -24,6 +24,7 @@ const HINT_TEXT: Record<Hint, string> = {
   incorrect: "Not recognized. Try again.",
   ambiguous: "That could mean more than one answer. Be more specific.",
   network: "Connection problem. Your answer was not judged. Try again.",
+  limit: "No more guesses this round.",
 };
 
 /**
@@ -81,7 +82,7 @@ export default function Question(p: Props) {
   const seconds = Math.ceil(remaining / 1000);
   const low = seconds <= 5;
   const busy = !p.active;
-  const wrong = p.hint === "incorrect" || p.hint === "ambiguous";
+  const wrong = p.hint === "incorrect" || p.hint === "ambiguous" || p.hint === "limit";
   const C = 2 * Math.PI * 19;
 
   return (

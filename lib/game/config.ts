@@ -36,6 +36,8 @@ export const GRACE_MS = 1_500;
 /** A client "timeout" request is accepted up to this long before the deadline (clock skew). */
 export const EARLY_TOLERANCE_MS = 400;
 export const MAX_ANSWER_LENGTH = 100;
+/** Rejected guesses allowed in one round, to stop scripted guessing. */
+export const MAX_ATTEMPTS = 30;
 
 export function pointsForTier(tier: Tier): number {
   return TIER_POINTS[tier];
