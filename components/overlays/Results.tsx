@@ -82,7 +82,7 @@ export default function Results({
             aria-expanded={open}
             className="rounded-[4px] bg-[rgba(7,17,36,0.62)] px-5 py-1.5 text-[20px] uppercase tracking-[0.22em] text-[var(--ink)] ring-1 ring-white/70 backdrop-blur-sm hover:bg-[rgba(12,28,52,0.65)]"
           >
-            {open ? "Hide answers" : "See answers"}
+            {open ? "Hide your answers" : "Your answers"}
           </button>
           {devReplay && (
             <button onClick={onAgain} className="rounded-full px-4 py-2 text-[16px] text-[var(--ink-soft)] underline">
@@ -94,7 +94,7 @@ export default function Results({
           <div className="pointer-events-auto mt-3 max-h-[38vh] w-full overflow-y-auto rounded-2xl bg-[rgba(12,28,52,0.62)] p-3 text-left text-[18px] ring-1 ring-white/40 backdrop-blur-md">
             {!summary && (
               <p>
-                Loading accepted answers…{" "}
+                Loading your answers…{" "}
                 <button className="underline" onClick={onRetry}>
                   Retry
                 </button>
@@ -113,14 +113,18 @@ export default function Results({
                       {d && (
                         <div className="mt-1 pl-4 text-[16px] opacity-95">
                           <p className="italic">{d.prompt}</p>
-                          <p className="mt-1">Accepted answers ({d.accepted.length}):</p>
-                          <ul className="mt-0.5 columns-2">
-                            {d.accepted.map((a) => (
-                              <li key={a.label}>
-                                {a.label} · <span style={{ color: TIER_VAR[a.tier] }}>{TIER_LABEL[a.tier]}</span>
-                              </li>
-                            ))}
-                          </ul>
+                          {d.accepted && (
+                            <>
+                              <p className="mt-1">Accepted answers ({d.accepted.length}) · developer view:</p>
+                              <ul className="mt-0.5 columns-2">
+                                {d.accepted.map((a) => (
+                                  <li key={a.label}>
+                                    {a.label} · <span style={{ color: TIER_VAR[a.tier] }}>{TIER_LABEL[a.tier]}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </>
+                          )}
                         </div>
                       )}
                     </details>

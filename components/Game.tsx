@@ -10,7 +10,7 @@ import DevPreview from "./overlays/DevPreview";
 import Hud from "./ui/Hud";
 import JourneyScale from "./ui/JourneyScale";
 import type { AudioState } from "./ui/AudioToggles";
-import { api } from "@/lib/client/api";
+import { api, captureDevKey } from "@/lib/client/api";
 import { createDeadlineClock, type DeadlineClock } from "@/lib/client/deadline";
 import { getAudio, loadPrefs } from "@/lib/audio/audio";
 import { MAX_SCORE } from "@/lib/game/config";
@@ -49,6 +49,9 @@ export default function Game() {
   const inFlight = useRef(false); // synchronous guard against duplicate submissions
   const reduceMotion = useRef(false);
   const audio = getAudio();
+
+  // ?devkey=<key> stores the developer key used to reveal answer banks (server-checked).
+  useEffect(() => captureDevKey(), []);
 
   useEffect(() => {
     reduceMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
