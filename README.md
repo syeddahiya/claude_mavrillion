@@ -1,69 +1,178 @@
-# Mavrillion (Milestone 3B: cinematic presentation, Stages A and B)
+# Mavrillion
 
-Daily UTA campus rarity-trivia game. Independent student project; not an official UTA service.
-Spec: `Mavrillion_Specification_v1.0.md` (project files). Architecture: `docs/ARCHITECTURE.md`.
-Content sources and provisional-rarity notice: `docs/CONTENT.md`.
-Milestone 3B: art direction `docs/3B-ART-DIRECTION.md`, geography `docs/3B-GEOGRAPHY.md`,
-asset licences `docs/ASSETS.md`, evidence and limitations `docs/3B-EVIDENCE.md`.
+A daily UTA campus trivia game you play in the browser. You answer seven questions, and every
+question has many right answers. **The less obvious your answer, the more points you get**, and
+the more points you have, the farther your car gets through the parking lot and the better your
+parking spot is at the end.
 
-One public page. A PixiJS parking-lot scene is mounted once; every state (intro, question,
-reveal, results) is a React overlay on top of it. Seven questions, 25 s each, server-validated
-answers, rarity scoring to a maximum of 700, a car that drives by score and parks in a free slot.
+This is an independent student project. It is not an official UTA service.
 
-## Run and test locally
+**Where it stands:** an early build, aimed at launching on January 4, 2027. It is not online yet,
+so you run it on your own computer. It plays one fixed set of sample questions, saves nothing,
+and needs no account and no database.
+
+## How to play
+
+- Each game is 7 rounds, with 25 seconds per question.
+- Type an answer and press Enter. Small typos are usually forgiven.
+- If an answer is not accepted, you can try again until the timer runs out. You can also skip.
+- Each accepted answer has a rarity tier:
+
+  | Tier | Points |
+  |---|---|
+  | Common | 10 |
+  | Familiar | 25 |
+  | Uncommon | 45 |
+  | Rare | 70 |
+  | Exceptional | 90 |
+  | Mavrillion | 100 |
+
+- A perfect game is 700 points. The tiers are the author's own estimates for now, not data about
+  what real players answer.
+
+## Run it on your computer
+
+You need about five minutes and an internet connection. It works on Windows, macOS and Linux.
+
+### 1. Install Node.js
+
+Download the current **LTS** version from [nodejs.org](https://nodejs.org) and run the installer.
+You need version 22.18 or newer.
+
+Then open a terminal (**PowerShell** on Windows, **Terminal** on macOS) and check it:
+
+```
+node -v
+npm -v
+```
+
+Both should print a version number. If you get "not found", close the terminal and open a new one.
+
+### 2. Get the code
+
+With [Git](https://git-scm.com/downloads):
+
+```
+git clone https://github.com/syeddahiya/claude_mavrillion.git
+cd claude_mavrillion
+```
+
+Without Git: on the GitHub page, click **Code**, then **Download ZIP**. Unzip it, and in your
+terminal go into the unzipped folder with `cd` (for example `cd Downloads/claude_mavrillion-main`).
+You are in the right folder if it has a file called `package.json`.
+
+### 3. Install and start
 
 ```
 npm install
-npm run dev            # http://localhost:3000
-npm test               # Vitest (unit + engine tests)
-npm run typecheck
-npm run build          # production build
-# Browser smoke test (plays all 7 rounds at desktop and mobile sizes, ~70 s, uses real 25 s timeout once):
-ROUND_SECRET=any-long-string PORT=3100 npm start &     # after npm run build
-node scripts/smoke.mjs http://localhost:3100            # needs Playwright's Chromium
-# Presentation evidence (screenshots, sync, 10 vs 100, performance) needs a dev-tools build:
-NEXT_PUBLIC_MAV_DEV_TOOLS=1 npm run build && ROUND_SECRET=any-long-string npm start -- -p 3100 &
-node scripts/evidence.mjs && python3 scripts/contrast.py docs/evidence/3b-evidence.json
+npm run dev
 ```
 
-Development preview: open `/?dev` in `npm run dev` (or a dev-tools build) for buttons that
-drive +10 / +70 / +100 points, park, and show live FPS. It never calls the game API.
-`?quality=low` selects the low-performance rendering path.
+`npm install` downloads the libraries and only needs to run once. When `npm run dev` says it is
+ready, open **http://localhost:3000** in your browser and press **Play**.
 
-Production requires `ROUND_SECRET` (long random string) to sign run tokens; dev uses a fixed fallback.
+Leave the terminal open while you play. Press `Ctrl+C` in it to stop the game. Next time, you only
+need `npm run dev`.
 
-**Answer banks are developer-only.** Players see their own answers and points after round 7,
-never the full list of accepted answers. To see the banks, set `MAV_DEV_KEY` (16+ characters)
-on the server and open the page once with `?devkey=<the same key>`; the key is stored in that
-browser and stripped from the address bar. With `MAV_DEV_KEY` unset, nobody can see them.
-`?devkey=` with an empty value removes the stored key. Note: this only hides answers in the
-game. The answer data itself lives in `data/challenge.ts`, so anyone who can read this
-repository can still see them.
-There is no ESLint config in this repo yet, so there is no lint script.
+No spoilers: the answers are in the code (`data/challenge.ts`), so don't open that file before
+you play.
 
-## Database (step 1 of the backend)
+### If something goes wrong
 
-Tables are in `db/migrations/`; question files and publishing are described in `docs/CONTENT.md`.
-The game itself does not use the database yet. Needs Node 22.18 or newer.
+| Problem | Fix |
+|---|---|
+| `npm` is "not recognized" or "command not found" | Install Node.js (step 1), then open a new terminal. |
+| PowerShell says running scripts is disabled | Use **Command Prompt** instead of PowerShell. |
+| `ENOENT ... package.json` | You are in the wrong folder. `cd` into the folder that has `package.json`. |
+| Errors about an unsupported Node version | Check `node -v` and install a newer version. |
+| Port 3000 is in use | The terminal prints another address, such as `http://localhost:3001`. Open that one. |
+| The game is slow or choppy | Add `?quality=low` to the address: `http://localhost:3000/?quality=low` |
+| No sound | Click anywhere on the page first (browsers block sound until you do), and check the sound buttons in the game. |
+
+## For developers
+
+Built with Next.js, React, TypeScript, PixiJS and Tailwind CSS. There is one page: the animated
+parking lot stays on screen the whole time, and the questions and results appear on top of it.
+Answers are checked and scored on the server. The art is drawn by code and the sound is
+synthesized in the browser.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm test` | Unit and engine tests |
+| `npm run typecheck` | TypeScript check |
+| `npm run build` | Production build |
+| `npm start` | Serves the production build (see below) |
+
+There is no linter set up yet.
+
+### Production build
+
+`npm start` needs a secret for signing game sessions. Create a file called `.env.local` in the
+project folder containing one line, with your own long random text:
 
 ```
-cp .env.example .env.local   # then set DATABASE_URL (Supabase transaction pooler string)
-npm run db:migrate           # create or update the tables
-TEST_DATABASE_URL=postgres://... npm test   # also runs the database tests (skipped otherwise)
+ROUND_SECRET=replace-this-with-a-long-random-string
 ```
 
-The database tests create a temporary database and drop it, so point them at a local Postgres.
+Then run `npm run build` and `npm start`. Never commit `.env.local`.
+
+### Developer views
+
+- `http://localhost:3000/?dev` (with `npm run dev`) adds buttons that drive and park the car, and
+  shows the frame rate.
+- Players only see their own answers after round 7, not the full list of accepted answers. To see
+  the lists, add `MAV_DEV_KEY=` followed by at least 16 characters to `.env.local`, restart the
+  server, and open the game once with `?devkey=` followed by the same key. Open it with an empty
+  `?devkey=` to remove it. This hides answers in the game only; anyone with the code can read them.
+
+### Browser tests
+
+`scripts/smoke.mjs` plays a full game at desktop and phone sizes. It uses Playwright, which is not
+installed by default. With a production build and `ROUND_SECRET` set up as above:
+
+```
+npm install --no-save playwright
+npx playwright install chromium
+npm run build
+npm start -- -p 3100
+```
+
+Then, in a second terminal in the same folder:
+
+```
+node scripts/smoke.mjs http://localhost:3100
+```
+
+### Database (not used by the game yet)
+
+The first backend step is in place: the database tables (`db/migrations/`) and tools for writing
+and publishing daily question files. **You do not need any of this to play.** To work on it, copy
+`.env.example` to `.env.local`, set `DATABASE_URL` to a Postgres connection string (the project
+uses Supabase), and run `npm run db:migrate`. `npm run content:check` checks question files and
+needs no database. To include the database tests in `npm test`, set `TEST_DATABASE_URL` to a
+local Postgres; they create a temporary database and drop it.
+
+### More documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Question files and publishing](docs/CONTENT.md)
+- [Art direction](docs/3B-ART-DIRECTION.md) and [campus geography](docs/3B-GEOGRAPHY.md)
+- [Asset sources and licences](docs/ASSETS.md)
+- [Test evidence and presentation limitations](docs/3B-EVIDENCE.md)
 
 ## Known limitations
 
-- **Stateless server, replayable tokens.** Run state lives in an HMAC-signed token. Nothing is
-  stored, so a client can replay an earlier token (e.g. re-answer a round within its original
-  25 s window, or re-open a finished run's results). Deadlines bound each replay window; there is
-  no persistent anti-replay, no cross-instance rate limiting and no one-run-per-day enforcement.
-  Those belong to the backend milestone.
-- **Clock starts on the server response**, so network latency to the player is lost time (typically
-  tens of ms). The countdown corrects for half the round-trip.
-- Rarity tiers are provisional judgment calls (see `docs/CONTENT.md`); Q6 (housing) is unverified.
-- Timeout path covered by the smoke test on desktop only (25 s real wait). Presentation limitations: `docs/3B-EVIDENCE.md`.
-- Ambiguous fuzzy matches are rejected with a "be more specific" message, not confirmed with the player.
-- No percentile, streaks, stats or daily scheduling (out of scope).
+- Nothing is stored on the server, so someone could replay an earlier request to redo a round
+  inside its 25 seconds. There is no one-game-per-day limit yet.
+- The timer starts when the server sends the question, so a slow connection costs a little time.
+- The sample questions and rarity tiers are provisional, and the housing question is unverified.
+  The answer lists are not complete.
+- An answer that could match two different accepted answers is rejected with a "be more specific"
+  message.
+- No streaks, stats or daily schedule yet.
+
+## Licence
+
+No licence has been chosen yet, so all rights are reserved. You are welcome to try the game; ask
+the owner before reusing the code or art.
