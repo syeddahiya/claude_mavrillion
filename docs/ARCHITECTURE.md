@@ -45,6 +45,13 @@ conditionals; SceneController API
 - **Content stays server-side.** `data/challenge.ts` is `server-only`; the production bundle was
   grep-checked for answer text. Pre-completion responses never contain answers.
 
+## Database
+
+Supabase Postgres, reached only from server code and scripts through the `postgres` package
+(no ORM, no Supabase SDK). Every table has row level security with no policies, so Supabase's
+public API exposes nothing. Schema changes are numbered SQL files. The game does not read the
+database yet.
+
 ## Matching pipeline (`lib/game/normalize.ts`)
 
 trim/lowercase/strip punctuation and diacritics/drop leading article > canonical + aliases >
