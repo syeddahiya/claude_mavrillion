@@ -135,10 +135,10 @@ describe("seven-round progression and scoring", () => {
     const end = play(ctx, advance, best);
     expect(end.score).toBe(MAX_SCORE);
     expect(end.done).toBe(true);
-    const res = val(runResults(ctx, end.token));
+    const res = val(runResults(ctx, end.token, { reveal: true }));
     expect(res.score).toBe(700);
     expect(res.rounds).toHaveLength(7);
-    expect(res.rounds[0].accepted.length).toBeGreaterThan(5);
+    expect(res.rounds[0].accepted!.length).toBeGreaterThan(5);
   });
   it("zero run (skips and timeouts) scores 0 and still completes", () => {
     const { ctx, advance } = setup();
@@ -162,6 +162,14 @@ describe("seven-round progression and scoring", () => {
     expect(r.ok === false && r.body.code).toBe("not_complete");
     const end = play(ctx, advance, best);
     expect(beginRound(ctx, end.token).ok).toBe(false);
+  });
+  it("keeps the answer bank from players even after completion", () => {
+    const { ctx, advance } = setup();
+    const end = play(ctx, advance, best);
+    const res = val(runResults(ctx, end.token));
+    expect(res.rounds).toHaveLength(7);
+    expect(res.rounds.every((r) => r.accepted === undefined)).toBe(true);
+    expect(JSON.stringify(res)).not.toMatch(/"accepted":|aliases/);
   });
   it("never leaks the answer bank before completion", () => {
     const { ctx } = setup();

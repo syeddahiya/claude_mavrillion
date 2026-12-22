@@ -8,7 +8,8 @@ Browser                                   Server (Next.js route handlers, statel
   > VALIDATING_ANSWER > ANSWER_REVEAL      /api/run/answer  judge answer (retries allowed)
   > VEHICLE_MOVEMENT > (loop) | FINAL_PARKING > RESULTS
                                            /api/run/finish  skip / timeout (0 pts)
-<PixiScene> mounted once, outside         /api/run/results answer banks, only after round 7
+<PixiScene> mounted once, outside         /api/run/results breakdown after round 7; answer
+                                           banks only with the developer key
 conditionals; SceneController API
 ```
 
@@ -38,6 +39,9 @@ conditionals; SceneController API
   entrance, open near the end, every 7th stall always free, islands never occupied. Final stall =
   first free standard stall at or ahead of the earned x plus a minimum turn lead; fallback = a
   synthetic free overflow bay.
+- **Answer banks are developer-only.** `/api/run/results` adds `accepted` lists only when the
+  `x-mav-dev-key` header matches `MAV_DEV_KEY` (compared as SHA-256 digests in constant time;
+  unset or short keys never match). Players get prompts and their own results only.
 - **Content stays server-side.** `data/challenge.ts` is `server-only`; the production bundle was
   grep-checked for answer text. Pre-completion responses never contain answers.
 

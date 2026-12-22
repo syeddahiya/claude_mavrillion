@@ -198,8 +198,11 @@ export function finishRound(ctx: Ctx, token: unknown, reason: unknown): Res<Fini
   return ok(advance(ctx, s, { o: reason, a: null, p: 0 }));
 }
 
-/** Answer banks and breakdown. Only available once all rounds are finished. */
-export function runResults(ctx: Ctx, token: unknown): Res<ResultsResponse> {
+/**
+ * Round-by-round breakdown, only once all rounds are finished. The answer banks
+ * are included only when `reveal` is set, which the route allows for the developer only.
+ */
+export function runResults(ctx: Ctx, token: unknown, opts: { reveal?: boolean } = {}): Res<ResultsResponse> {
   const s = decodeRun(token);
   if (!s) return fail(400, "invalid_token", "Invalid run");
   if (s.i < ctx.questions.length) return fail(403, "not_complete", "Run not complete");
@@ -213,9 +216,13 @@ export function runResults(ctx: Ctx, token: unknown): Res<ResultsResponse> {
         ...toResult(ctx, i, r),
         prompt: q.prompt,
         category: q.category,
-        accepted: [...q.answers]
-          .sort((a, b) => pointsForTier(b.tier) - pointsForTier(a.tier))
-          .map((a) => ({ label: a.label, tier: a.tier, points: pointsForTier(a.tier) })),
+        ...(opts.reveal
+          ? {
+              accepted: [...q.answers]
+                .sort((a, b) => pointsForTier(b.tier) - pointsForTier(a.tier))
+                .map((a) => ({ label: a.label, tier: a.tier, points: pointsForTier(a.tier) })),
+            }
+          : {}),
       };
     }),
   });

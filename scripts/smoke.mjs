@@ -27,6 +27,10 @@ for (const size of sizes) {
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(String(e)));
+  const resultsBodies = [];
+  page.on("response", async (r) => {
+    if (r.url().includes("/api/run/results")) resultsBodies.push(await r.text().catch(() => ""));
+  });
   await page.goto(base);
   await page.waitForSelector("canvas");
   await page.evaluate(() => (document.querySelector("canvas").dataset.marker = "same"));
@@ -60,9 +64,12 @@ for (const size of sizes) {
     await result.waitFor({ state: "detached", timeout: 20_000 });
   }
   await page.getByRole("region", { name: "Results" }).waitFor({ timeout: 30_000 });
-  await page.getByRole("button", { name: /see answers/i }).click();
+  await page.getByRole("button", { name: /your answers/i }).click();
   await page.locator("details summary").first().click();
-  await page.getByText(/Accepted answers \(\d+\)/).first().waitFor({ timeout: 10_000 });
+  await page.locator("details p.italic").first().waitFor({ timeout: 10_000 }); // the round's prompt
+  // Players must never receive or see the answer banks.
+  if (await page.getByText(/Accepted answers/).count()) throw new Error("Answer bank shown to a player");
+  if (resultsBodies.some((b) => b.includes('"accepted":['))) throw new Error("Answer bank sent to a player");
   const text = await page.getByRole("region", { name: "Results" }).innerText();
   const host = await page.evaluate(() => ({ ...document.getElementById("scene-host").dataset }));
   console.log(`\n== ${size.name} ==`);

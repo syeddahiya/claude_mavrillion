@@ -31,6 +31,14 @@ drive +10 / +70 / +100 points, park, and show live FPS. It never calls the game 
 `?quality=low` selects the low-performance rendering path.
 
 Production requires `ROUND_SECRET` (long random string) to sign run tokens; dev uses a fixed fallback.
+
+**Answer banks are developer-only.** Players see their own answers and points after round 7,
+never the full list of accepted answers. To see the banks, set `MAV_DEV_KEY` (16+ characters)
+on the server and open the page once with `?devkey=<the same key>`; the key is stored in that
+browser and stripped from the address bar. With `MAV_DEV_KEY` unset, nobody can see them.
+`?devkey=` with an empty value removes the stored key. Note: this only hides answers in the
+game. The answer data itself lives in `data/challenge.ts`, so anyone who can read this
+repository can still see them.
 There is no ESLint config in this repo yet, so there is no lint script.
 
 ## Known limitations

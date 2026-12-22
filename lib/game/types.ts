@@ -81,7 +81,8 @@ export interface ResultsResponse {
     RoundResult & {
       prompt: string;
       category: Category;
-      accepted: Array<{ label: string; tier: Tier; points: number }>;
+      /** The full answer bank. Present only for the developer (see lib/game/devkey.ts). */
+      accepted?: Array<{ label: string; tier: Tier; points: number }>;
     }
   >;
 }
