@@ -4,13 +4,18 @@ import {
 import type { Tier } from "@/lib/game/types";
 import { type Painted, rng } from "./art/canvas";
 import { CAR_MODELS, PAINTS, PLAYER_PAINT, type CarFrame, carDims, renderCar, renderWheel } from "./art/car3d";
-import { paintFarCampus, paintArena, paintLifeScience, paintResidenceHall, paintSEIR, type Landmark } from "./art/buildings";
+import {
+  paintActivitiesCenter, paintArena, paintCentralLibrary, paintFarCampus, paintLifeScience, paintResidenceHall, paintSEIR,
+  paintUniversityCenter, type Landmark,
+} from "./art/buildings";
 import {
   paintArrow, paintAsphalt, paintCloud, paintConcrete, paintGrass, paintGrassTuft, paintIsland, paintLamp, paintPond,
   paintRock, paintShrub, paintSign, paintSky, paintStallLine, paintSunBloom, paintTree, paintTreeShadow, paintTreeStrip,
   paintWheelStop, type TreeKind,
 } from "./art/env";
-import { paintBird, paintDuck, paintSquirrel, paintStudent, paintTurtle } from "./art/life";
+import {
+  paintBird, paintButterfly, paintCyclist, paintDuck, paintLeaf, paintMote, paintShuttle, paintSquirrel, paintStudent, paintTurtle,
+} from "./art/life";
 import { paintMascot } from "./art/mascot";
 import { MascotRig } from "./mascotRig";
 import {
@@ -185,18 +190,18 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     sky.anchor.set(0, 0);
     const bloom = spr(paintSunBloom());
     bloom.blendMode = "add";
-    bloom.alpha = 0.75;
+    bloom.alpha = 0.95;
     world.addChild(sky, bloom);
 
     // Clouds (very slow parallax + drift).
     const clouds = new Container();
     const cloudSprites: Array<{ s: Sprite; x: number; y: number; v: number }> = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 5; i++) {
       const r = rng(900 + i);
       const w = 220 + r() * 260;
       const c = spr(paintCloud(910 + i, w, w * 0.42, s));
       c.alpha = 0.92;
-      cloudSprites.push({ s: c, x: i * 640 + r() * 200, y: 80 + r() * 230, v: 4 + r() * 5 });
+      cloudSprites.push({ s: c, x: i * 900 + r() * 260, y: 70 + r() * 200, v: 4 + r() * 5 });
       clouds.addChild(c);
     }
     world.addChild(clouds);
@@ -248,9 +253,19 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     const ls = paintLifeScience(s);
     const lsSp = spr(ls);
     lsSp.position.set(seirLeft + seir.linkRight!.x, groundYAt(P.landmarks) + 1);
-    const res = paintResidenceHall(s);
-    const resSp = spr(res);
-    resSp.position.set(SCENERY.residenceHall * P.landmarks, groundYAt(P.landmarks) + 1);
+    // The rest of the campus, in route order (positions in world x; see SCENERY and docs/3B-GEOGRAPHY.md).
+    const placed: Array<{ sp: Sprite; x0: number; x1: number }> = [];
+    const place = (p: Landmark, worldX: number) => {
+      const sp = spr(p);
+      const x = worldX * P.landmarks;
+      sp.position.set(x, groundYAt(P.landmarks) + 1);
+      placed.push({ sp, x0: x, x1: x + p.w });
+      return sp;
+    };
+    const libSp = place(paintCentralLibrary(s), SCENERY.library);
+    const ucSp = place(paintUniversityCenter(s), SCENERY.universityCenter);
+    const resSp = place(paintResidenceHall(s), SCENERY.residenceHall);
+    const macSp = place(paintActivitiesCenter(s), SCENERY.activitiesCenter);
     // Mid-distance trees between buildings (the campus is well treed); none in front of SEIR's hall.
     const midTrees: Sprite[] = [];
     const midTreeTex: Record<string, Texture> = {};
@@ -263,8 +278,9 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     const r1 = rng(5);
     for (let x = seirLeft - 900; x < WORLD_END_X * P.landmarks + 600; x += 90 + r1() * 160) {
       const inSEIR = x > seirLeft + 360 && x < seirLeft + 820;
-      const inRes = x > SCENERY.residenceHall * P.landmarks + 40 && x < SCENERY.residenceHall * P.landmarks + 720;
-      if (inSEIR || inRes || (x > seirLeft + 820 && x < lsEnd - 40 && r1() < 0.75)) continue;
+      // Keep tree trunks off building fronts, but let a few overlap the ends for depth.
+      const inBuilding = placed.some((b) => x > b.x0 + 60 && x < b.x1 - 60);
+      if (inSEIR || inBuilding || (x > seirLeft + 820 && x < lsEnd - 40 && r1() < 0.75)) continue;
       const key = Object.keys(midTreeTex)[Math.floor(r1() * 4)];
       const t = new Sprite(midTreeTex[key]);
       t.anchor.set(0.5, 1);
@@ -273,7 +289,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       t.scale.y = 0.85 + r1() * 0.3;
       midTrees.push(t);
     }
-    landmarks.addChild(...midTrees.filter((t) => t.y < groundYAt(P.landmarks) + 8), seirSp, lsSp, resSp, ...midTrees.filter((t) => t.y >= groundYAt(P.landmarks) + 8));
+    landmarks.addChild(...midTrees.filter((t) => t.y < groundYAt(P.landmarks) + 8), seirSp, lsSp, libSp, ucSp, resSp, macSp, ...midTrees.filter((t) => t.y >= groundYAt(P.landmarks) + 8));
     world.addChild(landmarks);
 
     // Mitchell Street (p .42): a thin road with occasional traffic.
@@ -290,6 +306,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     const trafficTex = [0, 1, 2, 3].map((i) =>
       tex(renderCar({ model: CAR_MODELS[i % CAR_MODELS.length], paint: Object.values(PAINTS)[(i * 3) % 11], yaw: i % 2 ? Math.PI : 0, scale: s * P.mitchell, noShadow: true })),
     );
+    const shuttleTex = tex(paintShuttle(s * P.mitchell));
     const trafficLayer = new Container();
     mitchell.addChild(trafficLayer);
     world.addChild(mitchell);
@@ -533,6 +550,29 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       lot.addChild(sp);
       walkers.push(w);
     }
+    // Cyclists on the back sidewalk (faster than walkers).
+    const riderTex = Array.from({ length: 3 }, (_, v) => Array.from({ length: 4 }, (_, f) => tex(paintCyclist(v, f, s))));
+    const riders: Array<{ s: Sprite; v: number; x: number; dir: number; variant: number; y: number; ph: number }> = [];
+    for (let i = 0; i < 2; i++) {
+      const sp = new Sprite(riderTex[i][0]);
+      sp.anchor.set(0.5, 1);
+      const w = { s: sp, v: 150 + i * 30, x: 300 + i * 1300, dir: i ? -1 : 1, variant: i, y: LOT_BACK_Y + 20 + i * 6, ph: 0 };
+      sp.zIndex = w.y;
+      lot.addChild(sp);
+      riders.push(w);
+    }
+    // Butterflies over the lawn verge and islands.
+    const butterflyTex = [
+      [tex(paintButterfly(0, s)), tex(paintButterfly(1, s))],
+      [tex(paintButterfly(0, s, "#f5f0e2")), tex(paintButterfly(1, s, "#f5f0e2"))],
+    ];
+    const butterflies = Array.from({ length: 3 }, (_, i) => {
+      const sp = new Sprite(butterflyTex[i % 2][0]);
+      sp.anchor.set(0.5);
+      sp.zIndex = LOT_BACK_Y + 40;
+      lot.addChild(sp);
+      return { s: sp, x: 200 + i * 900, y: LOT_BACK_Y - 30, ph: i * 2.1, kind: i % 2 };
+    });
     const squirrelTex = [tex(paintSquirrel(0, s)), tex(paintSquirrel(1, s))];
     const squirrel = { s: new Sprite(squirrelTex[0]), x: 1500, home: 1500, t: 0, dir: 1 };
     squirrel.s.anchor.set(0.5, 0.86);
@@ -607,6 +647,26 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     }
     world.addChild(fore);
 
+    // Sunlit air: pollen motes and the odd drifting leaf, in screen space with a little parallax.
+    const air = new Container();
+    const moteTex = tex(paintMote(s));
+    const leafTex = [0, 1, 2, 3].map((i) => tex(paintLeaf(i, s)));
+    const r4 = rng(41);
+    const motes = Array.from({ length: 24 }, () => {
+      const sp = new Sprite(moteTex);
+      sp.anchor.set(0.5);
+      sp.blendMode = "add";
+      air.addChild(sp);
+      return { s: sp, x: r4() * 2000, y: 200 + r4() * 700, ph: r4() * 6.28, sz: 0.5 + r4() * 0.9, k: 0.8 + r4() * 0.5 };
+    });
+    const leaves = Array.from({ length: 5 }, (_, i) => {
+      const sp = new Sprite(leafTex[i % 4]);
+      sp.anchor.set(0.5);
+      air.addChild(sp);
+      return { s: sp, x: r4() * 2000, y: r4() * 900, ph: r4() * 6.28, v: 18 + r4() * 16 };
+    });
+    world.addChild(air);
+
     // Screen-space effects.
     const rays = new Sprite(tex(raysPaint()));
     rays.anchor.set(0.5);
@@ -635,7 +695,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     return {
       root, world, sky, bloom, clouds, cloudSprites, birds, birdTex, far, treesFar, landmarks, mitchell, road, roadCurb,
       trafficLayer, traffic, trafficTex, lawn, pondLayer, pond, disp, dispSprite, ripples, turtles, ducks, duckTex, bridge,
-      bridgeWalkers, studentTex, ground, sidewalkBack, asphalt, sidewalkFront, verge, curbs, lot, culled, swaying, walkers,
+      bridgeWalkers, studentTex, riderTex, riders, butterflyTex, butterflies, air, motes, leaves, shuttleTex, ground, sidewalkBack, asphalt, sidewalkFront, verge, curbs, lot, culled, swaying, walkers,
       squirrel, squirrelTex, player, carBody, body, wheels, yawFrames, tailGlows, turnGlows, mascot, mascotShadow, fore, fx,
       sparkTex, flash, rays, pin, particles: [] as Particle[], bridgeKey: "",
     };
@@ -866,8 +926,8 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     G.sky.position.set(0, -topExtra - 2);
     G.sky.width = visW;
     G.sky.height = topExtra + 580;
-    G.bloom.position.set(visW * 0.04, -topExtra - 40);
-    G.bloom.scale.set(2.2 + Math.sin(time * 0.4) * 0.03);
+    G.bloom.position.set(visW * 0.1, -topExtra + 70);
+    G.bloom.scale.set(1.9 + Math.sin(time * 0.4) * 0.03);
 
     // clouds drift + very slow parallax, wrapped
     const span = visW + 900;
@@ -980,9 +1040,10 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     if (trafficTimer <= 0 && !reduceMotion) {
       trafficTimer = 3 + Math.random() * 6;
       const dir = Math.random() < 0.5 ? 1 : -1;
-      const sp = new Sprite(G.trafficTex[(dir > 0 ? 0 : 1) + 2 * Math.floor(Math.random() * 2)]);
-      sp.anchor.set(0.5, 0.78);
-      sp.scale.set(P.mitchell);
+      const bus = Math.random() < 0.22;
+      const sp = new Sprite(bus ? G.shuttleTex : G.trafficTex[(dir > 0 ? 0 : 1) + 2 * Math.floor(Math.random() * 2)]);
+      sp.anchor.set(0.5, bus ? 0.9 : 0.78);
+      sp.scale.set(P.mitchell * (bus && dir < 0 ? -1 : 1), P.mitchell);
       const lx = camX * P.mitchell + (dir > 0 ? -visW / 2 - 120 : visW / 2 + 120);
       const y = groundYAt(P.mitchell) + (dir > 0 ? 3 : -3);
       G.trafficLayer.addChild(sp);
@@ -1007,6 +1068,56 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       w.s.texture = G.studentTex[w.variant][reduceMotion ? 0 : frame];
       w.s.scale.x = w.dir;
       w.s.position.set(w.x, w.y);
+    }
+    // Cyclists
+    for (const w of G.riders) {
+      if (!reduceMotion) {
+        w.x += w.dir * w.v * dt;
+        w.ph += dt * w.v * 0.08;
+      }
+      const rel = w.x - camX;
+      if (rel > visW / 2 + 400) w.x -= visW + 800;
+      if (rel < -visW / 2 - 400) w.x += visW + 800;
+      w.s.texture = G.riderTex[w.variant][Math.floor(w.ph) % 4];
+      w.s.scale.x = w.dir;
+      w.s.position.set(w.x, w.y);
+    }
+    // Butterflies flutter along the verge, staying near the camera.
+    for (const b of G.butterflies) {
+      if (!reduceMotion) {
+        b.ph += dt;
+        b.x += Math.sin(b.ph * 0.7) * 40 * dt + 12 * dt;
+      }
+      const rel = b.x - camX;
+      if (rel > visW / 2 + 200) b.x -= visW + 400;
+      if (rel < -visW / 2 - 200) b.x += visW + 400;
+      b.s.texture = G.butterflyTex[b.kind][Math.floor(b.ph * 14) % 2];
+      b.s.position.set(b.x, b.y + Math.sin(b.ph * 2.3) * 14 + Math.sin(b.ph * 5.1) * 4);
+    }
+    // Sunlit motes and drifting leaves (screen space, slight parallax, wrapped).
+    {
+      const wrapW = visW + 200;
+      for (const m of G.motes) {
+        if (!reduceMotion) m.ph += dt * 0.6;
+        const x = ((((m.x - camX * 1.15 * 0.25 + Math.sin(m.ph) * 30) % wrapW) + wrapW) % wrapW) - 100;
+        m.s.position.set(x, m.y + Math.sin(m.ph * 0.8) * 20 - topExtra * 0.2);
+        m.s.alpha = quality === "low" ? 0 : 0.35 + 0.35 * Math.sin(m.ph * 1.7) ** 2;
+        m.s.scale.set(m.sz * m.k);
+      }
+      for (const l of G.leaves) {
+        if (!reduceMotion) {
+          l.ph += dt;
+          l.y += l.v * dt;
+          if (l.y > 1000) {
+            l.y = 150 + Math.random() * 200;
+            l.x = Math.random() * wrapW;
+          }
+        }
+        const x = ((((l.x - camX * 0.35 + Math.sin(l.ph * 1.3) * 40) % wrapW) + wrapW) % wrapW) - 100;
+        l.s.position.set(x, l.y);
+        l.s.rotation = Math.sin(l.ph * 2) * 0.9;
+        l.s.scale.y = 0.5 + 0.5 * Math.abs(Math.cos(l.ph * 2));
+      }
     }
     // Students crossing the bridge
     if (bridgeStudents.length < (quality === "high" ? 3 : 1) && Math.random() < dt * 0.3 && !reduceMotion) {

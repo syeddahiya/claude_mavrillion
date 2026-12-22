@@ -146,7 +146,7 @@ export function canopy(
   density = 1,
 ) {
   const r = rng(seed);
-  const n = Math.round(46 * density * Math.sqrt((rx * ry) / 2500));
+  const n = Math.round(60 * density * Math.sqrt((rx * ry) / 2500));
   // Base mass in shadow tone so gaps never show sky through the middle.
   g.fillStyle = rgb(palette.dark);
   g.beginPath();
@@ -185,5 +185,35 @@ export function canopy(
       g.ellipse(x - s * 0.25, y - s * 0.3, s * 0.42, s * 0.28, -0.4, 0, Math.PI * 2);
       g.fill();
     }
+    // Self-shadow under each cluster so the crown reads as layered volume.
+    if (lit < 0.6) {
+      g.fillStyle = rgb(palette.dark, 0.22);
+      g.beginPath();
+      g.ellipse(x + s * 0.1, y + s * 0.55, s * 0.7, s * 0.22, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  // Leafy, broken silhouette: small tufts along the outline instead of a clean ellipse.
+  const tufts = Math.round((Math.PI * (rx + ry)) / 9);
+  for (let i = 0; i < tufts; i++) {
+    const a = (i / tufts) * Math.PI * 2 + r() * 0.2;
+    const x = cx + Math.cos(a) * rx * (0.9 + r() * 0.12);
+    const y = cy + Math.sin(a) * ry * (0.86 + r() * 0.1);
+    const lit = Math.max(0, Math.min(1, 0.55 - Math.cos(a) * 0.3 - Math.sin(a) * 0.5));
+    g.fillStyle = rgb(lit < 0.5 ? mix(palette.dark, palette.mid, lit * 2) : mix(palette.mid, palette.light, (lit - 0.5) * 2));
+    g.beginPath();
+    g.arc(x, y, Math.min(rx, ry) * (0.04 + r() * 0.05), 0, Math.PI * 2);
+    g.fill();
+  }
+  // Leaf texture: fine speckles, lighter on the sunlit upper left.
+  const dots = Math.round(n * 5);
+  for (let i = 0; i < dots; i++) {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r());
+    const x = cx + Math.cos(a) * rx * d * 0.92;
+    const y = cy + Math.sin(a) * ry * d * 0.88;
+    const lit = 0.55 - ((x - cx) / rx) * 0.3 - ((y - cy) / ry) * 0.5;
+    g.fillStyle = lit > 0.55 ? rgb(palette.glow, 0.45) : rgb(palette.dark, 0.4);
+    g.fillRect(x, y, 1.2, 1);
   }
 }

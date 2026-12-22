@@ -463,3 +463,246 @@ export function paintFarCampus(scale: number): Painted {
     g.fillRect(512, Hh - 182, 80, 14);
   }, [0, 190]);
 }
+
+const PRECAST = hex("#e3d8c2");
+const PRECAST_SHADE = hex("#b9ab92");
+
+/** A flag on a pole (anchor at the pole base). Drawn into the building canvas. */
+function flagpole(g: Ctx, x: number, base: number, h: number, color: RGB, seed: number) {
+  g.strokeStyle = rgb(H(hex("#d7dade")));
+  g.lineWidth = 1.4;
+  g.beginPath();
+  g.moveTo(x, base);
+  g.lineTo(x, base - h);
+  g.stroke();
+  const r = rng(seed);
+  g.fillStyle = rgb(H(color));
+  g.beginPath();
+  g.moveTo(x + 0.7, base - h + 2);
+  const fw = 26;
+  const fh = 15;
+  g.bezierCurveTo(x + fw * 0.4, base - h - 2 + r() * 3, x + fw * 0.7, base - h + 5, x + fw, base - h + 2 + r() * 2);
+  g.lineTo(x + fw, base - h + 2 + fh);
+  g.bezierCurveTo(x + fw * 0.7, base - h + fh + 5, x + fw * 0.4, base - h + fh - 1, x + 0.7, base - h + fh + 2);
+  g.closePath();
+  g.fill();
+  g.fillStyle = "rgba(255,255,255,0.18)";
+  g.fillRect(x + 1, base - h + 3, fw * 0.45, 3);
+}
+
+/** Broad plaza steps in front of a building (local coordinates, base = ground line). */
+function steps(g: Ctx, x: number, base: number, w: number, n = 4) {
+  for (let i = 0; i < n; i++) {
+    const y = base - (n - i) * 2.6;
+    g.fillStyle = rgb(H(shade(CONCRETE, i % 2 ? 0.98 : 1.06)));
+    g.fillRect(x - i * 6, y, w + i * 12, 2.6);
+  }
+}
+
+/**
+ * Central Library: the six-storey block at the heart of campus, facing the
+ * Library Mall. Interpreted as a mid-century precast facade with deep vertical
+ * fins over dark glazing, a recessed glass ground floor and a top-floor band.
+ */
+export function paintCentralLibrary(scale: number): Landmark {
+  const u = unitsPerMetreAt(P.landmarks);
+  const W = 600;
+  const Hh = 28 * u;
+  const mall = 150; // plaza to the left with flags
+  return paint(
+    W + mall + 20,
+    Hh + 30,
+    scale,
+    (g) => {
+      const base = Hh + 30;
+      const x0 = mall;
+      const top = base - Hh;
+      const ground = 4.6 * u;
+      // Body
+      g.fillStyle = vgrad(g, top, base, [
+        [0, rgb(H(shade(PRECAST, 1.06)))],
+        [1, rgb(H(shade(PRECAST, 0.9)))],
+      ]);
+      g.fillRect(x0, top, W, Hh - ground);
+      // Glazing strips between fins (floors 2-5)
+      const fins = 22;
+      const fw = W / fins;
+      const glazeTop = top + 4.4 * u;
+      const glazeH = Hh - ground - 4.4 * u - 6;
+      for (let i = 0; i < fins; i++) {
+        const gx = x0 + i * fw + fw * 0.3;
+        glass(g, gx, glazeTop, fw * 0.4, glazeH, 500 + i, { tint: hex("#7f9cb3") });
+        // floor lines across the slot
+        g.fillStyle = rgb(H(PRECAST_SHADE), 0.8);
+        for (let f = 1; f < 4; f++) g.fillRect(gx, glazeTop + (glazeH / 4) * f, fw * 0.4, 2);
+        // fin shadow (sun from the west: shadow on each fin's east side)
+        g.fillStyle = rgb(H(shade(PRECAST, 0.74)), 0.7);
+        g.fillRect(gx + fw * 0.4, glazeTop, fw * 0.08, glazeH);
+      }
+      // Top-floor band with a continuous ribbon window
+      g.fillStyle = rgb(H(shade(PRECAST, 1.1)));
+      g.fillRect(x0 - 6, top - 6, W + 12, 8);
+      glass(g, x0 + 8, top + 1.2 * u, W - 16, 1.6 * u, 590);
+      mullions(g, x0 + 8, top + 1.2 * u, W - 16, 1.6 * u, 24, 1.6 * u, H(PRECAST_SHADE), 0.8);
+      shadowBand(g, x0, top + 2, W, 10, 0.25);
+      // Recessed glass ground floor behind slim columns
+      const gy = base - ground;
+      g.fillStyle = rgb(H(shade(PRECAST, 0.62)));
+      g.fillRect(x0, gy, W, ground);
+      glass(g, x0 + 10, gy + 6, W - 20, ground - 8, 591, { interior: true });
+      people(g, x0 + 10, base - 2, W - 20, ground, 77);
+      shadowBand(g, x0, gy, W, 14, 0.45);
+      g.fillStyle = rgb(H(shade(PRECAST, 1.02)));
+      for (let i = 0; i <= 12; i++) g.fillRect(x0 + (W / 12) * i - 2.5, gy, 5, ground);
+      // East return in shade
+      g.fillStyle = rgb(H(shade(PRECAST, 0.7)));
+      g.fillRect(x0 + W, top - 6, 12, Hh + 6);
+      // Library Mall: flags and steps
+      steps(g, x0 + 40, base, W - 80);
+      flagpole(g, 30, base, 9 * u, hex("#1f4f8a"), 1);
+      flagpole(g, 70, base, 10 * u, hex("#b83a2e"), 2);
+      flagpole(g, 110, base, 9 * u, hex("#e0812f"), 3);
+      g.fillStyle = rgb(H(shade(CONCRETE, 1.04)));
+      g.fillRect(0, base - 3, mall + 10, 3);
+    },
+    [0, Hh + 30],
+  );
+}
+
+/**
+ * University Center: the student union. Interpreted as warm brick wings either
+ * side of a tall glazed atrium with a shallow vaulted roof and a wide canopy.
+ */
+export function paintUniversityCenter(scale: number): Landmark {
+  const u = unitsPerMetreAt(P.landmarks);
+  const W = 620;
+  const Hh = 15 * u;
+  const atriumW = 190;
+  return paint(
+    W + 20,
+    Hh + 46,
+    scale,
+    (g) => {
+      const base = Hh + 46;
+      const wing = (W - atriumW) / 2;
+      brickBlock(g, 0, base - Hh, wing, Hh, 3, 41, true, hex("#b06247"));
+      brickBlock(g, wing + atriumW, base - Hh, wing, Hh, 3, 42, true, hex("#b06247"));
+      // Atrium: taller glass box with a vaulted roof
+      const ay = base - Hh - 26;
+      glass(g, wing, ay, atriumW, Hh + 26, 610, { interior: true });
+      mullions(g, wing, ay, atriumW, Hh + 26, 19, (Hh + 26) / 4, H(ALUMINIUM), 0.8);
+      g.fillStyle = rgb(H(shade(ALUMINIUM, 1.05)));
+      g.beginPath();
+      g.moveTo(wing - 6, ay + 2);
+      g.quadraticCurveTo(wing + atriumW / 2, ay - 26, wing + atriumW + 6, ay + 2);
+      g.lineTo(wing + atriumW + 6, ay + 6);
+      g.quadraticCurveTo(wing + atriumW / 2, ay - 20, wing - 6, ay + 6);
+      g.closePath();
+      g.fill();
+      people(g, wing + 6, base - 2, atriumW - 12, Hh / 3, 88);
+      people(g, wing + 6, base - Hh / 3 - 2, atriumW - 12, Hh / 3, 89);
+      // Entrance canopy and steps
+      g.fillStyle = rgb(H(hex("#2f5e8f")));
+      g.fillRect(wing - 20, base - 3.4 * u, atriumW + 40, 5);
+      g.fillStyle = "rgba(30,36,60,0.25)";
+      g.fillRect(wing - 20, base - 3.4 * u + 5, atriumW + 40, 6);
+      steps(g, wing + 10, base, atriumW - 20, 3);
+    },
+    [0, Hh + 46],
+  );
+}
+
+/**
+ * Maverick Activities Center (the campus gym). Interpreted as a long modern
+ * recreation hall: a full-height glass front showing courts, a climbing wall
+ * and a running track, under a sweeping metal roof with a deep sunshade.
+ */
+export function paintActivitiesCenter(scale: number): Landmark {
+  const u = unitsPerMetreAt(P.landmarks);
+  const W = 860;
+  const Hh = 16 * u;
+  return paint(
+    W + 30,
+    Hh + 40,
+    scale,
+    (g) => {
+      const base = Hh + 40;
+      const top = base - Hh;
+      // Solid metal-panel end block (left)
+      const endW = 170;
+      g.fillStyle = vgrad(g, top - 14, base, [
+        [0, rgb(H(hex("#aeb9c3")))],
+        [1, rgb(H(hex("#7f8c98")))],
+      ]);
+      g.fillRect(0, top - 14, endW, Hh + 14);
+      g.strokeStyle = rgb(H(hex("#8a96a1")), 0.7);
+      g.lineWidth = 0.8;
+      g.beginPath();
+      for (let x = 10; x < endW; x += 14) {
+        g.moveTo(x, top - 14);
+        g.lineTo(x, base);
+      }
+      g.stroke();
+      // Orange accent stripe and a blue band
+      g.fillStyle = rgb(H(hex("#e0782f")));
+      g.fillRect(0, top + Hh * 0.38, endW, 5);
+      g.fillStyle = rgb(H(hex("#2f5e8f")));
+      g.fillRect(0, top + Hh * 0.38 + 5, endW, 3);
+      // Glass hall
+      const gx = endW;
+      const gw = W - endW;
+      // Interior first, then glass on top at partial opacity so the activity shows through.
+      g.fillStyle = rgb(H(hex("#bf9a68")));
+      g.fillRect(gx, top, gw, Hh); // court floor and walls (warm wood)
+      g.fillStyle = rgb(H(hex("#a07a4a")));
+      g.fillRect(gx, base - 2.4 * u, gw, 2.4 * u);
+      // Running track at mezzanine level
+      g.fillStyle = rgb(H(hex("#b6503a")));
+      g.fillRect(gx, top + Hh * 0.45, gw, 6);
+      // Climbing wall with holds
+      const cwx = gx + 30;
+      g.fillStyle = rgb(H(hex("#8e9aa6")));
+      g.fillRect(cwx, top + 8, 70, Hh - 8);
+      const r = rng(71);
+      for (let i = 0; i < 40; i++) {
+        g.fillStyle = rgb(H(hex(["#e0412f", "#f2c230", "#2f9be0", "#3fbf5a"][i % 4])));
+        g.beginPath();
+        g.arc(cwx + 6 + r() * 58, top + 12 + r() * (Hh - 20), 1.6, 0, Math.PI * 2);
+        g.fill();
+      }
+      // Basketball hoops
+      for (const hx of [gx + 230, gx + 560]) {
+        g.fillStyle = rgb(H(hex("#fafafa")));
+        g.fillRect(hx - 10, base - 4.2 * u, 20, 12);
+        g.strokeStyle = rgb(H(hex("#e0782f")));
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(hx - 5, base - 4.2 * u + 13);
+        g.lineTo(hx + 5, base - 4.2 * u + 13);
+        g.stroke();
+      }
+      people(g, gx + 120, base - 2, gw - 140, 3.2 * u, 99);
+      people(g, gx + 120, top + Hh * 0.45, gw - 140, 3.2 * u, 98);
+      // Glass over it
+      g.globalAlpha = 0.38;
+      glass(g, gx, top, gw, Hh, 720);
+      g.globalAlpha = 1;
+      mullions(g, gx, top, gw, Hh, 36, Hh / 3, H(ALUMINIUM), 0.9);
+      // Sweeping roof with a deep sunshade
+      g.fillStyle = rgb(H(hex("#e7eaec")));
+      g.beginPath();
+      g.moveTo(endW - 10, top - 4);
+      g.quadraticCurveTo(endW + gw * 0.5, top - 34, W + 24, top - 10);
+      g.lineTo(W + 24, top - 2);
+      g.quadraticCurveTo(endW + gw * 0.5, top - 24, endW - 10, top + 4);
+      g.closePath();
+      g.fill();
+      shadowBand(g, gx, top, gw, 22, 0.35);
+      // Entry canopy
+      g.fillStyle = rgb(H(hex("#2f5e8f")));
+      g.fillRect(gx - 26, base - 3.2 * u, 120, 5);
+      steps(g, gx - 10, base, 90, 3);
+    },
+    [0, Hh + 40],
+  );
+}

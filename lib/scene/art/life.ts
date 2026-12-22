@@ -198,3 +198,203 @@ export function paintSquirrel(frame: number, scale: number): Painted {
 }
 
 export { rgb };
+
+/**
+ * A campus shuttle bus seen from the lot, three-quarter side (generic livery,
+ * no UTA marks). Facing right; flip x for the other direction. Size in lot units,
+ * scale the sprite by the layer's parallax. Anchor = middle of the wheel line.
+ */
+export function paintShuttle(scale: number): Painted {
+  const L = 10.5 * U;
+  const Hb = 3.0 * U * 0.94;
+  const roof = 0.55 * U;
+  const w = L + 10;
+  const h = Hb + roof + 14;
+  return paint(w, h, scale, (g) => {
+    const x0 = 4;
+    const top = 4 + roof;
+    const base = top + Hb;
+    // Roof (seen from slightly above)
+    g.fillStyle = "#e9edf0";
+    g.beginPath();
+    g.moveTo(x0 + 12, top);
+    g.lineTo(x0 + 26, 4);
+    g.lineTo(x0 + L - 8, 4);
+    g.lineTo(x0 + L, top);
+    g.closePath();
+    g.fill();
+    // Body
+    g.fillStyle = "#f6f7f5";
+    g.beginPath();
+    g.moveTo(x0 + 10, top);
+    g.lineTo(x0 + L - 2, top);
+    g.quadraticCurveTo(x0 + L + 4, top + 4, x0 + L + 4, top + 18);
+    g.lineTo(x0 + L + 4, base - 6);
+    g.lineTo(x0, base - 6);
+    g.lineTo(x0, top + 14);
+    g.quadraticCurveTo(x0, top, x0 + 10, top);
+    g.fill();
+    // Livery: blue skirt and an orange stripe
+    g.fillStyle = "#2f5e8f";
+    g.fillRect(x0, base - Hb * 0.36, L + 4, Hb * 0.36 - 6);
+    g.fillStyle = "#e0782f";
+    g.fillRect(x0, base - Hb * 0.4, L + 4, 4);
+    // Windows (tinted), windshield at the front
+    const wy = top + 6;
+    const wh = Hb * 0.36;
+    for (let i = 0; i < 6; i++) {
+      const wx = x0 + 18 + i * ((L - 60) / 6);
+      g.fillStyle = "#3c5670";
+      g.fillRect(wx, wy, (L - 60) / 6 - 5, wh);
+      g.fillStyle = "rgba(255,255,255,0.22)";
+      g.fillRect(wx + 2, wy + 2, 6, wh - 4);
+    }
+    g.fillStyle = "#33495f";
+    g.fillRect(x0 + L - 30, wy - 2, 30, wh + 10);
+    g.fillStyle = "rgba(255,255,255,0.25)";
+    g.fillRect(x0 + L - 26, wy, 8, wh + 4);
+    // Door
+    g.fillStyle = "#2b3d50";
+    g.fillRect(x0 + L - 48, wy, 14, Hb - 14);
+    // Wheels
+    for (const wx of [x0 + 28, x0 + L - 34]) {
+      g.fillStyle = "#1e2126";
+      g.beginPath();
+      g.arc(wx, base - 6, 9, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#9aa1a8";
+      g.beginPath();
+      g.arc(wx, base - 6, 4, 0, Math.PI * 2);
+      g.fill();
+    }
+    // Head and tail lights
+    g.fillStyle = "#fff4c8";
+    g.fillRect(x0 + L + 1, base - 16, 3, 4);
+    g.fillStyle = "#c43a2e";
+    g.fillRect(x0, base - 18, 3, 5);
+  }, [4 + L / 2, 4 + roof + Hb - 2]);
+}
+
+/** A cyclist riding right, side-on. `frame` 0..3 turns the pedals. Anchor = wheel contact. */
+export function paintCyclist(variant: number, frame: number, scale: number): Painted {
+  const r = rng(variant * 53 + 11);
+  const shirt = SHIRTS[(variant + 3) % SHIRTS.length];
+  const skin = SKIN[Math.floor(r() * SKIN.length)];
+  const frameCol = ["#2f5e8f", "#c4554d", "#3f4a5c", "#6b8f5e"][variant % 4];
+  const w = 1.9 * U;
+  const h = 1.75 * U * 0.94;
+  return paint(w + 6, h + 4, scale, (g) => {
+    const ground = h + 2;
+    const wr = 0.34 * U;
+    const back = 3 + wr;
+    const front = w + 3 - wr;
+    // Wheels
+    g.strokeStyle = "#23262b";
+    g.lineWidth = 2;
+    for (const x of [back, front]) {
+      g.beginPath();
+      g.arc(x, ground - wr, wr, 0, Math.PI * 2);
+      g.stroke();
+    }
+    // Frame
+    const crank = { x: (back + front) / 2 - 3, y: ground - wr };
+    const seat = { x: crank.x - 6, y: ground - wr - 0.55 * U };
+    const bar = { x: front - 6, y: ground - wr - 0.62 * U };
+    g.strokeStyle = frameCol;
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.moveTo(back, ground - wr);
+    g.lineTo(crank.x, crank.y);
+    g.lineTo(seat.x, seat.y);
+    g.lineTo(back, ground - wr);
+    g.moveTo(crank.x, crank.y);
+    g.lineTo(bar.x, bar.y);
+    g.lineTo(front, ground - wr);
+    g.moveTo(seat.x, seat.y);
+    g.lineTo(bar.x, bar.y);
+    g.stroke();
+    // Rider: legs follow the pedals
+    const a = (frame / 4) * Math.PI * 2;
+    const pedal = (k: number) => ({ x: crank.x + Math.cos(a + k) * 6, y: crank.y + Math.sin(a + k) * 6 });
+    const hip = { x: seat.x + 1, y: seat.y - 3 };
+    g.strokeStyle = PANTS[variant % PANTS.length];
+    g.lineWidth = 3.2;
+    g.lineCap = "round";
+    for (const k of [0, Math.PI]) {
+      const p = pedal(k);
+      const knee = { x: (hip.x + p.x) / 2 + 6, y: (hip.y + p.y) / 2 - 4 };
+      g.beginPath();
+      g.moveTo(hip.x, hip.y);
+      g.lineTo(knee.x, knee.y);
+      g.lineTo(p.x, p.y);
+      g.stroke();
+    }
+    // Torso leaning forward, arm to the bars, head
+    const sh = { x: hip.x + 10, y: hip.y - 0.5 * U };
+    g.strokeStyle = shirt;
+    g.lineWidth = 6;
+    g.beginPath();
+    g.moveTo(hip.x, hip.y);
+    g.lineTo(sh.x, sh.y);
+    g.stroke();
+    g.strokeStyle = skin;
+    g.lineWidth = 2.4;
+    g.beginPath();
+    g.moveTo(sh.x, sh.y);
+    g.lineTo(bar.x, bar.y);
+    g.stroke();
+    g.fillStyle = skin;
+    g.beginPath();
+    g.arc(sh.x + 4, sh.y - 7, 4.4, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = ["#f1ede3", "#2f5e8f", "#e07a3a"][variant % 3]; // helmet
+    g.beginPath();
+    g.arc(sh.x + 4, sh.y - 8.5, 4.8, Math.PI, Math.PI * 2);
+    g.fill();
+  }, [(w + 6) / 2, h + 2]);
+}
+
+/** A small butterfly; `frame` 0..1 for wing beats. */
+export function paintButterfly(frame: number, scale: number, color = "#f2a23a"): Painted {
+  return paint(14, 12, scale, (g) => {
+    const open = frame === 0 ? 1 : 0.35;
+    g.fillStyle = color;
+    g.beginPath();
+    g.ellipse(7 - 3.4 * open, 5, 3.4 * open, 3.4, -0.3, 0, Math.PI * 2);
+    g.ellipse(7 + 3.4 * open, 5, 3.4 * open, 3.4, 0.3, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "#2a2a2a";
+    g.fillRect(6.4, 2.5, 1.2, 7);
+  }, [7, 6]);
+}
+
+/** A sunlit mote of pollen or dust: a tiny soft glow. */
+export function paintMote(scale: number): Painted {
+  return paint(12, 12, scale, (g) => {
+    const gr = g.createRadialGradient(6, 6, 0, 6, 6, 6);
+    gr.addColorStop(0, "rgba(255,248,220,0.95)");
+    gr.addColorStop(0.4, "rgba(255,240,200,0.45)");
+    gr.addColorStop(1, "rgba(255,240,200,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 12, 12);
+  }, [6, 6]);
+}
+
+/** A drifting leaf. */
+export function paintLeaf(seed: number, scale: number): Painted {
+  const c = ["#7da04a", "#a8b84c", "#c99a3c", "#5f8a3e"][seed % 4];
+  return paint(12, 8, scale, (g) => {
+    g.fillStyle = c;
+    g.beginPath();
+    g.moveTo(1, 4);
+    g.quadraticCurveTo(6, -1, 11, 4);
+    g.quadraticCurveTo(6, 9, 1, 4);
+    g.fill();
+    g.strokeStyle = "rgba(60,70,30,0.6)";
+    g.lineWidth = 0.6;
+    g.beginPath();
+    g.moveTo(1.5, 4);
+    g.lineTo(10.5, 4);
+    g.stroke();
+  }, [6, 4]);
+}

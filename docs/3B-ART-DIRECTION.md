@@ -59,11 +59,18 @@ Camera: view scale = min(H/1000, W/720). The car is about 10.7% of a 1280 px des
   variants, rotating wheels when side-on, and tail and turn-signal glows.
 - **Landmarks**: SEIR (classroom wing, five-storey glass Great Hall with portico columns, lab
   wing with fins and louvres on a limestone base), the Life Science Building with its two-storey
-  glass link, a residence hall, the arena, and a far campus skyline.
+  glass link, the Central Library with the Library Mall and flags, the University Center, a
+  residence hall, the Maverick Activities Center (gym), the arena, and a far campus skyline.
 - **Lot**: asphalt texture, stall lines, wheel stops, arrows, islands with trees and dappled
   shade, lamps, signs with our own lettering (no UTA marks), curbs, sidewalks, lawn verge.
-- **Life**: students walking (6-frame cycles), ducks and turtles on the pond, birds, a squirrel,
-  Mitchell Street traffic, cloud drift, tree sway.
+- **Life**: students walking (6-frame cycles), cyclists, ducks and turtles on the pond, birds,
+  butterflies, a squirrel, Mitchell Street traffic with a campus shuttle bus, sunlit pollen motes
+  and drifting leaves, cloud drift, tree sway. Audio ambience adds a breeze, doves and a distant
+  cicada chorus to the birdsong and water.
+- **Sky**: a clear, saturated afternoon sky with a visible sun and soft rays in the upper left.
+  The sky is fixed to the screen; clouds drift and everything below moves with the car.
+- **Trees**: layered crowns with self-shadowed leaf clusters, broken leafy outlines and fine leaf
+  texture; cedar elms have irregular vase-shaped crowns instead of a single ball.
 - **Mascot "Dash"**: an original buckskin horse with a dark mane, blue neckerchief with orange
   trim and cream socks. A small rig (body, neck/head, tail, four legs, eyelid) gives idle,
   trot, gallop and rear poses with breathing, blinking and tail swish. It is not Blaze or any
