@@ -11,7 +11,7 @@ import { type Ctx, type Painted, type RGB, hex, mix, paint, rgb, shade } from ".
 type V3 = [number, number, number];
 type P2 = [number, number];
 
-export type CarModel = "sedan" | "hatch" | "suv" | "pickup" | "coupe";
+export type CarModel = "sedan" | "hatch" | "suv" | "pickup" | "coupe" | "minivan" | "wagon";
 
 interface ModelDef {
   length: number;
@@ -77,6 +77,18 @@ const MODELS: Record<CarModel, ModelDef> = {
     cabin: [[-0.55, 1.1], [-0.45, 1.8], [0.55, 1.82], [1.2, 1.08]],
     cabinInset: 0.12, doors: [0.3], bed: true,
   },
+  minivan: {
+    length: 5.1, width: 1.9, wheelR: 0.36, wheelX: [-1.62, 1.6],
+    body: bodyProfile([[-2.55, 0.4], [-2.57, 0.72], [-2.52, 1.02], [1.35, 1.02], [2.25, 0.86], [2.53, 0.7], [2.55, 0.4]], 5.1, [-1.62, 1.6], 0.36),
+    cabin: [[-2.5, 1.02], [-2.4, 1.8], [0.85, 1.82], [1.6, 1.02]],
+    cabinInset: 0.1, doors: [-1.0, 0.1, 1.05],
+  },
+  wagon: {
+    length: 4.75, width: 1.82, wheelR: 0.33, wheelX: [-1.48, 1.42],
+    body: bodyProfile([[-2.36, 0.38], [-2.38, 0.66], [-2.32, 0.9], [0.9, 0.9], [1.95, 0.8], [2.33, 0.64], [2.36, 0.38]], 4.75, [-1.48, 1.42], 0.33),
+    cabin: [[-2.3, 0.9], [-2.12, 1.45], [0.25, 1.47], [0.98, 0.9]],
+    cabinInset: 0.15, doors: [-0.35, 0.72],
+  },
 };
 
 export const CAR_MODELS = Object.keys(MODELS) as CarModel[];
@@ -93,6 +105,9 @@ export const PAINTS: Record<string, string> = {
   teal: "#3f7f86",
   copper: "#a5623b",
   sky: "#7ea6c8",
+  forest: "#3d5e48",
+  butter: "#d9c06a",
+  white: "#f4f4f0",
 };
 
 /** The player's car: a warm burnt orange that reads against grey asphalt and blue sky. */

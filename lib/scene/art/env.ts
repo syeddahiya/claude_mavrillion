@@ -102,14 +102,40 @@ export function paintCloud(seed: number, w: number, h: number, scale: number): P
   }, [w / 2, h]);
 }
 
+/** High, wispy cirrus: thin brushed streaks, nearly transparent. */
+export function paintCirrus(seed: number, w: number, scale: number): Painted {
+  const h = w * 0.18;
+  return paint(w, h, scale, (g) => {
+    const r = rng(seed);
+    g.lineCap = "round";
+    for (let i = 0; i < 9; i++) {
+      const y = h * (0.25 + r() * 0.55);
+      const x0 = w * r() * 0.3;
+      const x1 = w * (0.6 + r() * 0.4);
+      g.strokeStyle = `rgba(255,255,255,${0.18 + r() * 0.22})`;
+      g.lineWidth = 2 + r() * 5;
+      g.beginPath();
+      g.moveTo(x0, y);
+      g.bezierCurveTo(x0 + (x1 - x0) * 0.3, y - h * 0.25 * r(), x0 + (x1 - x0) * 0.7, y + h * 0.2 * r(), x1, y - h * 0.1);
+      g.stroke();
+    }
+  }, [w / 2, h / 2]);
+}
+
 // ---------- vegetation ----------
 
-export type TreeKind = "oak" | "elm" | "crape";
+export type TreeKind = "oak" | "elm" | "crape" | "redoak" | "redbud" | "yaupon";
 
 const GREENS: Record<TreeKind, { dark: RGB; mid: RGB; light: RGB; glow: RGB }> = {
   oak: { dark: hex("#2c4a30"), mid: hex("#4b7140"), light: hex("#86a457"), glow: hex("#d6d98e") },
   elm: { dark: hex("#2f4d2e"), mid: hex("#557a3f"), light: hex("#93b05a"), glow: hex("#dfe09a") },
   crape: { dark: hex("#3b5a34"), mid: hex("#5f8445"), light: hex("#9ab866"), glow: hex("#e8d5d0") },
+  // Shumard red oak: deeper, bluer green with a few rusty leaves.
+  redoak: { dark: hex("#243f2c"), mid: hex("#3f6340"), light: hex("#79995a"), glow: hex("#d9c58a") },
+  // Eastern redbud: fresh yellow-green under magenta blossom.
+  redbud: { dark: hex("#3d5b30"), mid: hex("#678c44"), light: hex("#a8c46a"), glow: hex("#f0d8e8") },
+  // Yaupon holly: small, dense and dark evergreen.
+  yaupon: { dark: hex("#1f3a26"), mid: hex("#34573a"), light: hex("#5f8150"), glow: hex("#b9c98a") },
 };
 
 function hazePalette(p: { dark: RGB; mid: RGB; light: RGB; glow: RGB }, k: number) {
@@ -124,12 +150,15 @@ function hazePalette(p: { dark: RGB; mid: RGB; light: RGB; glow: RGB }, k: numbe
 export function paintTree(kind: TreeKind, seed: number, p: number, scale: number, hazeAmt = 0, heightM?: number): Painted {
   const u = unitsPerMetreAt(p);
   const r = rng(seed);
-  const hM = heightM ?? (kind === "oak" ? 9 + r() * 2 : kind === "elm" ? 11 + r() * 3 : 5 + r() * 1.2);
-  const spreadM = kind === "oak" ? hM * 1.35 : kind === "elm" ? hM * 0.75 : hM * 0.9;
+  const defaultH: Record<TreeKind, number> = { oak: 9 + r() * 2, elm: 11 + r() * 3, crape: 5 + r() * 1.2, redoak: 10 + r() * 2, redbud: 4.6 + r(), yaupon: 3.4 + r() * 0.8 };
+  const spreadK: Record<TreeKind, number> = { oak: 1.35, elm: 0.75, crape: 0.9, redoak: 0.85, redbud: 1.05, yaupon: 0.8 };
+  const hM = heightM ?? defaultH[kind];
+  const spreadM = hM * spreadK[kind];
   const w = spreadM * u + 20;
   const h = hM * u + 10;
   const pal = hazePalette(GREENS[kind], hazeAmt);
-  const bark = haze(hex(kind === "crape" ? "#9a8270" : "#5a4636"), hazeAmt);
+  const bark = haze(hex(kind === "crape" ? "#9a8270" : kind === "redbud" ? "#4a3a33" : kind === "yaupon" ? "#8a8478" : "#5a4636"), hazeAmt);
+  const multiStem = kind === "crape" || kind === "yaupon" || kind === "redbud";
   return paint(w, h, scale, (g) => {
     const cx = w / 2;
     const base = h - 2;
@@ -137,10 +166,10 @@ export function paintTree(kind: TreeKind, seed: number, p: number, scale: number
     // Trunk(s)
     g.strokeStyle = rgb(bark);
     g.lineCap = "round";
-    const trunks = kind === "crape" ? 3 : 1;
+    const trunks = kind === "crape" ? 3 : multiStem ? 2 : 1;
     for (let i = 0; i < trunks; i++) {
       const lean = (i - (trunks - 1) / 2) * 0.25 + (r() - 0.5) * 0.1;
-      g.lineWidth = (kind === "crape" ? 0.14 : kind === "oak" ? 0.45 : 0.35) * u + 1;
+      g.lineWidth = (multiStem ? 0.14 : kind === "oak" ? 0.45 : 0.35) * u + 1;
       g.beginPath();
       g.moveTo(cx + lean * 4, base);
       g.quadraticCurveTo(cx + lean * u * 1.2, base - hM * u * 0.3, cx + lean * u * 2.2, crownY + hM * u * 0.1);
@@ -173,8 +202,30 @@ export function paintTree(kind: TreeKind, seed: number, p: number, scale: number
       canopy(g, cx + spreadM * u * 0.18, crownY + hM * u * 0.02, spreadM * u * 0.3, hM * u * 0.26, pal, seed + 5);
       canopy(g, cx, crownY - hM * u * 0.08, spreadM * u * 0.38, hM * u * 0.28, pal, seed + 1);
       canopy(g, cx + spreadM * u * 0.06, crownY - hM * u * 0.24, spreadM * u * 0.22, hM * u * 0.16, pal, seed + 2);
+    } else if (kind === "redoak") {
+      // Rounded-oval crown with a slightly pointed top and a few rust-coloured leaves.
+      canopy(g, cx - spreadM * u * 0.12, crownY + hM * u * 0.05, spreadM * u * 0.34, hM * u * 0.26, pal, seed + 6);
+      canopy(g, cx + spreadM * u * 0.14, crownY, spreadM * u * 0.32, hM * u * 0.27, pal, seed + 7);
+      canopy(g, cx, crownY - hM * u * 0.16, spreadM * u * 0.26, hM * u * 0.2, pal, seed + 8);
+      const rr = rng(seed + 11);
+      for (let i = 0; i < 30; i++) {
+        g.fillStyle = rgb(haze(hex(rr() < 0.5 ? "#a8582f" : "#c27a3a"), hazeAmt), 0.7);
+        g.beginPath();
+        g.arc(cx + (rr() - 0.5) * spreadM * u * 0.7, crownY + (rr() - 0.6) * hM * u * 0.4, 0.08 * u, 0, Math.PI * 2);
+        g.fill();
+      }
+    } else if (kind === "yaupon") {
+      canopy(g, cx, crownY + hM * u * 0.06, spreadM * u * 0.48, hM * u * 0.36, pal, seed + 1, 1.3);
+      const rr = rng(seed + 12);
+      for (let i = 0; i < 26; i++) {
+        g.fillStyle = rgb(haze(hex("#c23a2e"), hazeAmt));
+        g.beginPath();
+        g.arc(cx + (rr() - 0.5) * spreadM * u * 0.8, crownY + (rr() - 0.4) * hM * u * 0.5, 0.05 * u, 0, Math.PI * 2);
+        g.fill();
+      }
     } else {
       canopy(g, cx, crownY, spreadM * u * 0.46, hM * u * 0.3, pal, seed + 1, 1.1);
+      const blossom = kind === "redbud" ? [hex("#b8458f"), hex("#e49ac8")] : [hex("#d9728f"), hex("#f4b8c8")];
       // Blossom clusters
       const rr = rng(seed + 9);
       for (let i = 0; i < 90; i++) {
@@ -182,7 +233,7 @@ export function paintTree(kind: TreeKind, seed: number, p: number, scale: number
         const d = Math.sqrt(rr());
         const x = cx + Math.cos(a) * spreadM * u * 0.42 * d;
         const y = crownY + Math.sin(a) * hM * u * 0.26 * d - 2;
-        g.fillStyle = rgb(haze(mix(hex("#d9728f"), hex("#f4b8c8"), rr()), hazeAmt), 0.9);
+        g.fillStyle = rgb(haze(mix(blossom[0], blossom[1], rr()), hazeAmt), 0.9);
         g.beginPath();
         g.arc(x, y, (0.06 + rr() * 0.07) * u, 0, Math.PI * 2);
         g.fill();
@@ -427,7 +478,63 @@ export function paintLamp(scale: number): Painted {
   }, [w / 2, hh + 8]);
 }
 
-export function paintSign(kind: "lot49" | "student" | "p", scale: number): Painted {
+/** Ground stencil painted inside a stall (seen at the lot's shallow viewing angle). */
+export function paintStallStencil(kind: "ev" | "compact", scale: number): Painted {
+  const w = 80;
+  const h = 30;
+  return paint(w, h, scale, (g) => {
+    if (kind === "ev") {
+      g.fillStyle = "rgba(64,150,96,0.55)";
+      g.fillRect(6, 2, w - 12, h - 4);
+      g.fillStyle = "rgba(246,246,238,0.9)";
+      g.beginPath();
+      g.moveTo(w / 2 + 4, 5);
+      g.lineTo(w / 2 - 8, h / 2 + 1);
+      g.lineTo(w / 2, h / 2 + 1);
+      g.lineTo(w / 2 - 4, h - 5);
+      g.lineTo(w / 2 + 8, h / 2 - 2);
+      g.lineTo(w / 2, h / 2 - 2);
+      g.closePath();
+      g.fill();
+    } else {
+      g.fillStyle = "rgba(246,246,238,0.78)";
+      g.font = "800 13px system-ui, sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.save();
+      g.scale(1, 0.75);
+      g.fillText("COMPACT", w / 2, (h / 2) / 0.75);
+      g.restore();
+    }
+  }, [w / 2, h / 2]);
+}
+
+/** Pedestal EV charger on the back kerb. */
+export function paintCharger(scale: number): Painted {
+  const w = 24;
+  const h = 1.5 * U * 0.94;
+  return paint(w, h + 6, scale, (g) => {
+    softShadow(g, w / 2 + 6, h + 2, 14, 3, 0.3);
+    g.fillStyle = vgrad(g, 0, h, [[0, "#e8ece9"], [1, "#b8c0bc"]]);
+    g.beginPath();
+    g.roundRect(5, 4, w - 10, h - 2, 3);
+    g.fill();
+    g.fillStyle = "#2e8a5a";
+    g.fillRect(5, 8, w - 10, 6);
+    g.fillStyle = "#1d2a30";
+    g.fillRect(8, 18, w - 16, 9);
+    g.fillStyle = "#7fe3a0";
+    g.fillRect(10, 20, 3, 2);
+    g.strokeStyle = "#2b2f33";
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(w - 6, 30);
+    g.quadraticCurveTo(w + 2, 40, w - 4, h - 6);
+    g.stroke();
+  }, [w / 2, h + 2]);
+}
+
+export function paintSign(kind: "lot49" | "student" | "p" | "ev" | "shade", scale: number): Painted {
   if (kind === "lot49") {
     // Low monument sign: limestone base, blue panel, own lettering.
     const w = 190;
@@ -452,6 +559,28 @@ export function paintSign(kind: "lot49" | "student" | "p", scale: number): Paint
       g.fillStyle = "#e57b35";
       g.fillRect(18, 74, w - 36, 3);
     }, [w / 2, h - 4]);
+  }
+  if (kind === "ev" || kind === "shade") {
+    const w = 60;
+    const hh = 2.6 * U * 0.94;
+    return paint(w, hh, scale, (g) => {
+      g.fillStyle = "#7d858d";
+      g.fillRect(w / 2 - 1.5, 20, 3, hh - 20);
+      g.fillStyle = "#f4f1e8";
+      g.beginPath();
+      g.roundRect(2, 0, w - 4, 34, 2);
+      g.fill();
+      g.fillStyle = kind === "ev" ? "#2e8a5a" : "#2f6b3a";
+      g.fillRect(2, 0, w - 4, 11);
+      g.fillStyle = "#fff";
+      g.font = "700 7px system-ui, sans-serif";
+      g.textAlign = "center";
+      g.fillText(kind === "ev" ? "EV ONLY" : "SHADED", w / 2, 8);
+      g.fillStyle = "#2b2f38";
+      g.font = "700 8px system-ui, sans-serif";
+      g.fillText(kind === "ev" ? "CHARGING" : "FRONT ROW", w / 2, 21);
+      g.fillText(kind === "ev" ? "WHILE PARKED" : "PARKING", w / 2, 30);
+    }, [w / 2, hh]);
   }
   const w = kind === "p" ? 34 : 52;
   const hh = 2.6 * U * 0.94;
@@ -508,6 +637,34 @@ export function paintIsland(widthUnits: number, depthUnits: number, scale: numbe
     g.beginPath();
     g.roundRect(8, depthUnits - 18, w - 16, 10, 5);
     g.fill();
+    // Low groundcover, seasonal flowers and a few fallen leaves on the mulch.
+    const r = rng(31);
+    for (let i = 0; i < 26; i++) {
+      const x = 10 + r() * (w - 20);
+      const y = 8 + r() * (depthUnits - 22);
+      g.fillStyle = rgb(mix(hex("#4a7a3a"), hex("#86ac55"), r()));
+      g.beginPath();
+      g.arc(x, y, 2.2 + r() * 2.4, 0, Math.PI * 2);
+      g.fill();
+    }
+    for (let i = 0; i < 34; i++) {
+      const x = 10 + r() * (w - 20);
+      const y = 6 + r() * (depthUnits - 16);
+      g.fillStyle = ["#f2c230", "#e8743a", "#b8458f", "#f5f0e2", "#8a6fc8"][i % 5];
+      g.beginPath();
+      g.arc(x, y, 1.1 + r() * 0.8, 0, Math.PI * 2);
+      g.fill();
+    }
+    for (let i = 0; i < 6; i++) {
+      g.fillStyle = ["#c99a3c", "#a8582f", "#b8a04a"][i % 3];
+      g.save();
+      g.translate(10 + r() * (w - 20), 8 + r() * (depthUnits - 18));
+      g.rotate(r() * 3);
+      g.beginPath();
+      g.ellipse(0, 0, 2.6, 1.2, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
   }, [w / 2, 0]);
 }
 

@@ -42,7 +42,7 @@ for (const size of sizes) {
   const log = [];
   for (let round = 0; round < 7; round++) {
     await input.waitFor({ timeout: 30_000 });
-    await page.getByRole("region", { name: "Question" }).filter({ hasText: `Round ${round + 1} of 7` }).waitFor();
+    await page.getByRole("list", { name: `Round ${round + 1} of 7` }).waitFor();
     if (round === 0) {
       await input.fill("Zzzz");
       await input.press("Enter");

@@ -5,12 +5,12 @@ import type { Tier } from "@/lib/game/types";
 import { type Painted, rng } from "./art/canvas";
 import { CAR_MODELS, PAINTS, PLAYER_PAINT, type CarFrame, carDims, renderCar, renderWheel } from "./art/car3d";
 import {
-  paintActivitiesCenter, paintArena, paintCentralLibrary, paintFarCampus, paintLifeScience, paintResidenceHall, paintSEIR,
-  paintUniversityCenter, type Landmark,
+  paintActivitiesCenter, paintCentralLibrary, paintCollegeParkCenter, paintContactShadow, paintERB, paintFarCampus,
+  paintLifeScience, paintNedderman, paintResidenceHall, paintSEIR, paintSocialWorkSmart, paintUniversityCenter, type Landmark,
 } from "./art/buildings";
 import {
-  paintArrow, paintAsphalt, paintCloud, paintConcrete, paintGrass, paintGrassTuft, paintIsland, paintLamp, paintPond,
-  paintRock, paintShrub, paintSign, paintSky, paintStallLine, paintSunBloom, paintTree, paintTreeShadow, paintTreeStrip,
+  paintArrow, paintAsphalt, paintCirrus, paintCloud, paintConcrete, paintGrass, paintGrassTuft, paintIsland, paintLamp, paintPond,
+  paintCharger, paintRock, paintShrub, paintSign, paintStallStencil, paintSky, paintStallLine, paintSunBloom, paintTree, paintTreeShadow, paintTreeStrip,
   paintWheelStop, type TreeKind,
 } from "./art/env";
 import {
@@ -196,12 +196,28 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     // Clouds (very slow parallax + drift).
     const clouds = new Container();
     const cloudSprites: Array<{ s: Sprite; x: number; y: number; v: number }> = [];
-    for (let i = 0; i < 5; i++) {
+    // Varied fair-weather sky: high cirrus, a few large cumulus and small scattered puffs.
+    for (let i = 0; i < 3; i++) {
+      const r = rng(950 + i);
+      const c = spr(paintCirrus(960 + i, 420 + r() * 300, s));
+      c.alpha = 0.8;
+      cloudSprites.push({ s: c, x: 300 + i * 1300 + r() * 300, y: 40 + r() * 70, v: 2 + r() * 2 });
+      clouds.addChild(c);
+    }
+    for (let i = 0; i < 4; i++) {
       const r = rng(900 + i);
-      const w = 220 + r() * 260;
-      const c = spr(paintCloud(910 + i, w, w * 0.42, s));
-      c.alpha = 0.92;
-      cloudSprites.push({ s: c, x: i * 900 + r() * 260, y: 70 + r() * 200, v: 4 + r() * 5 });
+      const w = 240 + r() * 280;
+      const c = spr(paintCloud(910 + i, w, w * (0.36 + r() * 0.14), s));
+      c.alpha = 0.94;
+      cloudSprites.push({ s: c, x: i * 1100 + r() * 260, y: 90 + r() * 170, v: 4 + r() * 5 });
+      clouds.addChild(c);
+    }
+    for (let i = 0; i < 4; i++) {
+      const r = rng(930 + i);
+      const w = 90 + r() * 70;
+      const c = spr(paintCloud(940 + i, w, w * 0.5, s));
+      c.alpha = 0.9;
+      cloudSprites.push({ s: c, x: 600 + i * 1000 + r() * 400, y: 200 + r() * 110, v: 6 + r() * 4 });
       clouds.addChild(c);
     }
     world.addChild(clouds);
@@ -226,9 +242,6 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       sp.y = groundYAt(P.far);
       far.addChild(sp);
     }
-    const arena = spr(paintArena(s, 0.35));
-    arena.position.set(SCENERY.arena * P.far, groundYAt(P.far) + 2);
-    far.addChild(arena);
     world.addChild(far);
 
     // Distant treeline (p .2)
@@ -255,21 +268,31 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     lsSp.position.set(seirLeft + seir.linkRight!.x, groundYAt(P.landmarks) + 1);
     // The rest of the campus, in route order (positions in world x; see SCENERY and docs/3B-GEOGRAPHY.md).
     const placed: Array<{ sp: Sprite; x0: number; x1: number }> = [];
+    const contact: Sprite[] = [];
     const place = (p: Landmark, worldX: number) => {
       const sp = spr(p);
       const x = worldX * P.landmarks;
       sp.position.set(x, groundYAt(P.landmarks) + 1);
       placed.push({ sp, x0: x, x1: x + p.w });
+      const sh = spr(paintContactShadow(p.w, s));
+      sh.position.set(x, groundYAt(P.landmarks) + 1);
+      contact.push(sh);
       return sp;
     };
-    const libSp = place(paintCentralLibrary(s), SCENERY.library);
-    const ucSp = place(paintUniversityCenter(s), SCENERY.universityCenter);
-    const resSp = place(paintResidenceHall(s), SCENERY.residenceHall);
-    const macSp = place(paintActivitiesCenter(s), SCENERY.activitiesCenter);
+    const buildingSprites = [
+      place(paintSocialWorkSmart(s), SCENERY.socialWork),
+      place(paintCentralLibrary(s), SCENERY.library),
+      place(paintUniversityCenter(s), SCENERY.universityCenter),
+      place(paintNedderman(s), SCENERY.nedderman),
+      place(paintERB(s), SCENERY.erb),
+      place(paintActivitiesCenter(s), SCENERY.activitiesCenter),
+      place(paintResidenceHall(s), SCENERY.residenceHall),
+      place(paintCollegeParkCenter(s), SCENERY.arena),
+    ];
     // Mid-distance trees between buildings (the campus is well treed); none in front of SEIR's hall.
     const midTrees: Sprite[] = [];
     const midTreeTex: Record<string, Texture> = {};
-    const kinds: TreeKind[] = ["elm", "oak", "elm", "crape"];
+    const kinds: TreeKind[] = ["elm", "oak", "redoak", "crape"];
     for (let i = 0; i < 4; i++) {
       const k = kinds[i];
       midTreeTex[k + i] = tex(paintTree(k, 300 + i, P.landmarks, s, 0.12));
@@ -289,7 +312,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       t.scale.y = 0.85 + r1() * 0.3;
       midTrees.push(t);
     }
-    landmarks.addChild(...midTrees.filter((t) => t.y < groundYAt(P.landmarks) + 8), seirSp, lsSp, libSp, ucSp, resSp, macSp, ...midTrees.filter((t) => t.y >= groundYAt(P.landmarks) + 8));
+    landmarks.addChild(...midTrees.filter((t) => t.y < groundYAt(P.landmarks) + 8), ...contact, seirSp, lsSp, ...buildingSprites, ...midTrees.filter((t) => t.y >= groundYAt(P.landmarks) + 8));
     world.addChild(landmarks);
 
     // Mitchell Street (p .42): a thin road with occasional traffic.
@@ -304,7 +327,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     mitchell.addChild(road, roadCurb);
     const traffic: Array<{ s: Sprite; x: number; dir: number; v: number; y: number }> = [];
     const trafficTex = [0, 1, 2, 3].map((i) =>
-      tex(renderCar({ model: CAR_MODELS[i % CAR_MODELS.length], paint: Object.values(PAINTS)[(i * 3) % 11], yaw: i % 2 ? Math.PI : 0, scale: s * P.mitchell, noShadow: true })),
+      tex(renderCar({ model: CAR_MODELS[i % CAR_MODELS.length], paint: Object.values(PAINTS)[(i * 3) % Object.keys(PAINTS).length], yaw: i % 2 ? Math.PI : 0, scale: s * P.mitchell, noShadow: true })),
     );
     const shuttleTex = tex(paintShuttle(s * P.mitchell));
     const trafficLayer = new Container();
@@ -412,7 +435,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     const carCache = new Map<string, { t: Texture; p: CarFrame }>();
     const parkedCar = (model: number, paintIdx: number, reverse: boolean) => {
       const m = CAR_MODELS[model % CAR_MODELS.length];
-      const pk = Object.keys(PAINTS)[paintIdx % 11];
+      const pk = Object.keys(PAINTS)[paintIdx % Object.keys(PAINTS).length];
       const key = `${m}:${pk}:${reverse}`;
       let c = carCache.get(key);
       if (!c) {
@@ -425,9 +448,18 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       return sp;
     };
     const stallY = depthToY(STALL_CENTER_D);
+    const evTex = tex(paintStallStencil("ev", s));
+    const compactTex = tex(paintStallStencil("compact", s));
+    const chargerTex = tex(paintCharger(s));
+    const stallStencil = (id: number, x: number): "ev" | "compact" | null => {
+      if (x < 0 || x > ROUTE_LENGTH + 1200) return null;
+      if (Math.floor(id / 4) % 9 === 3) return "ev"; // runs of four EV bays
+      if (x < ROUTE_LENGTH * 0.88 && hash01(id + 4400) < 0.05) return "compact";
+      return null;
+    };
     const treeTex: Partial<Record<string, { t: Texture; p: Painted }>> = {};
     const tree = (kind: TreeKind, seed: number, heightM?: number) => {
-      const key = `${kind}:${seed % 4}`;
+      const key = `${kind}:${seed % 4}:${heightM ?? 0}`;
       let tt = treeTex[key];
       if (!tt) {
         const p = paintTree(kind, 50 + (seed % 4) * 7, 1, s, 0, heightM);
@@ -452,19 +484,39 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
         isl.anchor.set(0.5, 0);
         add(isl, slot.x, STALL_TOP_Y + 3, 2);
         const premium = slot.shaded;
-        const t = tree(premium ? "oak" : hash01(slot.id) < 0.5 ? "crape" : "elm", slot.id, premium ? 10 : undefined);
+        // Island planting: small ornamentals so the campus stays visible; shade oaks in the premium row.
+        const pick = hash01(slot.id + 31);
+        const [kind, hM]: [TreeKind, number | undefined] = premium
+          ? pick < 0.5 ? ["oak", 6.8] : ["redoak", 7]
+          : pick < 0.3 ? ["crape", undefined] : pick < 0.55 ? ["redbud", undefined] : pick < 0.75 ? ["yaupon", undefined] : ["elm", 7.5];
+        const t = tree(kind, slot.id, hM);
         add(t, slot.x, stallY - 6, stallY - 6, 260);
         swaying.push({ s: t, phase: slot.id });
-        // Canopy shade falls up-right (north-east) of the trunk, across the next stalls.
+        // Canopy shade falls up-right (north-east) of the trunk, sized to the crown.
         const sh = new Sprite(shadowTex);
         sh.anchor.set(0.25, 0.5);
-        sh.alpha = premium ? 1 : 0.7;
+        const crown = premium ? 1 : kind === "elm" ? 0.8 : kind === "yaupon" ? 0.45 : 0.6;
+        sh.scale.set(crown, 0.7 + crown * 0.3);
+        sh.alpha = premium ? 1 : 0.75;
         add(sh, slot.x + 20, stallY - 4, 2.5, 400);
         continue;
       }
       const stop = new Sprite(stopTex);
       stop.anchor.set(0.5, 0.5);
       add(stop, slot.x, STALL_TOP_Y + 12, 3);
+      // Stall variety (decoration only; assignment rules are unchanged): EV bays with a kerb
+      // charger in short runs, and the odd compact stall.
+      const stencil = stallStencil(slot.id, slot.x);
+      if (stencil === "ev" || (stencil === "compact" && !slot.occupied)) {
+        const st = new Sprite(stencil === "ev" ? evTex : compactTex);
+        st.anchor.set(0.5);
+        add(st, slot.x, stallY + 22, 2);
+        if (stencil === "ev" && slot.id % 2 === 0) {
+          const ch = new Sprite(chargerTex);
+          ch.anchor.set(0.5, 1);
+          add(ch, slot.x + slot.width / 2, STALL_TOP_Y + 2, STALL_TOP_Y + 2, 40);
+        }
+      }
       if (slot.occupied && slot.car) {
         const c = parkedCar(slot.car.model, slot.car.paint, slot.car.reverse);
         add(c, slot.x + (hash01(slot.id + 9) - 0.5) * 6, stallY + (hash01(slot.id + 7) - 0.5) * 4, stallY + 10);
@@ -507,10 +559,25 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       if (Math.abs(x - SCENERY.bridge) < 380) continue;
       if (x > -700 && x < 300 && r2() < 0.7) continue; // keep the opening view open toward SEIR
       const premium = x > ROUTE_LENGTH * 0.86;
-      const kind: TreeKind = premium ? "oak" : (["elm", "oak", "crape", "elm"] as TreeKind[])[Math.floor(r2() * 4)];
-      const t = tree(kind, Math.floor(r2() * 1000));
+      // Sidewalk trees stay low (ornamentals, occasional mid-size shade tree) so they frame
+      // the buildings behind instead of hiding them.
+      const roll = r2();
+      const [kind, hM]: [TreeKind, number | undefined] = premium
+        ? ["oak", 6.5]
+        : roll < 0.28 ? ["crape", undefined] : roll < 0.5 ? ["redbud", undefined] : roll < 0.68 ? ["yaupon", undefined] : roll < 0.84 ? ["elm", 7] : ["redoak", 7.5];
+      const t = tree(kind, Math.floor(r2() * 1000), hM);
       add(t, x, LOT_BACK_Y + 14, LOT_BACK_Y + 14, 300);
       swaying.push({ s: t, phase: x });
+    }
+    // A few fallen leaves on the back sidewalk.
+    const groundLeafTex = [0, 1, 2, 3].map((i) => tex(paintLeaf(i + 2, s)));
+    for (let x = WORLD_START_X; x < WORLD_END_X; x += 60 + r2() * 220) {
+      const lf = new Sprite(groundLeafTex[Math.floor(r2() * 4)]);
+      lf.anchor.set(0.5);
+      lf.rotation = r2() * 6.28;
+      lf.scale.set(0.7, 0.35);
+      lf.alpha = 0.85;
+      add(lf, x, LOT_BACK_Y + 4 + r2() * 22, 1.5, 20);
     }
     const shrubTex = [tex(paintShrub(3, 1, s)), tex(paintShrub(4, 1, s, true)), tex(paintShrub(5, 1, s))];
     for (let x = WORLD_START_X; x < WORLD_END_X; x += 120 + r2() * 260) {
@@ -525,9 +592,20 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       [paintSign("p", s), 2400, LOT_BACK_Y + 24],
       [paintSign("student", s), 7400, LOT_BACK_Y + 24],
       [paintSign("p", s), 13000, LOT_BACK_Y + 24],
+      [paintSign("p", s), 18500, LOT_BACK_Y + 24],
+      [paintSign("shade", s), ROUTE_LENGTH * 0.88 + 60, LOT_BACK_Y + 24],
     ];
+    // An EV sign at the start of each EV run.
+    const evSign = paintSign("ev", s);
+    for (const slot of slots) {
+      if (slot.kind === "standard" && stallStencil(slot.id, slot.x) === "ev" && slot.id % 4 === 0) {
+        signs.push([evSign, slot.x - slot.width / 2 + 8, LOT_BACK_Y + 24]);
+      }
+    }
+    const signTex = new Map<Painted, Texture>();
     for (const [p, x, y] of signs) {
-      const sp = spr(p);
+      if (!signTex.has(p)) signTex.set(p, tex(p));
+      const sp = spr(p, signTex.get(p));
       add(sp, x, y, y, 120);
     }
     // Aisle arrows.
@@ -635,6 +713,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
 
     // Foreground (p 1.22): low plants along the verge, never as high as the lane.
     const fore = new Container();
+    const grass: Array<{ s: Sprite; phase: number; k: number }> = [];
     const tuftTex = [0, 1, 2].map((i) => tex(paintGrassTuft(60 + i, s, 1 + i * 0.3)));
     const foreShrubTex = [tex(paintShrub(8, 1.22, s, true)), tex(paintShrub(9, 1.22, s))];
     const r3 = rng(23);
@@ -644,6 +723,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       sp.anchor.set(0.5, 1);
       sp.position.set(x, 1000 + r3() * 10);
       fore.addChild(sp);
+      grass.push({ s: sp, phase: x * 0.01, k: isShrub ? 0.4 : 1 });
     }
     world.addChild(fore);
 
@@ -695,7 +775,7 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     return {
       root, world, sky, bloom, clouds, cloudSprites, birds, birdTex, far, treesFar, landmarks, mitchell, road, roadCurb,
       trafficLayer, traffic, trafficTex, lawn, pondLayer, pond, disp, dispSprite, ripples, turtles, ducks, duckTex, bridge,
-      bridgeWalkers, studentTex, riderTex, riders, butterflyTex, butterflies, air, motes, leaves, shuttleTex, ground, sidewalkBack, asphalt, sidewalkFront, verge, curbs, lot, culled, swaying, walkers,
+      bridgeWalkers, studentTex, riderTex, riders, butterflyTex, butterflies, air, motes, leaves, shuttleTex, ground, sidewalkBack, asphalt, sidewalkFront, verge, curbs, lot, culled, swaying, grass, walkers,
       squirrel, squirrelTex, player, carBody, body, wheels, yawFrames, tailGlows, turnGlows, mascot, mascotShadow, fore, fx,
       sparkTex, flash, rays, pin, particles: [] as Particle[], bridgeKey: "",
     };
@@ -1011,6 +1091,9 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     // --- ambient life ---
     if (!reduceMotion) {
       for (const s of G.swaying) s.s.skew.x = Math.sin(time * 0.9 + s.phase * 0.37) * 0.012 + Math.sin(time * 2.3 + s.phase) * 0.004;
+      // Grass and verge plants ripple in gusts that travel along the lot.
+      const gust = 0.5 + 0.5 * Math.sin(time * 0.35);
+      for (const g of G.grass) g.s.skew.x = (Math.sin(time * 2.6 + g.phase) * 0.05 + 0.03) * g.k * (0.4 + gust * 0.6);
     }
     G.dispSprite.x = (time * 14) % 256;
     G.dispSprite.y = (time * 6) % 256;
@@ -1028,6 +1111,14 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
       d.s.position.set(d.x, d.y);
       const ph = (time * 0.7 + d.phase * 0.3) % 1;
       G.ripples.ellipse(d.x - d.dir * 8, d.y + 2, 8 + ph * 18, 1.6 + ph * 2.4).stroke({ color: 0xe6f2f4, alpha: 0.4 * (1 - ph), width: 0.8 });
+    }
+    // Sun glints scattered across the water: each twinkles on its own short cycle.
+    const pondY = groundYAt(P.pond) - 2;
+    for (let i = 0; i < 14; i++) {
+      const gx = pondL + 60 + ((i * 137.7) % 740);
+      const gy = pondY + 6 + ((i * 53.3) % 30);
+      const tw = Math.sin(time * (1.6 + (i % 5) * 0.35) + i * 2.1);
+      if (tw > 0.55) G.ripples.rect(gx, gy, 3 + (i % 3) * 2, 1).fill({ color: 0xffffff, alpha: (tw - 0.55) * 1.6 });
     }
     const swim = G.turtles[2];
     if (!reduceMotion) {
@@ -1294,8 +1385,13 @@ export async function createScene(host: HTMLElement, signal?: AbortSignal): Prom
     m.root.zIndex = near ? y + 40 : depthToY(carD) + 4;
     m.root.visible = m.root.alpha > 0.01;
     G.mascotShadow.visible = m.root.visible;
-    G.mascotShadow.alpha = m.root.alpha * 0.7;
-    G.mascotShadow.position.set(mascotX + 10, y - 2);
+    // Contact shadow stays under the hooves: narrower and shifted to the hind legs when the
+    // horse rears, lighter at the top of each gallop stride.
+    const facing = Math.sign(m.root.scale.x) || 1;
+    const rear = m.rearing;
+    G.mascotShadow.alpha = m.root.alpha * (0.72 - m.lift * 0.22 - rear * 0.12);
+    G.mascotShadow.scale.set(0.5 * (1 - rear * 0.38) * (1 - m.lift * 0.1), 0.4 * (1 - rear * 0.2));
+    G.mascotShadow.position.set(mascotX + 10 * facing - rear * 22 * facing, y - 2);
     G.mascotShadow.zIndex = y - 1;
   }
 

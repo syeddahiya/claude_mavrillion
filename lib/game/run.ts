@@ -1,4 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { recordAnswer } from "./analytics";
 import {
   EARLY_TOLERANCE_MS,
   GRACE_MS,
@@ -177,7 +178,15 @@ export function answerRound(ctx: Ctx, token: unknown, answer: unknown): Res<Answ
     return ok({ status: "expired", ...advance(ctx, s, { o: "timeout", a: null, p: 0 }) });
   }
   if (!answer.trim()) return fail(400, "bad_request", "Answer is empty");
-  const m = resolveAnswer(answer, ctx.questions[s.i].answers);
+  const q = ctx.questions[s.i];
+  const m = resolveAnswer(answer, q.answers);
+  recordAnswer({
+    questionId: q.id,
+    round: s.i,
+    raw: answer,
+    outcome: m.kind === "match" ? "accepted" : m.kind === "ambiguous" ? "ambiguous" : "incorrect",
+    answerId: m.kind === "match" ? m.answer.id : undefined,
+  });
   if (m.kind !== "match") return ok({ status: "incorrect", ambiguous: m.kind === "ambiguous" });
   const points = pointsForTier(m.answer.tier);
   return ok({
