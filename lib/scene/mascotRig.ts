@@ -68,6 +68,15 @@ export class MascotRig {
     }
   }
 
+  /** 0 standing, 1 fully reared: the shadow shrinks toward the hind hooves. */
+  get rearing(): number {
+    return this.rearAmt;
+  }
+  /** 0..1 how airborne the gallop stride is right now: the shadow lightens at mid-stride. */
+  get lift(): number {
+    return Math.abs(Math.sin(this.phase)) * this.gallopAmt;
+  }
+
   update(dt: number, reduceMotion: boolean) {
     this.t += dt;
     const targetRear = this.pose === "rear" ? 1 : 0;

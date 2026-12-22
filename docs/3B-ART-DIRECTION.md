@@ -96,8 +96,10 @@ Low-quality mode drops the displacement filter and reduces particles.
 
 ## UI
 
-Typography follows the arcade-instrument style the user referenced: one pixel monospace face
-(VT323, SIL OFL), uppercase letter-spaced labels ("DISTANCE", "SCORE", "ROUND 2 OF 7"), large
+Two faces. Atkinson Hyperlegible (SIL OFL, designed for low-vision readability) carries the
+question prompt, the typed answer, hints, the reward line and other longer text. Everything else
+keeps the arcade-instrument style the user referenced: a pixel monospace face
+(VT323, SIL OFL), with uppercase letter-spaced labels ("DISTANCE", "SCORE", "ROUND 2 OF 7", shown once, in the HUD), large
 coloured readouts (distance in cyan, score in gold), square round pips, a big spaced tier word
 with a tier-coloured glow, the answer in quotes, "+70 PTS · drive 70m", and a short tier line.
 Copy is our own. Floating text over the scene; only the readouts, small labels and input have
@@ -123,3 +125,16 @@ the same size and anchor.
 | Mascot parts | body, neck/head, tail, near and far leg, eyelid | joints listed in `RIG` | 2× bake for celebrations |
 
 Deliver PNG or WebP at 2× the world size (for a 2× bake scale) with straight alpha.
+
+## Vegetation, sky and ambience (refinement pass)
+
+- **Tree kinds:** live oak (wide, low crown), cedar elm (tall, open), Shumard red oak (oval crown
+  with a few rust leaves), crape myrtle and redbud (multi-stem ornamentals with pink and magenta
+  blossom) and yaupon holly (small, dark, red berries). Island shadows are sized to each crown.
+- **Ground:** islands carry groundcover, small seasonal flowers and fallen leaves; a few leaves
+  lie on the back sidewalk. Foreground grass and shrubs ripple in slow travelling gusts.
+- **Sky:** the sky, sun and bloom are fixed to the camera. Clouds mix high wispy cirrus, large
+  cumulus and small puffs, each drifting at its own slow speed with light parallax.
+- **Pond:** duck wakes plus sun glints that twinkle on independent short cycles.
+- **Reward copy:** tiers are curated in advance for each question, so the reward lines describe
+  the tier and the drive and never claim what other players said. The title says so too.

@@ -88,14 +88,11 @@ export default function Question(p: Props) {
     <section aria-label="Question" className="pointer-events-none fixed inset-x-0 z-10 flex justify-center px-4" style={{ top: "calc(max(12px, env(safe-area-inset-top)) + 58px)" }}>
       <div className="scrim rise-in w-full max-w-[720px]">
         <p className="halo plate mx-auto w-fit text-center text-[14px] uppercase tracking-[0.2em] text-[var(--hud-gold)] sm:text-[16px] sm:tracking-[0.32em]">
-          Round {p.round.index + 1} of {p.round.total} <span className="text-[var(--ink-soft)]">· {p.round.category}</span>
+          {p.round.category}
         </p>
-        <h2 className="halo-strong mt-2 text-balance text-center text-[clamp(30px,4.4vw,46px)] leading-[1.05] tracking-[0.02em]">
+        <h2 className="read halo-strong mt-2 text-balance text-center text-[clamp(24px,3.4vw,36px)] font-bold leading-[1.15]">
           {p.round.prompt}
         </h2>
-        <p className="halo plate mx-auto mt-2 w-fit text-center text-[16px] tracking-[0.14em] text-[var(--ink-soft)] sm:text-[17px] sm:tracking-[0.22em]">
-          <span aria-hidden>▼ </span>rarer answers drive farther<span aria-hidden> ▼</span>
-        </p>
         <form
           className="pointer-events-auto mt-4 flex items-center gap-2.5"
           onSubmit={(e) => {
@@ -134,14 +131,14 @@ export default function Question(p: Props) {
             readOnly={busy}
             maxLength={MAX_ANSWER_LENGTH}
             onChange={(e) => setText(e.target.value)}
-            placeholder="type one answer…"
+            placeholder="Type one answer"
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
             key={p.incorrect}
-            className={`glass-field h-12 min-w-0 flex-1 rounded-[4px] border-2! border-[var(--hud-cyan)]! px-4 text-[24px] tracking-[0.06em] text-[var(--ink)] placeholder:text-[rgba(255,253,246,0.8)] focus:border-[var(--accent)] focus:outline-none focus-visible:outline-none ${
+            className={`glass-field h-12 min-w-0 flex-1 rounded-[4px] border-2! border-[var(--hud-cyan)]! read px-4 text-[20px] text-[var(--ink)] placeholder:text-[rgba(255,253,246,0.8)] focus:border-[var(--accent)] focus:outline-none focus-visible:outline-none ${
               wrong ? "shake border-[#ffb39a]" : ""
             }`}
           />
@@ -155,7 +152,7 @@ export default function Question(p: Props) {
           </button>
         </form>
         <div className="mt-2 flex min-h-7 items-center justify-between gap-3 px-1 text-[18px] tracking-[0.06em]">
-          <span id="answer-status" role="status" aria-live="polite" className={`halo ${p.hint === "network" ? "text-[#ffe2a8]" : "text-[#ffd6c9]"}`}>
+          <span id="answer-status" role="status" aria-live="polite" className={`read halo text-[16px] ${p.hint === "network" ? "text-[#ffe2a8]" : "text-[#ffd6c9]"}`}>
             {busy && !p.pendingFinish
               ? "Checking…"
               : p.pendingFinish === "timeout"

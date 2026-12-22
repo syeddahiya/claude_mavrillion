@@ -6,14 +6,18 @@ import type { RoundResult } from "@/lib/game/types";
 import { TIER_VAR } from "@/components/ui/Hud";
 import type { Tier } from "@/lib/game/types";
 
-/** One short line per tier, in the voice of a parking-lot announcer. */
+/**
+ * One short line per tier. Tiers are curated in advance for each question (a provisional
+ * estimate of how obvious an answer is), not live statistics, so these lines describe the
+ * tier and the drive and never claim what other players said.
+ */
 const TIER_LINE: Record<Tier, string> = {
-  common: "Everyone said that. Back of the lot.",
-  familiar: "A solid pick. A few rows closer.",
-  uncommon: "Not bad at all. The lot is thinning out.",
-  rare: "Hardly anyone said that. Open stalls ahead.",
+  common: "One of the most obvious answers. A short drive.",
+  familiar: "A well-known answer. A few rows closer.",
+  uncommon: "A less obvious pick. The lot is thinning out.",
+  rare: "A rare-tier answer. Open stalls ahead.",
   exceptional: "A deep cut. You're nearly at the front.",
-  mavrillion: "Nobody else thought of it. Front-row parking.",
+  mavrillion: "Mavrillion tier, the rarest group. The longest drive.",
 };
 
 /** Rarity reveal, floating in the sky. Fades as the car starts to drive. */
@@ -59,7 +63,7 @@ export default function Reveal({ result, leaving, reduceMotion }: { result: Roun
               <span style={{ color: TIER_VAR[result.tier] }}>+{shown} PTS</span>
               <span className="text-[var(--ink)]"> · drive {result.points}m</span>
             </p>
-            <p className="halo plate rise-in-slow spaced mt-3 text-[18px] text-[var(--ink-soft)]">{TIER_LINE[result.tier]}</p>
+            <p className="read halo plate rise-in-slow mt-3 text-[16px] text-[var(--ink-soft)]">{TIER_LINE[result.tier]}</p>
           </>
         ) : (
           <>
@@ -67,7 +71,7 @@ export default function Reveal({ result, leaving, reduceMotion }: { result: Roun
               {result.outcome === "timeout" ? "Time's up" : "Skipped"}
             </p>
             <p className="halo rise-in-slow mt-3 text-[clamp(24px,3vw,30px)] tracking-[0.08em]">+0 PTS · the car stays put</p>
-            <p className="halo plate spaced mt-3 text-[18px] text-[var(--ink-soft)]">No distance this round.</p>
+            <p className="read halo plate mt-3 text-[16px] text-[var(--ink-soft)]">No distance this round.</p>
           </>
         )}
       </div>
