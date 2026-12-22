@@ -161,8 +161,14 @@ export const SCENERY = {
   entranceSign: -1500,
   /** Pedestrian bridge from Lot 49's north sidewalk over Mitchell St to SEIR. */
   bridge: 805,
+  /** Central Library and the Library Mall, the heart of campus (seen past SEIR). */
+  library: 5300,
+  /** University Center (student union). */
+  universityCenter: 7900,
   /** Kalpana Chawla Hall, further east along the south edge of campus. */
-  residenceHall: 9800,
+  residenceHall: 10600,
+  /** Maverick Activities Center, the campus gym. */
+  activitiesCenter: 14200,
   /** College Park Center arena, distant, toward Center Street. */
   arena: 20500,
 } as const;

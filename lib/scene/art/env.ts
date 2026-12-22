@@ -9,12 +9,13 @@ import {
 
 // ---------- sky ----------
 
+// A clear, sunny Texas afternoon: deep saturated zenith down to a warm, bright horizon.
 export const SKY_STOPS: Array<[number, string]> = [
-  [0, "#5d93c9"],
-  [0.38, "#86b4dc"],
-  [0.62, "#b5d2e6"],
-  [0.8, "#dfe3dc"],
-  [1, "#f1e3c8"],
+  [0, "#3b8ad8"],
+  [0.35, "#67aee9"],
+  [0.6, "#9fd0f3"],
+  [0.8, "#d4ebf5"],
+  [1, "#fff0cf"],
 ];
 
 export function paintSky(): Painted {
@@ -24,12 +25,31 @@ export function paintSky(): Painted {
   }, [0, 0]);
 }
 
-/** Warm bloom for the sun just outside the frame (upper left). */
+/** The sun in the upper left: a bright disc, a warm glow and soft rays. */
 export function paintSunBloom(): Painted {
   return paint(512, 512, 1, (g) => {
+    // Soft rays
+    g.save();
+    g.translate(256, 256);
+    for (let i = 0; i < 14; i++) {
+      g.rotate((Math.PI * 2) / 14);
+      const gr = g.createLinearGradient(0, 0, 250, 0);
+      gr.addColorStop(0, "rgba(255,246,214,0.22)");
+      gr.addColorStop(1, "rgba(255,246,214,0)");
+      g.fillStyle = gr;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(250, -12 - (i % 3) * 6);
+      g.lineTo(250, 12 + (i % 3) * 6);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
     const gr = g.createRadialGradient(256, 256, 0, 256, 256, 256);
-    gr.addColorStop(0, "rgba(255,244,214,0.75)");
-    gr.addColorStop(0.25, "rgba(255,236,196,0.35)");
+    gr.addColorStop(0, "rgba(255,252,236,1)");
+    gr.addColorStop(0.07, "rgba(255,248,222,0.98)");
+    gr.addColorStop(0.1, "rgba(255,240,200,0.6)");
+    gr.addColorStop(0.3, "rgba(255,232,186,0.3)");
     gr.addColorStop(1, "rgba(255,230,190,0)");
     g.fillStyle = gr;
     g.fillRect(0, 0, 512, 512);
@@ -148,8 +168,11 @@ export function paintTree(kind: TreeKind, seed: number, p: number, scale: number
       canopy(g, cx + spreadM * u * 0.2, crownY + 6, spreadM * u * 0.28, hM * u * 0.22, pal, seed + 2);
       canopy(g, cx, crownY - hM * u * 0.06, spreadM * u * 0.36, hM * u * 0.3, pal, seed + 3);
     } else if (kind === "elm") {
-      canopy(g, cx, crownY, spreadM * u * 0.46, hM * u * 0.38, pal, seed + 1);
-      canopy(g, cx + 3, crownY - hM * u * 0.16, spreadM * u * 0.3, hM * u * 0.22, pal, seed + 2);
+      // Irregular, vase-shaped crown: offset lobes rather than one ball.
+      canopy(g, cx - spreadM * u * 0.16, crownY + hM * u * 0.06, spreadM * u * 0.3, hM * u * 0.24, pal, seed + 4);
+      canopy(g, cx + spreadM * u * 0.18, crownY + hM * u * 0.02, spreadM * u * 0.3, hM * u * 0.26, pal, seed + 5);
+      canopy(g, cx, crownY - hM * u * 0.08, spreadM * u * 0.38, hM * u * 0.28, pal, seed + 1);
+      canopy(g, cx + spreadM * u * 0.06, crownY - hM * u * 0.24, spreadM * u * 0.22, hM * u * 0.16, pal, seed + 2);
     } else {
       canopy(g, cx, crownY, spreadM * u * 0.46, hM * u * 0.3, pal, seed + 1, 1.1);
       // Blossom clusters

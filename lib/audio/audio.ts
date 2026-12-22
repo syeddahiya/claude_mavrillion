@@ -63,6 +63,8 @@ export class AudioManager {
   private nextBeat = 0;
   private beat = 0;
   private birdsAt = 0;
+  private doveAt = 0;
+  private cicadaAt = 0;
   private engine: { osc: OscillatorNode; gain: GainNode; filt: BiquadFilterNode; n: AudioBufferSourceNode } | null = null;
   prefs: AudioPrefs = loadPrefs();
   readonly bpm = 86;
@@ -108,6 +110,7 @@ export class AudioManager {
       d[i] = (Math.random() * 2 - 1) * 0.5 + b * 4;
     }
     this.startWater();
+    this.startBreeze();
     this.nextBeat = ctx.currentTime + 0.1;
     this.timer = setInterval(() => this.schedule(), 40);
     this.applyPrefs(1.8);
@@ -155,6 +158,14 @@ export class AudioManager {
     if (ctx.currentTime > this.birdsAt) {
       this.birdsAt = ctx.currentTime + 1.5 + Math.random() * 4;
       this.bird(ctx.currentTime + 0.05);
+    }
+    if (ctx.currentTime > this.doveAt) {
+      this.doveAt = ctx.currentTime + 9 + Math.random() * 14;
+      if (ctx.currentTime > 6) this.dove(ctx.currentTime + 0.05);
+    }
+    if (ctx.currentTime > this.cicadaAt) {
+      this.cicadaAt = ctx.currentTime + 18 + Math.random() * 22;
+      if (ctx.currentTime > 10) this.cicada(ctx.currentTime + 0.05);
     }
   }
 
@@ -324,6 +335,83 @@ export class AudioManager {
     n.connect(f).connect(g).connect(this.amb);
     n.start();
     lfo.start();
+  }
+
+  /** A soft breeze: low-passed noise that swells and settles. */
+  private startBreeze() {
+    const ctx = this.ctx!;
+    const n = ctx.createBufferSource();
+    n.buffer = this.noise;
+    n.loop = true;
+    const f = ctx.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.value = 380;
+    const g = ctx.createGain();
+    g.gain.value = 0.02;
+    const lfo = ctx.createOscillator();
+    const lg = ctx.createGain();
+    lfo.frequency.value = 0.07;
+    lg.gain.value = 0.016;
+    lfo.connect(lg).connect(g.gain);
+    n.connect(f).connect(g).connect(this.amb);
+    n.start();
+    lfo.start();
+  }
+
+  /** A mourning-dove style coo: a rising then falling low hoot, four notes. */
+  private dove(t: number) {
+    const ctx = this.ctx!;
+    const pan = ctx.createStereoPanner();
+    pan.pan.value = Math.random() * 1.2 - 0.6;
+    pan.connect(this.amb);
+    const seq: Array<[number, number, number]> = [
+      [0, 0.42, 1.12],
+      [0.55, 0.5, 1],
+      [1.15, 0.36, 0.95],
+      [1.6, 0.36, 0.92],
+    ];
+    for (const [dt, dur, k] of seq) {
+      const s0 = t + dt;
+      const o = ctx.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(480 * k, s0);
+      o.frequency.linearRampToValueAtTime(560 * k, s0 + dur * 0.35);
+      o.frequency.linearRampToValueAtTime(460 * k, s0 + dur);
+      const g = ctx.createGain();
+      this.env(g, s0, 0.06, 0.018, dur);
+      o.connect(g).connect(pan);
+      o.start(s0);
+      o.stop(s0 + dur + 0.1);
+    }
+  }
+
+  /** A distant cicada chorus, the sound of a Texas afternoon: a buzzing swell and fade. */
+  private cicada(t: number) {
+    const ctx = this.ctx!;
+    const n = ctx.createBufferSource();
+    n.buffer = this.noise;
+    n.loop = true;
+    const f = ctx.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.value = 4800;
+    f.Q.value = 6;
+    const am = ctx.createGain();
+    am.gain.value = 0;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 38;
+    const lg = ctx.createGain();
+    lg.gain.value = 0.5;
+    lfo.connect(lg).connect(am.gain);
+    const g = ctx.createGain();
+    const dur = 5 + Math.random() * 3;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.028, t + dur * 0.4);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    n.connect(f).connect(am).connect(g).connect(this.amb);
+    n.start(t);
+    lfo.start(t);
+    n.stop(t + dur + 0.1);
+    lfo.stop(t + dur + 0.1);
   }
 
   private bird(t: number) {
