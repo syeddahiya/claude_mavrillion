@@ -89,7 +89,12 @@ Low-quality mode drops the displacement filter and reduces particles.
 
 ## UI
 
-Floating text over the scene with no panels. Each label gets a dense dark halo (WCAG treats a
+Typography follows the arcade-instrument style the user referenced: one pixel monospace face
+(VT323, SIL OFL), uppercase letter-spaced labels ("DISTANCE", "SCORE", "ROUND 2 OF 7"), large
+coloured readouts (distance in cyan, score in gold), square round pips, a big spaced tier word
+with a tier-coloured glow, the answer in quotes, "+70 PTS · drive 70m", and a short tier line.
+Copy is our own. Floating text over the scene; only the readouts, small labels and input have
+backing. Each label gets a dense dark halo (WCAG treats a
 wide halo as the text's background); 10–12 px labels sit on a small translucent plate. Measured
 contrast is in `docs/3B-EVIDENCE.md`.
 

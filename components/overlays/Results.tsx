@@ -52,46 +52,46 @@ export default function Results({
       style={{ top: "calc(max(12px, env(safe-area-inset-top)) + 56px)" }}
     >
       <div className="scrim rise-in-slow flex w-full max-w-[560px] flex-col items-center text-center">
-        <p className="halo plate text-[11px] font-bold uppercase tracking-[0.24em]">Parked{parking ? ` · ${parking}` : ""}</p>
-        <p className="halo-strong mt-1 font-mono text-[clamp(40px,7vw,64px)] font-bold leading-none tabular-nums">
+        <p className="halo plate text-[16px] uppercase tracking-[0.32em] text-[var(--hud-gold)]">Parked{parking ? ` · ${parking}` : ""}</p>
+        <p className="halo-strong mt-2 text-[clamp(60px,9vw,88px)] leading-none tabular-nums tracking-[0.04em]">
           {score}
-          <span className="text-[0.45em] font-normal"> / {max}</span>
+          <span className="text-[0.4em] text-[var(--ink-soft)]"> / {max}</span>
         </p>
-        <p className="halo mt-1 text-base font-semibold">{Math.round(metres)} m through Lot 49</p>
+        <p className="halo spaced mt-1 text-[20px]">{Math.round(metres)}m through Lot 49</p>
         <ol className="mt-3 flex gap-1.5" aria-label="Seven-round breakdown">
           {results.map((r) => (
             <li
               key={r.index}
-              className="flex h-9 min-w-9 flex-col items-center justify-center rounded-lg px-1.5 ring-1 ring-white/70"
+              className="flex h-9 min-w-9 flex-col items-center justify-center rounded-[3px] px-1.5 ring-1 ring-white/70"
               style={{ background: r.tier ? TIER_VAR[r.tier] : "rgba(12,28,52,0.5)", color: r.tier ? "#14233b" : "var(--ink)" }}
               title={r.tier ? `${TIER_LABEL[r.tier]}: ${r.label}` : r.outcome === "timeout" ? "Time ran out" : "Skipped"}
             >
-              <span className="font-mono text-sm font-bold leading-none">{r.points}</span>
+              <span className="text-[20px] leading-none">{r.points}</span>
             </li>
           ))}
         </ol>
         <div className="pointer-events-auto mt-3 flex flex-wrap justify-center gap-2">
           <button
             onClick={copy}
-            className="rounded-full bg-[#b9501a] px-5 py-2 text-sm font-extrabold uppercase tracking-[0.1em] text-white ring-2 ring-white/85 shadow-[0_4px_12px_rgba(120,50,10,0.4)] hover:bg-[#a84714]"
+            className="rounded-[4px] bg-[#b9501a] px-5 py-1.5 text-[20px] uppercase tracking-[0.22em] text-white ring-2 ring-white/85 shadow-[0_4px_12px_rgba(120,50,10,0.4)] hover:bg-[#a84714]"
           >
             {copied ? "Copied" : "Share result"}
           </button>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="rounded-full bg-[rgba(12,28,52,0.5)] px-5 py-2 text-sm font-bold text-[var(--ink)] ring-1 ring-white/70 backdrop-blur-sm hover:bg-[rgba(12,28,52,0.65)]"
+            className="rounded-[4px] bg-[rgba(7,17,36,0.62)] px-5 py-1.5 text-[20px] uppercase tracking-[0.22em] text-[var(--ink)] ring-1 ring-white/70 backdrop-blur-sm hover:bg-[rgba(12,28,52,0.65)]"
           >
             {open ? "Hide answers" : "See answers"}
           </button>
           {devReplay && (
-            <button onClick={onAgain} className="rounded-full px-4 py-2 text-xs font-bold text-[var(--ink-soft)] underline">
+            <button onClick={onAgain} className="rounded-full px-4 py-2 text-[16px] text-[var(--ink-soft)] underline">
               Replay (development only)
             </button>
           )}
         </div>
         {open && (
-          <div className="pointer-events-auto mt-3 max-h-[38vh] w-full overflow-y-auto rounded-2xl bg-[rgba(12,28,52,0.62)] p-3 text-left text-sm ring-1 ring-white/40 backdrop-blur-md">
+          <div className="pointer-events-auto mt-3 max-h-[38vh] w-full overflow-y-auto rounded-2xl bg-[rgba(12,28,52,0.62)] p-3 text-left text-[18px] ring-1 ring-white/40 backdrop-blur-md">
             {!summary && (
               <p>
                 Loading accepted answers…{" "}
@@ -111,7 +111,7 @@ export default function Results({
                         <span className="float-right font-mono">{r.points}</span>
                       </summary>
                       {d && (
-                        <div className="mt-1 pl-4 text-xs opacity-95">
+                        <div className="mt-1 pl-4 text-[16px] opacity-95">
                           <p className="italic">{d.prompt}</p>
                           <p className="mt-1">Accepted answers ({d.accepted.length}):</p>
                           <ul className="mt-0.5 columns-2">

@@ -5,7 +5,6 @@ import type { DeadlineClock } from "@/lib/client/deadline";
 import { MAX_ANSWER_LENGTH } from "@/lib/game/config";
 import type { Hint } from "@/lib/game/machine";
 import type { PublicRound } from "@/lib/game/types";
-import { ArrowIcon } from "@/components/ui/icons";
 
 interface Props {
   round: PublicRound;
@@ -88,12 +87,15 @@ export default function Question(p: Props) {
   return (
     <section aria-label="Question" className="pointer-events-none fixed inset-x-0 z-10 flex justify-center px-4" style={{ top: "calc(max(12px, env(safe-area-inset-top)) + 58px)" }}>
       <div className="scrim rise-in w-full max-w-[720px]">
-        <p className="halo plate mx-auto w-fit text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-soft)] sm:text-xs">
-          {p.round.category}
+        <p className="halo plate mx-auto w-fit text-center text-[14px] uppercase tracking-[0.2em] text-[var(--hud-gold)] sm:text-[16px] sm:tracking-[0.32em]">
+          Round {p.round.index + 1} of {p.round.total} <span className="text-[var(--ink-soft)]">· {p.round.category}</span>
         </p>
-        <h2 className="halo-strong mt-1.5 text-balance text-center text-[clamp(20px,3.1vw,30px)] font-extrabold leading-tight">
+        <h2 className="halo-strong mt-2 text-balance text-center text-[clamp(30px,4.4vw,46px)] leading-[1.05] tracking-[0.02em]">
           {p.round.prompt}
         </h2>
+        <p className="halo plate mx-auto mt-2 w-fit text-center text-[16px] tracking-[0.14em] text-[var(--ink-soft)] sm:text-[17px] sm:tracking-[0.22em]">
+          <span aria-hidden>▼ </span>rarer answers drive farther<span aria-hidden> ▼</span>
+        </p>
         <form
           className="pointer-events-auto mt-4 flex items-center gap-2.5"
           onSubmit={(e) => {
@@ -121,7 +123,7 @@ export default function Question(p: Props) {
                 strokeDashoffset={C * (1 - frac)}
               />
             </svg>
-            <span className={`relative font-mono text-[17px] font-bold tabular-nums ${low ? "text-[#ffd09a]" : ""}`}>{seconds}</span>
+            <span className={`relative text-[24px] leading-none tabular-nums ${low ? "text-[#ffd09a]" : ""}`}>{seconds}</span>
           </div>
           <input
             ref={inputRef}
@@ -132,35 +134,35 @@ export default function Question(p: Props) {
             readOnly={busy}
             maxLength={MAX_ANSWER_LENGTH}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Type your answer"
+            placeholder="type one answer…"
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
             key={p.incorrect}
-            className={`glass-field h-12 min-w-0 flex-1 rounded-full px-5 text-[18px] font-semibold text-[var(--ink)] placeholder:text-[rgba(255,253,246,0.8)] focus:border-[var(--accent)] focus:outline-none focus-visible:outline-none ${
+            className={`glass-field h-12 min-w-0 flex-1 rounded-[4px] border-2! border-[var(--hud-cyan)]! px-4 text-[24px] tracking-[0.06em] text-[var(--ink)] placeholder:text-[rgba(255,253,246,0.8)] focus:border-[var(--accent)] focus:outline-none focus-visible:outline-none ${
               wrong ? "shake border-[#ffb39a]" : ""
             }`}
           />
           <button
             type="submit"
-            aria-label="Submit answer"
+            aria-label="Drive: submit answer"
             disabled={busy || !text.trim()}
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#b9501a] text-white ring-2 ring-white/85 shadow-[0_4px_12px_rgba(120,50,10,0.4)] transition hover:bg-[#a84714] disabled:bg-[rgba(12,28,52,0.5)] disabled:ring-white/50"
+            className="h-12 shrink-0 rounded-[4px] bg-[#b9501a] px-2.5 text-[20px] uppercase tracking-[0.14em] sm:px-4 sm:text-[22px] sm:tracking-[0.24em] text-white shadow-[0_4px_12px_rgba(120,50,10,0.4)] ring-2 ring-white/70 transition hover:bg-[#a84714] disabled:bg-[rgba(7,17,36,0.7)] disabled:text-[var(--ink-soft)] disabled:ring-white/40"
           >
-            <ArrowIcon />
+            Drive
           </button>
         </form>
-        <div className="mt-2 flex min-h-6 items-center justify-between gap-3 px-1 text-sm">
-          <span id="answer-status" role="status" aria-live="polite" className={`halo font-semibold ${p.hint === "network" ? "text-[#ffe2a8]" : "text-[#ffd6c9]"}`}>
+        <div className="mt-2 flex min-h-7 items-center justify-between gap-3 px-1 text-[18px] tracking-[0.06em]">
+          <span id="answer-status" role="status" aria-live="polite" className={`halo ${p.hint === "network" ? "text-[#ffe2a8]" : "text-[#ffd6c9]"}`}>
             {busy && !p.pendingFinish
               ? "Checking…"
               : p.pendingFinish === "timeout"
                 ? "Time's up…"
                 : HINT_TEXT[p.hint] || "\u00a0"}
           </span>
-          <button className="halo pointer-events-auto rounded-full px-2 py-1 font-semibold text-[var(--ink-soft)] underline-offset-4 hover:underline disabled:opacity-50" onClick={p.onSkip} disabled={busy}>
+          <button className="halo pointer-events-auto rounded-full px-2 py-1 uppercase tracking-[0.16em] text-[var(--ink-soft)] underline-offset-4 hover:underline disabled:opacity-50" onClick={p.onSkip} disabled={busy}>
             Skip · 0 pts
           </button>
         </div>

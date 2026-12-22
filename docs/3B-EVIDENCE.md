@@ -28,19 +28,19 @@ and not committed.
 | Car size | 137 × 79 px at 1280 × 720 (10.7% of width, target 8–12%); 103 px on a 390 px phone |
 | Car visible, not covered by UI | In view and 0% covered in every captured state (opening, question, keyboard, round 2, results) |
 | 10 vs 100 points | +10 moved 350 world units, +100 moved 3500 (exactly 10×) |
-| Distance indicator sync | In-page per-frame log during a 70-point drive: 33 frames sampled (21 while moving; the page runs at a few fps while screenshots are taken), 0 frames where the readout differed from the scene by more than 1 m |
+| Distance indicator sync | In-page per-frame log during a 70-point drive: 36 frames sampled (21 while moving; the page runs at a few fps while screenshots are taken), 0 frames where the readout differed from the scene by more than 1 m |
 | Final readout | A 420-point game ends at 420.0 m in stall 153 (the parking turn is not counted as distance) |
 | Premium parking | 700 points parks in stall 247, in the shaded front row |
-| Contrast (WCAG, halo counted as background) | Every measured label is 4.5:1 or better: lowest 5.13:1 (desktop opening). Buttons use `#b9501a` with white text (4.97:1, computed). Without halos and plates the raw backdrop goes as low as 1.59:1, which is why they exist |
+| Contrast (WCAG, halo counted as background) | Every measured label is 4.5:1 or better: lowest 4.58:1 (mobile question with keyboard space). Buttons use `#b9501a` with white text (4.97:1, computed). Without halos and plates the raw backdrop goes as low as 1.59:1, which is why they exist |
 | Console errors | 0 in every evidence and smoke run |
 
 ### Performance (not representative)
 
 | Run | FPS | p95 frame | JS update per frame |
 |---|---|---|---|
-| DPR 2, high / low quality, idle | 10 / 10 | 100 ms | 0.91 / 0.86 ms |
-| DPR 1, high quality, idle / driving | 12.9 / 12.9 | 83 / 100 ms | 0.75 / 0.76 ms |
-| DPR 1, low quality, idle / driving | 13.1 / 12.8 | 100 ms | 0.80 / 0.76 ms |
+| DPR 2, high / low quality, idle | 10 / 10 | 100 ms | 0.8 / 0.76 ms |
+| DPR 1, high quality, idle / driving | 16.7 / 16.0 | 67 / 83 ms | 0.56 / 0.57 ms |
+| DPR 1, low quality, idle / driving | 15.5 / 15.1 | 83 / 83 ms | 0.63 / 0.58 ms |
 
 About 375 sprites are live. The scene's own JavaScript costs under 1 ms a frame; nearly all of the
 frame time is software rasterisation of a full-screen canvas on a CPU with no GPU. These numbers
@@ -48,7 +48,7 @@ say nothing reliable about a phone or laptop. Real-device numbers are still need
 on a dev-tools build and read the live FPS line.
 
 Because frame time is clamped at 100 ms, animations run slower than wall-clock below 10 fps. The
-drive durations measured here (4.2 s for +10, 11.6 s for +100) are stretched by that; the designed
+drive durations measured here (3.6 s for +10, 9.1 s for +100) are stretched by that; the designed
 durations from `lib/scene/motion.ts` are 1.70 s and 3.89 s.
 
 ## Tests

@@ -36,7 +36,9 @@ async function measure(page, name) {
     const vis = (el) => {
       const r = el.getBoundingClientRect();
       const st = getComputedStyle(el);
-      return r.width > 0 && r.height > 0 && st.visibility !== "hidden" && st.opacity !== "0";
+      let hiddenByAncestor = false;
+      for (let a = el; a; a = a.parentElement) if (getComputedStyle(a).opacity === "0") hiddenByAncestor = true;
+      return r.width > 0 && r.height > 0 && st.visibility !== "hidden" && !hiddenByAncestor;
     };
     const texts = [...document.querySelectorAll("main h1, main h2, main p, main span, main summary, main li")]
       .filter((el) => vis(el) && el.childNodes.length && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))

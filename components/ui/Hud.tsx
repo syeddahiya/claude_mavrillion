@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { ROUNDS } from "@/lib/game/config";
 import type { RoundResult, Tier } from "@/lib/game/types";
+import type { SceneController } from "@/lib/scene/scene";
 import AudioToggles, { type AudioState } from "./AudioToggles";
 
 export const TIER_VAR: Record<Tier, string> = {
@@ -13,7 +15,10 @@ export const TIER_VAR: Record<Tier, string> = {
   mavrillion: "var(--t-mavrillion)",
 };
 
-/** Top strip: seven-round progress (left), score and audio (right). Floating, no bar. */
+/**
+ * Top instrument strip: DISTANCE readout (left, live from the car), seven square
+ * round pips with "ROUND N OF 7" (centre), SCORE (right) and audio toggles.
+ */
 export default function Hud({
   results,
   current,
@@ -21,6 +26,7 @@ export default function Hud({
   audio,
   onAudio,
   showProgress,
+  scene,
 }: {
   results: RoundResult[];
   current: number | null;
@@ -28,41 +34,57 @@ export default function Hud({
   audio: AudioState;
   onAudio: (s: Partial<AudioState>) => void;
   showProgress: boolean;
+  scene: SceneController | null;
 }) {
+  const dist = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!scene) return;
+    return scene.onTravel((m) => {
+      if (dist.current) dist.current.textContent = `${Math.round(m)}m`;
+    });
+  }, [scene]);
+
+  const fade = `transition-opacity ${showProgress ? "opacity-100" : "opacity-0"}`;
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-3 px-4 sm:px-6"
-      style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-20 grid grid-cols-[1fr_auto_1fr] items-start gap-2 px-3 sm:px-6"
+      style={{ paddingTop: "max(10px, env(safe-area-inset-top))" }}
     >
-      <div className={`flex flex-col gap-1.5 transition-opacity ${showProgress ? "opacity-100" : "opacity-0"}`} aria-hidden={!showProgress}>
-        <ol className="flex gap-1.5" aria-label={`Round ${current !== null ? current + 1 : results.length} of ${ROUNDS}`}>
+      <div className={`readout justify-self-start ${fade}`} aria-hidden={!showProgress}>
+        <span className="hud-label">Distance</span>
+        <span ref={dist} className="hud-value text-[var(--hud-cyan)]">
+          0m
+        </span>
+      </div>
+
+      <div className={`flex flex-col items-center gap-1.5 pt-2 ${fade}`} aria-hidden={!showProgress}>
+        <ol className="flex gap-1" aria-label={`Round ${current !== null ? current + 1 : results.length} of ${ROUNDS}`}>
           {Array.from({ length: ROUNDS }, (_, i) => {
             const r = results[i];
             const now = current === i && !r;
             return (
               <li
                 key={i}
-                className={`h-3 w-3 rounded-full ring-1 ring-white/85 ${now ? "pip-now bg-white/25" : ""}`}
+                className={`h-3.5 w-3.5 ${now ? "pip-now" : ""}`}
                 style={{
-                  background: r ? (r.tier ? TIER_VAR[r.tier] : "rgba(12,28,52,0.55)") : now ? undefined : "rgba(12,28,52,0.35)",
-                  boxShadow: "0 1px 2px rgba(9,20,40,0.6)",
+                  background: r ? (r.tier ? TIER_VAR[r.tier] : "rgba(255,253,246,0.25)") : now ? "rgba(255,253,246,0.55)" : "rgba(7,17,36,0.7)",
+                  boxShadow: "inset 0 0 0 1px rgba(255,253,246,0.55)",
                 }}
                 title={r ? (r.tier ? `${r.points} pts` : "0 pts") : `Round ${i + 1}`}
               />
             );
           })}
         </ol>
-        <span className="halo plate text-[11px] font-bold uppercase tracking-[0.16em]">
-          {current !== null ? `Round ${current + 1} of ${ROUNDS}` : `${results.length} of ${ROUNDS} played`}
-        </span>
+        <span className="halo plate hud-label hidden sm:inline">{current !== null ? `Round ${current + 1} of ${ROUNDS}` : `${results.length} of ${ROUNDS} played`}</span>
       </div>
-      <div className="flex items-start gap-3">
-        <div className={`plate rounded-2xl! px-3! py-1.5! text-right transition-opacity ${showProgress ? "opacity-100" : "opacity-0"}`} aria-live="polite">
-          <div className="halo text-[11px] font-bold uppercase tracking-[0.16em]">Score</div>
-          <div className="halo-strong font-mono text-2xl font-bold leading-none tabular-nums">
+
+      <div className="flex items-start gap-2 justify-self-end">
+        <div className={`readout items-end ${fade}`} aria-live="polite">
+          <span className="hud-label">Score</span>
+          <span className="hud-value text-[var(--hud-gold)]">
             {score}
-            <span className="text-sm font-normal opacity-85"> / 700</span>
-          </div>
+            <span className="hidden text-[0.55em] text-[var(--ink-soft)] sm:inline"> / 700</span>
+          </span>
         </div>
         <AudioToggles state={audio} onChange={onAudio} />
       </div>

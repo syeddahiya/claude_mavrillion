@@ -1,518 +1,686 @@
 {
  "desktop-opening": [
   {
-   "text": "7 questions, 25 seconds each. The rarer ",
-   "px": 16,
-   "large": false,
-   "withHalo": 5.13,
-   "backdropOnly": 2.95
+   "text": "Mavrillion",
+   "px": 112,
+   "large": true,
+   "withHalo": 5.15,
+   "backdropOnly": 2.27
   },
   {
-   "text": "Mavrillion",
-   "px": 92,
-   "large": true,
-   "withHalo": 7.33,
-   "backdropOnly": 2.06
+   "text": "7 questions, 25 seconds each. The rarer ",
+   "px": 21,
+   "large": false,
+   "withHalo": 6.08,
+   "backdropOnly": 3.76
   },
   {
    "text": "Daily campus trivia \u00b7 Lot 49",
-   "px": 12,
+   "px": 16,
    "large": false,
-   "withHalo": 8.85,
-   "backdropOnly": 6.12
+   "withHalo": 6.24,
+   "backdropOnly": 4.63
   },
   {
    "text": "Score up to 700. Independent student pro",
-   "px": 11,
+   "px": 15,
    "large": false,
-   "withHalo": 11.23,
-   "backdropOnly": 7.46
-  },
-  {
-   "text": "100",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.46,
-   "backdropOnly": 11.07
+   "withHalo": 8.52,
+   "backdropOnly": 5.39
   },
   {
    "text": "0",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.65,
-   "backdropOnly": 11.07
+   "withHalo": 11.08,
+   "backdropOnly": 10.25
   },
   {
-   "text": "400",
-   "px": 10,
+   "text": "100",
+   "px": 15,
    "large": false,
-   "withHalo": 12.65,
-   "backdropOnly": 11.07
+   "withHalo": 11.14,
+   "backdropOnly": 10.25
   },
   {
    "text": "600",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.68,
-   "backdropOnly": 11.07
-  },
-  {
-   "text": "700 m",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.82,
-   "backdropOnly": 3.01
-  },
-  {
-   "text": "200",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.89,
-   "backdropOnly": 11.07
+   "withHalo": 11.47,
+   "backdropOnly": 10.28
   },
   {
    "text": "300",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.95,
-   "backdropOnly": 11.07
+   "withHalo": 11.48,
+   "backdropOnly": 10.25
+  },
+  {
+   "text": "400",
+   "px": 15,
+   "large": false,
+   "withHalo": 11.49,
+   "backdropOnly": 10.28
+  },
+  {
+   "text": "200",
+   "px": 15,
+   "large": false,
+   "withHalo": 11.51,
+   "backdropOnly": 10.25
   },
   {
    "text": "500",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.95,
-   "backdropOnly": 11.07
+   "withHalo": 11.62,
+   "backdropOnly": 10.28
   },
   {
-   "text": "0 m",
-   "px": 13,
+   "text": "700m",
+   "px": 15,
    "large": false,
-   "withHalo": 13.95,
-   "backdropOnly": 4.38
+   "withHalo": 11.62,
+   "backdropOnly": 10.25
+  },
+  {
+   "text": "0m",
+   "px": 18,
+   "large": false,
+   "withHalo": 14.82,
+   "backdropOnly": 6.47
   }
  ],
  "mobile-opening": [
   {
    "text": "7 questions, 25 seconds each. The rarer ",
-   "px": 15,
+   "px": 21,
    "large": false,
-   "withHalo": 6.19,
-   "backdropOnly": 3.01
-  },
-  {
-   "text": "Mavrillion",
-   "px": 44,
-   "large": true,
-   "withHalo": 8.43,
-   "backdropOnly": 3.13
+   "withHalo": 4.89,
+   "backdropOnly": 2.28
   },
   {
    "text": "Daily campus trivia \u00b7 Lot 49",
-   "px": 11,
+   "px": 16,
    "large": false,
-   "withHalo": 10.08,
-   "backdropOnly": 2.65
+   "withHalo": 5.88,
+   "backdropOnly": 4.24
+  },
+  {
+   "text": "Mavrillion",
+   "px": 56,
+   "large": true,
+   "withHalo": 6.72,
+   "backdropOnly": 2.67
   },
   {
    "text": "Score up to 700. Independent student pro",
-   "px": 11,
+   "px": 15,
    "large": false,
-   "withHalo": 10.19,
-   "backdropOnly": 4.07
+   "withHalo": 8.57,
+   "backdropOnly": 3.02
   },
   {
    "text": "0",
-   "px": 10,
+   "px": 15,
+   "large": false,
+   "withHalo": 11.93,
+   "backdropOnly": 10.61
+  },
+  {
+   "text": "700m",
+   "px": 15,
    "large": false,
    "withHalo": 12.32,
    "backdropOnly": 10.61
   },
   {
-   "text": "700 m",
-   "px": 10,
+   "text": "0m",
+   "px": 18,
    "large": false,
-   "withHalo": 12.33,
-   "backdropOnly": 3.15
-  },
-  {
-   "text": "0 m",
-   "px": 13,
-   "large": false,
-   "withHalo": 14.2,
-   "backdropOnly": 4.84
+   "withHalo": 14.82,
+   "backdropOnly": 6.27
   }
  ],
  "desktop-question": [
   {
-   "text": "Name a building on the UTA campus.",
-   "px": 30,
+   "text": "Distance",
+   "px": 14,
+   "large": false,
+   "withHalo": 4.78,
+   "backdropOnly": 4.78
+  },
+  {
+   "text": "0m",
+   "px": 38,
    "large": true,
-   "withHalo": 5.28,
-   "backdropOnly": 1.59
+   "withHalo": 5.37,
+   "backdropOnly": 3.83
+  },
+  {
+   "text": "Name a building on the UTA campus.",
+   "px": 46,
+   "large": true,
+   "withHalo": 5.87,
+   "backdropOnly": 1.68
   },
   {
    "text": "Round 1 of 7",
-   "px": 11,
+   "px": 14,
    "large": false,
-   "withHalo": 7.49,
-   "backdropOnly": 5.77
+   "withHalo": 5.93,
+   "backdropOnly": 1.23
   },
   {
-   "text": "23",
-   "px": 17,
+   "text": "0 / 700",
+   "px": 38,
+   "large": true,
+   "withHalo": 6.89,
+   "backdropOnly": 5.75
+  },
+  {
+   "text": "Round 1 of 7 \u00b7 Campus buildings",
+   "px": 16,
    "large": false,
-   "withHalo": 10.71,
-   "backdropOnly": 10.56
+   "withHalo": 7.18,
+   "backdropOnly": 5.31
+  },
+  {
+   "text": "Score",
+   "px": 14,
+   "large": false,
+   "withHalo": 8.36,
+   "backdropOnly": 8.36
   },
   {
    "text": "/ 700",
-   "px": 14,
+   "px": 20.9,
    "large": false,
-   "withHalo": 10.77,
-   "backdropOnly": 9.38
+   "withHalo": 9.52,
+   "backdropOnly": 7.98
   },
   {
-   "text": "Campus buildings",
-   "px": 12,
+   "text": "\u00b7 Campus buildings",
+   "px": 16,
    "large": false,
-   "withHalo": 10.86,
-   "backdropOnly": 9.07
-  },
-  {
-   "text": "100",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.46,
-   "backdropOnly": 11.07
+   "withHalo": 9.86,
+   "backdropOnly": 7.63
   },
   {
    "text": "0",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.65,
-   "backdropOnly": 11.07
+   "withHalo": 11.08,
+   "backdropOnly": 10.25
   },
   {
-   "text": "400",
-   "px": 10,
+   "text": "100",
+   "px": 15,
    "large": false,
-   "withHalo": 12.65,
-   "backdropOnly": 11.07
+   "withHalo": 11.14,
+   "backdropOnly": 10.25
   },
   {
    "text": "600",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.68,
-   "backdropOnly": 11.07
-  },
-  {
-   "text": "700 m",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.82,
-   "backdropOnly": 3.01
-  },
-  {
-   "text": "200",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.89,
-   "backdropOnly": 11.07
+   "withHalo": 11.47,
+   "backdropOnly": 10.28
   },
   {
    "text": "300",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.95,
-   "backdropOnly": 11.07
+   "withHalo": 11.48,
+   "backdropOnly": 10.25
+  },
+  {
+   "text": "400",
+   "px": 15,
+   "large": false,
+   "withHalo": 11.49,
+   "backdropOnly": 10.28
+  },
+  {
+   "text": "200",
+   "px": 15,
+   "large": false,
+   "withHalo": 11.51,
+   "backdropOnly": 10.25
   },
   {
    "text": "500",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.95,
-   "backdropOnly": 11.07
+   "withHalo": 11.62,
+   "backdropOnly": 10.28
   },
   {
-   "text": "0 m",
-   "px": 13,
+   "text": "700m",
+   "px": 15,
    "large": false,
-   "withHalo": 13.95,
-   "backdropOnly": 4.38
+   "withHalo": 11.62,
+   "backdropOnly": 10.25
+  },
+  {
+   "text": "23",
+   "px": 24,
+   "large": true,
+   "withHalo": 12.94,
+   "backdropOnly": 12.94
+  },
+  {
+   "text": "\u25bc",
+   "px": 17,
+   "large": false,
+   "withHalo": 13.56,
+   "backdropOnly": 12.15
+  },
+  {
+   "text": "\u25bc",
+   "px": 17,
+   "large": false,
+   "withHalo": 13.94,
+   "backdropOnly": 12.63
+  },
+  {
+   "text": "\u25bc rarer answers drive farther \u25bc",
+   "px": 17,
+   "large": false,
+   "withHalo": 14.17,
+   "backdropOnly": 12.18
+  },
+  {
+   "text": "0m",
+   "px": 18,
+   "large": false,
+   "withHalo": 14.82,
+   "backdropOnly": 6.47
   }
  ],
  "mobile-question": [
   {
-   "text": "Name a building on the UTA campus.",
-   "px": 20,
-   "large": true,
-   "withHalo": 6.64,
-   "backdropOnly": 2.48
-  },
-  {
-   "text": "Round 1 of 7",
-   "px": 11,
+   "text": "Distance",
+   "px": 13,
    "large": false,
-   "withHalo": 8.28,
-   "backdropOnly": 6.17
+   "withHalo": 4.98,
+   "backdropOnly": 4.98
   },
   {
-   "text": "/ 700",
+   "text": "0m",
+   "px": 28,
+   "large": true,
+   "withHalo": 5.53,
+   "backdropOnly": 4.23
+  },
+  {
+   "text": "0 / 700",
+   "px": 28,
+   "large": true,
+   "withHalo": 7.0,
+   "backdropOnly": 5.85
+  },
+  {
+   "text": "Name a building on the UTA campus.",
+   "px": 30,
+   "large": true,
+   "withHalo": 7.32,
+   "backdropOnly": 2.4
+  },
+  {
+   "text": "Round 1 of 7 \u00b7 Campus buildings",
    "px": 14,
    "large": false,
-   "withHalo": 10.13,
-   "backdropOnly": 8.57
+   "withHalo": 7.6,
+   "backdropOnly": 5.02
   },
   {
-   "text": "23",
-   "px": 17,
+   "text": "Score",
+   "px": 13,
    "large": false,
-   "withHalo": 11.92,
-   "backdropOnly": 11.87
+   "withHalo": 7.89,
+   "backdropOnly": 7.98
+  },
+  {
+   "text": "\u00b7 Campus buildings",
+   "px": 14,
+   "large": false,
+   "withHalo": 11.62,
+   "backdropOnly": 9.33
+  },
+  {
+   "text": "24",
+   "px": 24,
+   "large": true,
+   "withHalo": 11.85,
+   "backdropOnly": 11.72
   },
   {
    "text": "0",
-   "px": 10,
+   "px": 15,
+   "large": false,
+   "withHalo": 11.93,
+   "backdropOnly": 10.61
+  },
+  {
+   "text": "700m",
+   "px": 15,
    "large": false,
    "withHalo": 12.32,
    "backdropOnly": 10.61
   },
   {
-   "text": "700 m",
-   "px": 10,
+   "text": "\u25bc",
+   "px": 16,
    "large": false,
-   "withHalo": 12.33,
-   "backdropOnly": 3.15
+   "withHalo": 13.16,
+   "backdropOnly": 11.63
   },
   {
-   "text": "Campus buildings",
-   "px": 11,
+   "text": "\u25bc",
+   "px": 16,
    "large": false,
-   "withHalo": 12.86,
-   "backdropOnly": 10.01
+   "withHalo": 13.61,
+   "backdropOnly": 12.31
   },
   {
-   "text": "0 m",
-   "px": 13,
+   "text": "\u25bc rarer answers drive farther \u25bc",
+   "px": 16,
    "large": false,
-   "withHalo": 14.2,
-   "backdropOnly": 4.84
+   "withHalo": 13.99,
+   "backdropOnly": 11.67
+  },
+  {
+   "text": "0m",
+   "px": 18,
+   "large": false,
+   "withHalo": 14.82,
+   "backdropOnly": 6.27
   }
  ],
  "mobile-question-keyboard": [
   {
-   "text": "Name a building on the UTA campus.",
-   "px": 20,
+   "text": "0 / 700",
+   "px": 28,
    "large": true,
-   "withHalo": 5.54,
-   "backdropOnly": 1.86
+   "withHalo": 4.58,
+   "backdropOnly": 3.62
   },
   {
-   "text": "Round 1 of 7",
-   "px": 11,
+   "text": "Distance",
+   "px": 13,
    "large": false,
-   "withHalo": 6.98,
-   "backdropOnly": 5.44
+   "withHalo": 4.92,
+   "backdropOnly": 4.92
   },
   {
-   "text": "/ 700",
+   "text": "Score",
+   "px": 13,
+   "large": false,
+   "withHalo": 4.95,
+   "backdropOnly": 4.95
+  },
+  {
+   "text": "0m",
+   "px": 28,
+   "large": true,
+   "withHalo": 5.29,
+   "backdropOnly": 3.8
+  },
+  {
+   "text": "Name a building on the UTA campus.",
+   "px": 30,
+   "large": true,
+   "withHalo": 6.78,
+   "backdropOnly": 2.36
+  },
+  {
+   "text": "Round 1 of 7 \u00b7 Campus buildings",
    "px": 14,
    "large": false,
-   "withHalo": 7.13,
-   "backdropOnly": 5.88
+   "withHalo": 7.15,
+   "backdropOnly": 4.58
   },
   {
-   "text": "Campus buildings",
-   "px": 11,
+   "text": "\u00b7 Campus buildings",
+   "px": 14,
    "large": false,
-   "withHalo": 11.83,
-   "backdropOnly": 8.92
-  },
-  {
-   "text": "0",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.37,
-   "backdropOnly": 10.62
-  },
-  {
-   "text": "700 m",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.38,
-   "backdropOnly": 3.15
+   "withHalo": 10.51,
+   "backdropOnly": 8.37
   },
   {
    "text": "24",
-   "px": 17,
-   "large": false,
-   "withHalo": 13.83,
-   "backdropOnly": 13.85
+   "px": 24,
+   "large": true,
+   "withHalo": 11.81,
+   "backdropOnly": 11.82
   },
   {
-   "text": "0 m",
-   "px": 13,
+   "text": "0",
+   "px": 15,
    "large": false,
-   "withHalo": 14.34,
-   "backdropOnly": 5.59
+   "withHalo": 12.32,
+   "backdropOnly": 10.62
+  },
+  {
+   "text": "700m",
+   "px": 15,
+   "large": false,
+   "withHalo": 12.83,
+   "backdropOnly": 10.65
+  },
+  {
+   "text": "\u25bc",
+   "px": 16,
+   "large": false,
+   "withHalo": 13.28,
+   "backdropOnly": 11.71
+  },
+  {
+   "text": "\u25bc rarer answers drive farther \u25bc",
+   "px": 16,
+   "large": false,
+   "withHalo": 14.53,
+   "backdropOnly": 11.83
+  },
+  {
+   "text": "\u25bc",
+   "px": 16,
+   "large": false,
+   "withHalo": 14.71,
+   "backdropOnly": 13.46
+  },
+  {
+   "text": "0m",
+   "px": 18,
+   "large": false,
+   "withHalo": 14.82,
+   "backdropOnly": 6.27
   }
  ],
  "desktop-results": [
   {
-   "text": "7 of 7 played",
-   "px": 11,
+   "text": "Distance",
+   "px": 14,
    "large": false,
-   "withHalo": 7.38,
-   "backdropOnly": 5.77
+   "withHalo": 4.78,
+   "backdropOnly": 4.78
   },
   {
-   "text": "420 m through Lot 49",
-   "px": 16,
+   "text": "420m",
+   "px": 38,
+   "large": true,
+   "withHalo": 5.46,
+   "backdropOnly": 3.95
+  },
+  {
+   "text": "420m through Lot 49",
+   "px": 20,
    "large": false,
-   "withHalo": 7.69,
-   "backdropOnly": 5.61
+   "withHalo": 6.31,
+   "backdropOnly": 4.72
   },
   {
    "text": "/ 700",
-   "px": 28.8,
+   "px": 35.2,
    "large": true,
-   "withHalo": 7.81,
-   "backdropOnly": 5.23
+   "withHalo": 6.36,
+   "backdropOnly": 4.22
+  },
+  {
+   "text": "Parked \u00b7 Quieter rows",
+   "px": 16,
+   "large": false,
+   "withHalo": 6.89,
+   "backdropOnly": 4.78
+  },
+  {
+   "text": "420 / 700",
+   "px": 38,
+   "large": true,
+   "withHalo": 7.07,
+   "backdropOnly": 5.75
+  },
+  {
+   "text": "420 / 700",
+   "px": 88,
+   "large": true,
+   "withHalo": 7.68,
+   "backdropOnly": 3.55
   },
   {
    "text": "90",
-   "px": 14,
+   "px": 20,
    "large": false,
    "withHalo": 7.92,
    "backdropOnly": 7.92
   },
   {
-   "text": "420 / 700",
-   "px": 64,
-   "large": true,
-   "withHalo": 8.04,
-   "backdropOnly": 2.87
+   "text": "Score",
+   "px": 14,
+   "large": false,
+   "withHalo": 8.36,
+   "backdropOnly": 8.36
+  },
+  {
+   "text": "7 of 7 played",
+   "px": 14,
+   "large": false,
+   "withHalo": 8.56,
+   "backdropOnly": 2.56
   },
   {
    "text": "/ 700",
-   "px": 14,
+   "px": 20.9,
    "large": false,
-   "withHalo": 10.77,
-   "backdropOnly": 9.38
+   "withHalo": 9.52,
+   "backdropOnly": 7.98
   },
   {
    "text": "100",
-   "px": 14,
+   "px": 20,
    "large": false,
    "withHalo": 10.97,
    "backdropOnly": 10.97
   },
   {
    "text": "100",
-   "px": 14,
+   "px": 20,
    "large": false,
    "withHalo": 10.97,
    "backdropOnly": 10.97
   },
   {
    "text": "100",
-   "px": 14,
+   "px": 20,
    "large": false,
    "withHalo": 10.97,
    "backdropOnly": 10.97
-  },
-  {
-   "text": "10",
-   "px": 14,
-   "large": false,
-   "withHalo": 12.48,
-   "backdropOnly": 12.48
-  },
-  {
-   "text": "10",
-   "px": 14,
-   "large": false,
-   "withHalo": 12.48,
-   "backdropOnly": 12.48
-  },
-  {
-   "text": "10",
-   "px": 14,
-   "large": false,
-   "withHalo": 12.48,
-   "backdropOnly": 12.48
-  },
-  {
-   "text": "100",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.54,
-   "backdropOnly": 11.07
   },
   {
    "text": "0",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.65,
-   "backdropOnly": 11.07
+   "withHalo": 11.1,
+   "backdropOnly": 10.28
+  },
+  {
+   "text": "100",
+   "px": 15,
+   "large": false,
+   "withHalo": 11.23,
+   "backdropOnly": 10.25
   },
   {
    "text": "400",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.65,
-   "backdropOnly": 11.07
+   "withHalo": 11.46,
+   "backdropOnly": 10.25
   },
   {
    "text": "600",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.66,
-   "backdropOnly": 11.07
-  },
-  {
-   "text": "700 m",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.82,
-   "backdropOnly": 3.2
-  },
-  {
-   "text": "200",
-   "px": 10,
-   "large": false,
-   "withHalo": 12.89,
-   "backdropOnly": 11.07
+   "withHalo": 11.47,
+   "backdropOnly": 10.27
   },
   {
    "text": "300",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.95,
-   "backdropOnly": 11.07
+   "withHalo": 11.48,
+   "backdropOnly": 10.25
+  },
+  {
+   "text": "200",
+   "px": 15,
+   "large": false,
+   "withHalo": 11.49,
+   "backdropOnly": 10.25
   },
   {
    "text": "500",
-   "px": 10,
+   "px": 15,
    "large": false,
-   "withHalo": 12.95,
-   "backdropOnly": 11.07
+   "withHalo": 11.62,
+   "backdropOnly": 10.25
   },
   {
-   "text": "Parked \u00b7 Quieter rows",
-   "px": 11,
+   "text": "700m",
+   "px": 15,
    "large": false,
-   "withHalo": 13.75,
-   "backdropOnly": 9.51
+   "withHalo": 11.62,
+   "backdropOnly": 10.28
   },
   {
-   "text": "420 m",
-   "px": 13,
+   "text": "10",
+   "px": 20,
    "large": false,
-   "withHalo": 14.62,
-   "backdropOnly": 6.68
+   "withHalo": 12.48,
+   "backdropOnly": 12.48
+  },
+  {
+   "text": "10",
+   "px": 20,
+   "large": false,
+   "withHalo": 12.48,
+   "backdropOnly": 12.48
+  },
+  {
+   "text": "10",
+   "px": 20,
+   "large": false,
+   "withHalo": 12.48,
+   "backdropOnly": 12.48
+  },
+  {
+   "text": "420m",
+   "px": 18,
+   "large": false,
+   "withHalo": 15.26,
+   "backdropOnly": 6.37
   }
  ]
 }

@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Overpass, Overpass_Mono } from "next/font/google";
+import { VT323 } from "next/font/google";
 import "./globals.css";
 
-// Overpass is an open-source (SIL OFL 1.1) typeface inspired by highway wayfinding
-// signage, which suits the campus-wayfinding and vehicle-instrument UI. Self-hosted by next/font.
-const overpass = Overpass({ subsets: ["latin"], display: "swap", variable: "--font-ui" });
-const overpassMono = Overpass_Mono({ subsets: ["latin"], display: "swap", variable: "--font-num" });
+// VT323 (SIL OFL 1.1): a monospaced pixel terminal face for the arcade-instrument UI.
+// One weight only; weight synthesis is turned off in globals.css. Self-hosted by next/font.
+const vt323 = VT323({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-ui" });
 
 export const metadata: Metadata = {
   title: "Mavrillion",
@@ -23,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${overpass.variable} ${overpassMono.variable}`}>
+    <html lang="en" className={vt323.variable}>
       <body>{children}</body>
     </html>
   );

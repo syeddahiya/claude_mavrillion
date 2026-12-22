@@ -247,6 +247,7 @@ export default function Game() {
         audio={audioState}
         onAudio={setAudio}
         showProgress={inRun}
+        scene={scene}
       />
       <JourneyScale scene={scene} />
       {state.phase === "INTRO" && !devOpen && (
@@ -254,7 +255,7 @@ export default function Game() {
       )}
       {state.phase === "STARTING_ROUND" && state.error && (
         <div className="fixed inset-x-0 top-24 z-10 flex justify-center px-4">
-          <p role="alert" className="halo scrim text-center font-semibold">
+          <p role="alert" className="halo scrim text-center">
             {state.error}{" "}
             <button className="underline" onClick={() => dispatch({ type: "RETRY_LOAD" })}>
               Retry
