@@ -3,6 +3,7 @@
 @theme {
   --font-sans: var(--font-ui), system-ui, sans-serif;
   --font-mono: var(--font-ui), ui-monospace, monospace;
+  --font-reading: var(--font-read), system-ui, sans-serif;
 }
 
 :root {
@@ -170,4 +171,10 @@ canvas {
 
 @media (prefers-reduced-motion: reduce) {
   .shake, .tier-pop, .rise-in, .rise-in-slow, .fade-out, .pip-now, .mav-gold { animation: none !important; }
+}
+
+/* Readable text face for prompts, typed answers and explanations. */
+.read {
+  font-family: var(--font-reading);
+  letter-spacing: 0.005em;
 }

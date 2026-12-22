@@ -8,6 +8,7 @@
  */
 import type postgres from "postgres";
 import type { Sql } from "../db/connect";
+import { recordAnswer } from "./analytics";
 import { EARLY_TOLERANCE_MS, GRACE_MS, MAX_ANSWER_LENGTH, MAX_ATTEMPTS, MAX_SCORE, ROUND_MS } from "./config";
 import { arlingtonDate } from "./day";
 import { normalize, resolveAnswer } from "./normalize";
@@ -257,6 +258,13 @@ export async function answerRound(
 
     const q = run.questions[run.round];
     const m = resolveAnswer(answer, q.answers);
+    recordAnswer({
+      questionId: q.id,
+      round: run.round,
+      raw: answer,
+      outcome: m.kind === "match" ? "accepted" : m.kind === "ambiguous" ? "ambiguous" : "incorrect",
+      answerId: m.kind === "match" ? m.answer.id : undefined,
+    });
     if (m.kind === "match") {
       const a = q.answers.find((x) => x.id === m.answer.id)!;
       return ok({ status: "accepted", ...(await endRound(tx, ctx, run, "accepted", a.id, a.points)) });

@@ -161,14 +161,23 @@ export const SCENERY = {
   entranceSign: -1500,
   /** Pedestrian bridge from Lot 49's north sidewalk over Mitchell St to SEIR. */
   bridge: 805,
-  /** Central Library and the Library Mall, the heart of campus (seen past SEIR). */
-  library: 5300,
+  // Campus landmarks after SEIR and the Life Science Building, roughly west to east
+  // (world x of each building's left edge; ~135 m to ~660 m of the journey).
+  // See docs/3B-GEOGRAPHY.md for the real locations and the adaptations.
+  /** School of Social Work and SMART Hospital, on the health sciences quad beside SEIR. */
+  socialWork: 4733,
+  /** Central Library and the Library Mall, the heart of campus. */
+  library: 7167,
   /** University Center (student union). */
-  universityCenter: 7900,
-  /** Kalpana Chawla Hall, further east along the south edge of campus. */
-  residenceHall: 10600,
+  universityCenter: 9833,
+  /** Nedderman Hall (engineering) with its Hall of Flags atrium. */
+  nedderman: 12067,
+  /** Engineering Research Building. */
+  erb: 14367,
   /** Maverick Activities Center, the campus gym. */
-  activitiesCenter: 14200,
-  /** College Park Center arena, distant, toward Center Street. */
-  arena: 20500,
+  activitiesCenter: 16667,
+  /** Kalpana Chawla Hall, a residence hall. */
+  residenceHall: 19733,
+  /** College Park Center arena: the backdrop for the final, premium parking. */
+  arena: 23167,
 } as const;

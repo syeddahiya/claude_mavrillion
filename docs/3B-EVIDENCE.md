@@ -62,6 +62,16 @@ durations from `lib/scene/motion.ts` are 1.70 s and 3.89 s.
   wrong answer, a real 25 s timeout, a skip, no Next button anywhere, results, answer reveal,
   one persistent canvas, no console errors.
 
+## Refinement pass (UTA environment)
+
+- `npx vitest run`: 69 passed, 5 skipped (database tests that need a live database).
+- `npm run build` (production) succeeds; the client bundle was grep-checked for answer labels.
+- `node scripts/smoke.mjs` against the production server: seven rounds at desktop (wrong answer,
+  real timeout) and mobile (skip); canvas persisted, no console errors, car parked, results
+  response without answer banks.
+- A seven-round run with top-tier answers parks at 700 m in the shaded front row, and the
+  results panel stays clear of the parked car at desktop and mobile sizes.
+
 ## Limitations
 
 - **Art is code-authored**, not hand-painted. It is consistent and sharp but simpler than
@@ -69,11 +79,16 @@ durations from `lib/scene/motion.ts` are 1.70 s and 3.89 s.
 - **No real-device testing.** Performance above is from software rendering. The mobile keyboard
   was simulated with a 390 × 508 viewport, not a real on-screen keyboard.
 - **Low-quality mode is manual** (`?quality=low`); there is no automatic fallback yet.
-- **Stage C not started**: the full landmark sequence beyond the residence hall, more variety in
-  the lot, and polish passes on all seven rounds.
+- **Building likeness is interpreted.** Facades follow public descriptions, not surveys or
+  photographs; College Park Center's exterior in particular is an interpretation.
+- **Answer privacy depends on a private repository.** Players' API responses and the client
+  bundle carry no answer banks, but `data/challenge.ts` is readable by anyone who can read
+  the source repository.
+- **Analytics sink is a no-op** until a database sink is installed in the backend milestone.
 - **No reference screenshots were supplied** (the uploads folder was empty), so the direction
   was set from the written brief only.
-- The 100-point celebration and parking-at-700 screenshots come from the development preview,
-  which drives the scene directly without the game API.
+- Journey screenshots at fixed positions drive the scene directly (`__scene.driveToScore`) from
+  the title screen; the question, Mavrillion reward and final parking at 700 m come from a real
+  seven-round run through the game API.
 - Audio is synthesized at runtime; quality depends on the device's Web Audio implementation.
 - Unchanged from Milestone 2: the signed run token can be replayed within its window (see README).

@@ -44,6 +44,15 @@ conditionals; SceneController API
 - **Answer banks are developer-only.** `/api/run/results` adds `accepted` lists only when the
   `x-mav-dev-key` header matches `MAV_DEV_KEY` (compared as SHA-256 digests in constant time;
   unset or short keys never match). Players get prompts and their own results only.
+- **No answer banks for players, even after a run.** Results carry only the player's own
+  answers, acceptance, points and tier; never the accepted lists, aliases or the rarity of
+  unused answers (`tests/analytics.test.ts`, `scripts/smoke.mjs`). The developer view needs the
+  key above; a fuller authenticated developer interface belongs to the backend milestone.
+- **Anonymous answer analytics hook** (`lib/game/analytics.ts`). The answer route reports each
+  judged answer (question id, round, normalized text, outcome, matched id) to a pluggable sink,
+  with no token, run id, IP or user agent. The default sink keeps nothing; a database sink can be
+  installed later to find frequent accepted and rejected answers. No public route reads it, and
+  a failing sink cannot affect gameplay.
 - **Content stays server-side.** Answers are read from the database by server code only. Pre-completion responses never contain answers.
 
 ## Database

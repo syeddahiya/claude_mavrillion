@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { VT323 } from "next/font/google";
+import { Atkinson_Hyperlegible, VT323 } from "next/font/google";
 import "./globals.css";
 
 // VT323 (SIL OFL 1.1): a monospaced pixel terminal face for the arcade-instrument UI.
 // One weight only; weight synthesis is turned off in globals.css. Self-hosted by next/font.
 const vt323 = VT323({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-ui" });
+// Atkinson Hyperlegible (SIL OFL 1.1): designed for low-vision readability. Used for question
+// prompts, typed answers and longer explanatory text; VT323 stays for the logo, labels and numbers.
+const atkinson = Atkinson_Hyperlegible({ weight: ["400", "700"], subsets: ["latin"], display: "swap", variable: "--font-read" });
 
 export const metadata: Metadata = {
   title: "Mavrillion",
@@ -22,7 +25,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={vt323.variable}>
+    <html lang="en" className={`${vt323.variable} ${atkinson.variable}`}>
       <body>{children}</body>
     </html>
   );

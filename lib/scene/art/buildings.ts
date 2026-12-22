@@ -318,7 +318,18 @@ export function paintLifeScience(scale: number): Landmark {
       g.fillRect(0, base - 2 * u, link, 3);
       g.fillStyle = rgb(H(shade(CONCRETE, 0.95)));
       g.fillRect(link * 0.45, base - 2 * u, 6, 2 * u);
-      brickBlock(g, x0, base - Hh, W, Hh, 5, 21, true);
+      // Buff brick with deep concrete sunshades over each floor, unlike the red-brick halls.
+      brickBlock(g, x0, base - Hh, W, Hh, 5, 21, false, hex("#c9a77f"));
+      const fh = Hh / 5;
+      for (let f = 0; f < 5; f++) {
+        const y = base - Hh + f * fh + fh * 0.18;
+        g.fillStyle = rgb(H(shade(CONCRETE, 1.08)));
+        g.fillRect(x0 - 4, y, W + 8, 4);
+        shadowBand(g, x0, y + 4, W, 7, 0.32);
+      }
+      // Vertical concrete piers at the bay rhythm
+      g.fillStyle = rgb(H(shade(CONCRETE, 1.0)));
+      for (let x = x0; x <= x0 + W; x += W / 8) g.fillRect(x - 3, base - Hh, 6, Hh);
     },
     [0, Hh + 14],
   );
@@ -628,21 +639,16 @@ export function paintActivitiesCenter(scale: number): Landmark {
     (g) => {
       const base = Hh + 40;
       const top = base - Hh;
-      // Solid metal-panel end block (left)
+      // The original 1962 windowless brick gym box (left), kept behind the new glass.
       const endW = 170;
       g.fillStyle = vgrad(g, top - 14, base, [
-        [0, rgb(H(hex("#aeb9c3")))],
-        [1, rgb(H(hex("#7f8c98")))],
+        [0, rgb(H(hex("#b56a4c")))],
+        [1, rgb(H(hex("#8f5038")))],
       ]);
       g.fillRect(0, top - 14, endW, Hh + 14);
-      g.strokeStyle = rgb(H(hex("#8a96a1")), 0.7);
-      g.lineWidth = 0.8;
-      g.beginPath();
-      for (let x = 10; x < endW; x += 14) {
-        g.moveTo(x, top - 14);
-        g.lineTo(x, base);
-      }
-      g.stroke();
+      speckle(g, 0, top - 14, endW, Hh + 14, 900, ["rgba(90,40,30,0.2)", "rgba(230,160,130,0.16)"], 731, [0.8, 2]);
+      g.fillStyle = rgb(H(shade(LIMESTONE, 1.04)));
+      g.fillRect(-2, top - 18, endW + 4, 5);
       // Orange accent stripe and a blue band
       g.fillStyle = rgb(H(hex("#e0782f")));
       g.fillRect(0, top + Hh * 0.38, endW, 5);
@@ -660,7 +666,7 @@ export function paintActivitiesCenter(scale: number): Landmark {
       g.fillStyle = rgb(H(hex("#b6503a")));
       g.fillRect(gx, top + Hh * 0.45, gw, 6);
       // Climbing wall with holds
-      const cwx = gx + 30;
+      const cwx = gx + 140;
       g.fillStyle = rgb(H(hex("#8e9aa6")));
       g.fillRect(cwx, top + 8, 70, Hh - 8);
       const r = rng(71);
@@ -698,11 +704,322 @@ export function paintActivitiesCenter(scale: number): Landmark {
       g.closePath();
       g.fill();
       shadowBand(g, gx, top, gw, 22, 0.35);
-      // Entry canopy
+      // Soaring glass entry prow rising above the roof line
+      const ex = gx + 12;
+      const ew = 96;
+      glass(g, ex, top - 30, ew, Hh + 30, 733, { interior: true });
+      mullions(g, ex, top - 30, ew, Hh + 30, 24, (Hh + 30) / 5, H(ALUMINIUM), 0.9);
+      g.fillStyle = rgb(H(hex("#e7eaec")));
+      g.beginPath();
+      g.moveTo(ex - 10, top - 28);
+      g.lineTo(ex + ew + 14, top - 40);
+      g.lineTo(ex + ew + 14, top - 34);
+      g.lineTo(ex - 10, top - 22);
+      g.closePath();
+      g.fill();
       g.fillStyle = rgb(H(hex("#2f5e8f")));
-      g.fillRect(gx - 26, base - 3.2 * u, 120, 5);
-      steps(g, gx - 10, base, 90, 3);
+      g.fillRect(gx - 26, base - 3.2 * u, 150, 5);
+      steps(g, gx - 10, base, 120, 3);
     },
     [0, Hh + 40],
+  );
+}
+
+/** Soft contact shadow where a building meets the ground (painted under its plinth). */
+export function paintContactShadow(width: number, scale: number): Painted {
+  const h = 12;
+  return paint(width + 60, h, scale, (g) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, "rgba(30,38,56,0.42)");
+    gr.addColorStop(1, "rgba(30,38,56,0)");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.moveTo(10, 0);
+    g.lineTo(width + 50, 0);
+    g.lineTo(width + 60, h);
+    g.lineTo(0, h);
+    g.closePath();
+    g.fill();
+  }, [30, 0]);
+}
+
+/** Planters with low shrubs and flowers along a terrace or plaza edge. */
+function planters(g: Ctx, x: number, y: number, w: number, seed: number) {
+  const r = rng(seed);
+  g.fillStyle = rgb(H(shade(CONCRETE, 0.92)));
+  g.fillRect(x, y - 4, w, 4);
+  for (let i = 0; i < w / 7; i++) {
+    const px = x + 3 + r() * (w - 6);
+    g.fillStyle = rgb(H(mix(hex("#3f6b3a"), hex("#7da04a"), r())));
+    g.beginPath();
+    g.arc(px, y - 5 - r() * 2, 3 + r() * 2.5, 0, Math.PI * 2);
+    g.fill();
+    if (r() < 0.25) {
+      g.fillStyle = rgb(H(hex(["#e8a23a", "#d9728f", "#f2e6b0"][Math.floor(r() * 3)])));
+      g.beginPath();
+      g.arc(px + 1, y - 8, 1.3, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+}
+
+/**
+ * School of Social Work and SMART Hospital building (opened 2023, health
+ * sciences quad beside SEIR and the Life Science Building). Sourced: an
+ * elevated corner over a breezeway into the quad, a porous ground floor with
+ * plazas, landscaped upper terraces, fritted glass and shading devices.
+ * Interpreted: pale precast panels, ribbon glazing with vertical fins.
+ */
+export function paintSocialWorkSmart(scale: number): Landmark {
+  const u = unitsPerMetreAt(P.landmarks);
+  const W = 680;
+  const Hh = 19 * u;
+  const PANEL = hex("#ece6da");
+  return paint(
+    W + 20,
+    Hh + 24,
+    scale,
+    (g) => {
+      const base = Hh + 24;
+      const top = base - Hh;
+      const fl = Hh / 4;
+      const mainW = 430;
+      // Main four-storey bar: pale panels with fritted ribbon windows and slim fins.
+      g.fillStyle = vgrad(g, top, base, [
+        [0, rgb(H(shade(PANEL, 1.04)))],
+        [1, rgb(H(shade(PANEL, 0.9)))],
+      ]);
+      g.fillRect(0, top, mainW, Hh);
+      for (let f = 0; f < 4; f++) {
+        const wy = top + f * fl + fl * 0.22;
+        glass(g, 8, wy, mainW - 16, fl * 0.58, 800 + f);
+        // ceramic frit dots on the upper glass
+        g.fillStyle = "rgba(255,255,255,0.18)";
+        for (let x = 10; x < mainW - 10; x += 4) g.fillRect(x, wy + 1, 1.4, fl * 0.16);
+        g.fillStyle = rgb(H(shade(PANEL, 1.08)));
+        for (let x = 8; x < mainW - 8; x += 18) g.fillRect(x, wy, 2.2, fl * 0.58);
+        shadowBand(g, 8, wy, mainW - 16, 4, 0.3);
+      }
+      // Elevated corner volume over a breezeway (right).
+      const cx = mainW;
+      const cw = W - mainW;
+      const lift = fl * 1.2;
+      g.fillStyle = vgrad(g, top - 10, base - lift, [
+        [0, rgb(H(hex("#c9d7df")))],
+        [1, rgb(H(hex("#9fb5c3")))],
+      ]);
+      g.fillRect(cx, top - 10, cw, Hh + 10 - lift);
+      glass(g, cx + 6, top - 4, cw - 12, Hh - lift - 2, 820, { tint: hex("#8fb6c9") });
+      mullions(g, cx + 6, top - 4, cw - 12, Hh - lift - 2, 22, (Hh - lift) / 3, H(ALUMINIUM), 0.8);
+      // Horizontal sunshades
+      g.fillStyle = rgb(H(shade(ALUMINIUM, 1.1)));
+      for (let f = 0; f < 3; f++) g.fillRect(cx - 4, top - 4 + f * ((Hh - lift) / 3), cw + 8, 3);
+      // Breezeway: open ground floor showing the quad beyond, with columns.
+      g.fillStyle = rgb(H(hex("#6d8f5a")));
+      g.fillRect(cx, base - lift, cw, lift);
+      g.fillStyle = rgb(H(hex("#9fbf7a")));
+      g.fillRect(cx, base - lift * 0.35, cw, lift * 0.35);
+      shadowBand(g, cx, base - lift, cw, lift * 0.6, 0.45);
+      g.fillStyle = rgb(H(shade(CONCRETE, 1.02)));
+      for (const px of [cx + 20, cx + cw * 0.5, cx + cw - 24]) g.fillRect(px, base - lift, 6, lift);
+      people(g, cx + 10, base - 2, cw - 20, fl, 821);
+      // Landscaped terrace on the main bar's roof and a plaza at the base.
+      planters(g, 10, top, mainW - 20, 822);
+      planters(g, 20, base, mainW - 40, 823);
+      g.fillStyle = rgb(H(shade(CONCRETE, 1.04)));
+      g.fillRect(-4, base - 3, W + 12, 3);
+    },
+    [0, Hh + 24],
+  );
+}
+
+/**
+ * Nedderman Hall (engineering, 1988). Sourced: seven floors including a
+ * basement and a tall interior Hall of Flags with suspended banners.
+ * Interpreted: dark red brick with limestone banding, stepped top corners and
+ * a full-height glazed atrium with a gabled roof showing the hanging banners.
+ */
+export function paintNedderman(scale: number): Landmark {
+  const u = unitsPerMetreAt(P.landmarks);
+  const W = 640;
+  const Hh = 25 * u;
+  const DARK_BRICK = hex("#8e4634");
+  return paint(
+    W + 20,
+    Hh + 46,
+    scale,
+    (g) => {
+      const base = Hh + 46;
+      const top = base - Hh;
+      const atriumW = 150;
+      const ax = (W - atriumW) / 2;
+      const wing = ax;
+      // Wings with stepped top corners
+      for (const x of [0, ax + atriumW]) {
+        brickBlock(g, x, top + 18, wing, Hh - 18, 6, 900 + x, true, DARK_BRICK);
+        const inner = x === 0 ? wing - 120 : x;
+        brickBlock(g, inner, top, 120, 18, 1, 905 + x, false, DARK_BRICK);
+      }
+      // Limestone base course
+      limestone(g, 0, base - 3.4 * u, W, 3.4 * u, 910, 5);
+      // Atrium: tall glass with a gabled top and banners inside.
+      const atTop = top - 10;
+      glass(g, ax, atTop, atriumW, Hh + 10, 911, { interior: true });
+      const r = rng(912);
+      for (let i = 0; i < 9; i++) {
+        const bx = ax + 12 + i * ((atriumW - 24) / 8);
+        g.fillStyle = rgb(H(hex(i % 2 ? "#2f5e8f" : "#e0782f")), 0.85);
+        g.fillRect(bx - 3, atTop + 14 + r() * 10, 6, 26 + r() * 10);
+      }
+      mullions(g, ax, atTop, atriumW, Hh + 10, 25, (Hh + 10) / 6, H(ALUMINIUM), 0.8);
+      g.fillStyle = rgb(H(shade(ALUMINIUM, 1.08)));
+      g.beginPath();
+      g.moveTo(ax - 6, atTop + 2);
+      g.lineTo(ax + atriumW / 2, atTop - 34);
+      g.lineTo(ax + atriumW + 6, atTop + 2);
+      g.lineTo(ax + atriumW + 6, atTop + 6);
+      g.lineTo(ax + atriumW / 2, atTop - 28);
+      g.lineTo(ax - 6, atTop + 6);
+      g.closePath();
+      g.fill();
+      glass(g, ax + 10, atTop - 22, atriumW - 20, 22, 913);
+      people(g, ax + 6, base - 2, atriumW - 12, Hh / 6, 914);
+      steps(g, ax - 10, base, atriumW + 20, 4);
+    },
+    [0, Hh + 46],
+  );
+}
+
+/**
+ * Engineering Research Building (2011, LEED Gold). Sourced: red brick,
+ * limestone, glass and steel reinterpreting campus materials; outdoor spaces;
+ * shading devices. Interpreted: a brick lab wing with tall window slots on a
+ * limestone base, and a taller glass corner tower with steel sunshade louvres.
+ */
+export function paintERB(scale: number): Landmark {
+  const u = unitsPerMetreAt(P.landmarks);
+  const W = 640;
+  const Hh = 22 * u;
+  const towerH = 27 * u;
+  return paint(
+    W + 24,
+    towerH + 30,
+    scale,
+    (g) => {
+      const base = towerH + 30;
+      const wingW = 400;
+      const top = base - Hh;
+      // Brick wing: tall vertical window slots
+      g.fillStyle = vgrad(g, top, base, [
+        [0, rgb(H(shade(BRICK, 1.04)))],
+        [1, rgb(H(shade(BRICK, 0.88)))],
+      ]);
+      g.fillRect(0, top, wingW, Hh);
+      speckle(g, 0, top, wingW, Hh, Math.round((wingW * Hh) / 18), ["rgba(90,40,30,0.18)", "rgba(220,150,120,0.14)"], 930, [0.8, 2]);
+      for (let i = 0; i < 12; i++) {
+        const x = 16 + i * ((wingW - 32) / 12);
+        glass(g, x, top + 12, 12, Hh - 4.4 * u - 18, 931 + i);
+        g.fillStyle = rgb(H(shade(LIMESTONE, 1.04)));
+        g.fillRect(x - 2, top + 8, 16, 4);
+      }
+      limestone(g, 0, base - 4.4 * u, wingW, 4.4 * u, 940, 5);
+      glass(g, 20, base - 3.6 * u, wingW - 40, 2.6 * u, 941, { interior: true });
+      g.fillStyle = rgb(H(shade(LIMESTONE, 1.08)));
+      g.fillRect(-3, top - 6, wingW + 6, 6);
+      // Glass and steel corner tower with a curved end
+      const tx = wingW;
+      const tw = W - wingW;
+      const tt = base - towerH;
+      g.save();
+      g.beginPath();
+      g.moveTo(tx, base);
+      g.lineTo(tx, tt);
+      g.lineTo(tx + tw - 40, tt);
+      g.quadraticCurveTo(tx + tw, tt, tx + tw, tt + 40);
+      g.lineTo(tx + tw, base);
+      g.closePath();
+      g.clip();
+      glass(g, tx, tt, tw, towerH, 950);
+      g.restore();
+      mullions(g, tx, tt, tw - 20, towerH, 24, towerH / 6, H(ALUMINIUM), 0.8);
+      g.fillStyle = rgb(H(hex("#8b949c")));
+      for (let f = 1; f < 6; f++) g.fillRect(tx - 6, tt + (towerH / 6) * f - 2, tw + 2, 3);
+      // Steel frame cap
+      g.fillStyle = rgb(H(hex("#6e7882")));
+      g.fillRect(tx - 4, tt - 8, tw - 30, 6);
+      people(g, tx + 6, base - 2, tw - 20, towerH / 6, 951);
+      planters(g, wingW - 140, base, 120, 952);
+    },
+    [0, towerH + 30],
+  );
+}
+
+/**
+ * College Park Center (arena, 2012, HKS; east end of campus on Center St).
+ * Interpreted: a brick and limestone podium, a tall glass entry front and a
+ * broad curved standing-seam metal roof with a blue light band below its edge.
+ */
+export function paintCollegeParkCenter(scale: number): Landmark {
+  const u = unitsPerMetreAt(P.landmarks);
+  const W = 980;
+  const Hh = 21 * u;
+  return paint(
+    W + 40,
+    Hh + 80,
+    scale,
+    (g) => {
+      const base = Hh + 80;
+      const top = base - Hh;
+      // Podium
+      brickBlock(g, 0, base - 7 * u, W, 7 * u, 2, 960, true, hex("#a5583e"));
+      limestone(g, 0, base - 2.4 * u, W, 2.4 * u, 961, 5);
+      // Glass entry front (centre) and solid wings
+      const gx = W * 0.3;
+      const gw = W * 0.4;
+      g.fillStyle = vgrad(g, top, base - 7 * u, [
+        [0, rgb(H(hex("#cfd6dc")))],
+        [1, rgb(H(hex("#a9b3bc")))],
+      ]);
+      g.fillRect(20, top + 10, W - 40, Hh - 7 * u - 10);
+      glass(g, gx, top - 6, gw, Hh - 2.4 * u + 6, 962, { interior: true });
+      mullions(g, gx, top - 6, gw, Hh - 2.4 * u + 6, 22, (Hh - 2.4 * u) / 4, H(ALUMINIUM), 0.9);
+      people(g, gx + 8, base - 2.4 * u - 2, gw - 16, Hh / 4, 963);
+      // Curved metal roof with standing seams
+      const rt = top - 50;
+      g.fillStyle = vgrad(g, rt, top + 6, [
+        [0, rgb(H(hex("#eef1f3")))],
+        [1, rgb(H(hex("#b9c2ca")))],
+      ]);
+      g.beginPath();
+      g.moveTo(-14, top + 8);
+      g.quadraticCurveTo(W / 2, rt - 40, W + 14, top + 8);
+      g.lineTo(W + 14, top + 16);
+      g.quadraticCurveTo(W / 2, rt - 26, -14, top + 16);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = rgb(H(hex("#9aa5af")), 0.6);
+      g.lineWidth = 0.8;
+      for (let i = 1; i < 40; i++) {
+        const t = i / 40;
+        const x = -14 + t * (W + 28);
+        const y = (1 - t) * (1 - t) * (top + 8) + 2 * (1 - t) * t * (rt - 40) + t * t * (top + 8);
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x, y + 8);
+        g.stroke();
+      }
+      // Blue light band under the roof edge
+      g.strokeStyle = rgb(H(hex("#3b8fe0")));
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(-6, top + 19);
+      g.quadraticCurveTo(W / 2, rt - 20, W + 6, top + 19);
+      g.stroke();
+      // Plaza
+      steps(g, gx - 20, base, gw + 40, 4);
+      planters(g, 30, base, gx - 80, 964);
+      planters(g, gx + gw + 50, base, W - gx - gw - 80, 965);
+    },
+    [0, Hh + 80],
   );
 }
