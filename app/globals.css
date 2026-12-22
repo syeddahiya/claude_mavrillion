@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-mono: var(--font-ui), ui-monospace, monospace;
+}
+
+:root {
+  --ink: #fffdf6;
+  --ink-soft: #f2ecdf;
+  /* Text treatment: a dense dark halo hugging each glyph (stacked blurs build a ~3 px
+     solid band), plus a soft wider shadow. Per WCAG's halo rule the halo is the text's
+     background, so light text stays above 4.5:1 over bright sky, limestone and concrete
+     without a screen-wide overlay. */
+  --halo-c: 7, 17, 36;
+  --halo: 0 0 1px rgb(var(--halo-c)), 0 0 2px rgb(var(--halo-c)), 0 0 2px rgb(var(--halo-c)), 0 0 3px rgb(var(--halo-c)),
+    0 1px 4px rgba(var(--halo-c), 0.9), 0 0 12px rgba(var(--halo-c), 0.55);
+  --accent: #ffbf5a;
+  --hud-cyan: #7fe3f0;
+  --hud-gold: #ffbf5a;
+  --uta-blue: #2c5d9b;
+  --t-common: #dfe6ea;
+  --t-familiar: #a6e394;
+  --t-uncommon: #7fd8ef;
+  --t-rare: #a4adff;
+  --t-exceptional: #dba1ff;
+  --t-mavrillion: #ffd25e;
+}
+
 html,
 body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #6ec6ff;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  background: #86b4dc;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  /* The pixel face has one weight: never fake bold or italic. */
+  font-synthesis: none;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 canvas {
   display: block;
-  image-rendering: pixelated;
 }
 
+.halo {
+  text-shadow: var(--halo);
+}
+.halo-strong {
+  text-shadow: 0 0 1px rgb(var(--halo-c)), 0 0 2px rgb(var(--halo-c)), 0 0 3px rgb(var(--halo-c)), 0 0 4px rgb(var(--halo-c)),
+    0 2px 5px rgba(var(--halo-c), 0.9), 0 0 20px rgba(var(--halo-c), 0.6);
+}
+
+/* Localised scrim: a soft elliptical darkening only behind a block of text. */
+.scrim {
+  position: relative;
+  isolation: isolate;
+}
+.scrim::before {
+  content: "";
+  position: absolute;
+  inset: -28px -48px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(10, 26, 50, 0.58) 0%, rgba(10, 26, 50, 0.38) 45%, rgba(10, 26, 50, 0) 72%);
+  pointer-events: none;
+}
+
+/* Small-label backing: a compact translucent plate for 10–12 px labels that can sit over
+   bright sky or concrete. Measured to keep #fffdf6 text above 4.5:1 over white. */
+.plate {
+  background: rgba(7, 17, 36, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* Instrument readouts (DISTANCE / SCORE): spaced label over a large number. */
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px clamp(9px, 2.4vw, 14px) 8px;
+  background: rgba(7, 17, 36, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(127, 227, 240, 0.18);
+}
+.hud-label {
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+@media (max-width: 480px) {
+  .hud-label { font-size: 13px; letter-spacing: 0.2em; }
+}
+.hud-value {
+  font-size: clamp(28px, 7vw, 38px);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--halo);
+}
+/* Spaced terminal lettering used for labels, taglines and buttons. */
+.spaced {
+  letter-spacing: 0.22em;
+}
+.tier-glow {
+  text-shadow: 0 0 1px rgb(var(--halo-c)), 0 0 3px rgb(var(--halo-c)), 0 0 4px rgb(var(--halo-c)), 0 0 18px currentColor, 0 0 34px currentColor;
+}
+
+.glass-field {
+  background: rgba(12, 28, 52, 0.46);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  backdrop-filter: blur(8px) saturate(1.1);
+  border: 1.5px solid rgba(255, 253, 246, 0.78);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  75% { transform: translateX(6px); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
 }
-.shake { animation: shake 0.25s; }
+@keyframes tier-pop {
+  0% { opacity: 0; transform: scale(0.82); letter-spacing: 0.5em; filter: blur(4px); }
+  60% { opacity: 1; transform: scale(1.04); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); letter-spacing: 0.14em; }
+}
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+@keyframes pip-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 191, 90, 0.7); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 191, 90, 0); }
+}
+.rise-in { animation: rise-in 0.18s ease-out both; }
+.rise-in-slow { animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fade-out { animation: fade-out 0.3s ease-in both; }
+.shake { animation: shake 0.32s; }
+.tier-pop { animation: tier-pop 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.1) both; }
+.pip-now { animation: pip-pulse 1.6s infinite; }
+.mav-gold {
+  background: linear-gradient(90deg, #ffd25e, #fff2bd, #ffb347, #ffd25e);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.2s linear infinite;
+  filter: drop-shadow(0 1px 1px rgba(60, 30, 0, 0.9)) drop-shadow(0 0 14px rgba(255, 190, 80, 0.55));
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .shake { animation: none; }
+  .shake, .tier-pop, .rise-in, .rise-in-slow, .fade-out, .pip-now, .mav-gold { animation: none !important; }
 }

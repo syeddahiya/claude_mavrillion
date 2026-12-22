@@ -32,10 +32,12 @@ conditionals; SceneController API
   plus the VALIDATING state prevent duplicate submissions.
 - **Pixi lifecycle.** `createScene(host, signal)` destroys itself if aborted during `await app.init`
   (React Strict Mode), the ticker callback is removed on destroy, and frame time is clamped to 100 ms.
-- **World.** `lib/scene/world.ts` is pure: finite route (700 pts = world x 2800), slots with
-  position/size/orientation/occupancy, deterministic hash occupancy (crowded start, open end, every
-  6th slot always free, last slots always free). Final slot = nearest free slot at or ahead of the
-  earned x; fallback = synthetic free overflow bay. The car (36 px) is centred in a 44 px stall.
+- **World.** `lib/scene/world.ts` is pure: 0–700 points map to 0–700 game metres, 35 world
+  units per metre (route 24,500 units). Stalls are 105 units apart with position, width, kind
+  (standard or island), occupancy and shade. Occupancy is a deterministic hash: crowded at the
+  entrance, open near the end, every 7th stall always free, islands never occupied. Final stall =
+  first free standard stall at or ahead of the earned x plus a minimum turn lead; fallback = a
+  synthetic free overflow bay.
 - **Content stays server-side.** `data/challenge.ts` is `server-only`; the production bundle was
   grep-checked for answer text. Pre-completion responses never contain answers.
 
@@ -44,3 +46,32 @@ conditionals; SceneController API
 trim/lowercase/strip punctuation and diacritics/drop leading article > canonical + aliases >
 bounded fuzzy (none under 5 chars, 1 edit to 8, else 2; same first letter and identical digits
 required) > ambiguous or unmatched results are rejected. Network failures are separate from "incorrect".
+
+## Presentation layer (Milestone 3B)
+
+```
+components/Game.tsx  reducer + effects (timeline: reveal hold, drive, settle, auto-continue)
+  ├─ overlays/  Title, Question, Reveal, Results, DevPreview (dev builds only)
+  ├─ ui/        Hud, JourneyScale (DOM updated from scene.onTravel, not React state), AudioToggles
+  └─ PixiScene  mounts lib/scene/scene.ts once
+lib/scene/
+  projection.ts  one projection: world band, units per metre, parallax factors, sun
+  world.ts       pure stall model and score → distance mapping
+  motion.ts      pure drive timing, easing, camera, parking manoeuvre (unit tested)
+  scene.ts       SceneController: driveToScore, parkForScore, celebrate, shake, setMode, onTravel
+  mascotRig.ts   horse rig and poses
+  art/*          Canvas 2D painters baked into textures (no image files)
+lib/audio/audio.ts  Web Audio manager: synthesized music, ambience, SFX, mute prefs
+```
+
+- **The presentation never computes scores.** The scene receives the server's cumulative
+  score and turns it into distance; tiers only select feedback.
+- **No answer time is spent on animation.** The server starts a round's clock when the round is
+  served, and the client asks for the next round only after the reveal, drive and settle finish.
+- **Frame-rate independent.** All motion uses the ticker's delta time (clamped to 100 ms) and
+  exponential smoothing with `1 − e^(−k·dt)`.
+- **Quality.** High quality (default) adds the pond displacement filter and more particles;
+  `?quality=low` selects the fallback. There is no automatic switch yet. The `?dev` panel shows
+  live FPS and p95 frame time for measuring on real devices.
+- **Bake scale.** Textures are painted at a quantized resolution for the current screen and re-baked
+  after a debounced resize.

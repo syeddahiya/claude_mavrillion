@@ -1,13 +1,14 @@
 // Browser smoke test: node scripts/smoke.mjs [baseUrl]
 // Plays all seven rounds at desktop and mobile sizes; checks the canvas stays mounted
-// (same element, exactly one) and there are no console errors.
+// (same element, exactly one), rounds advance with no Next button, the car parks,
+// results appear over the scene, and there are no console errors.
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const base = process.argv[2] ?? "http://localhost:3100";
 const answers = ["Texas Hall", "Cooper Street", "arlington state colege", "College of Engineering", "Golf", "Arbor Oaks", "Lot 55"];
-// round 1 first tries a wrong answer; round 3 (desktop only) times out for real.
+// round 1 first tries a wrong answer; round 3 (desktop only) times out for real; round 5 is skipped on mobile.
 const sizes = [
   { name: "desktop", width: 1280, height: 720, timeout: true },
   { name: "mobile", width: 390, height: 844, mobile: true, timeout: false },
@@ -15,7 +16,7 @@ const sizes = [
 
 let failed = false;
 for (const size of sizes) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   const ctx = await browser.newContext({
     viewport: { width: size.width, height: size.height },
     isMobile: !!size.mobile,
@@ -31,42 +32,43 @@ for (const size of sizes) {
   await page.evaluate(() => (document.querySelector("canvas").dataset.marker = "same"));
   const canvasOk = async () =>
     page.evaluate(() => document.querySelectorAll("canvas").length === 1 && document.querySelector("canvas").dataset.marker === "same");
-  const shot = (n) => page.screenshot({ path: `docs/screens/${size.name}-${n}.png` });
 
-  await shot("1-intro");
-  await page.getByRole("button", { name: /start development challenge/i }).click();
+  await page.getByRole("button", { name: /^play$/i }).click();
   const input = page.getByLabel("Your answer");
   const log = [];
   for (let round = 0; round < 7; round++) {
-    await input.waitFor();
+    await input.waitFor({ timeout: 30_000 });
+    await page.getByRole("region", { name: "Question" }).filter({ hasText: `Round ${round + 1} of 7` }).waitFor();
     if (round === 0) {
-      await input.fill("Zzzz"); // wrong
+      await input.fill("Zzzz");
       await input.press("Enter");
       await page.getByText("Not recognized").waitFor();
-      await shot("2-wrong");
     }
     if (round === 2 && size.timeout) {
       await page.getByText("Time's up").first().waitFor({ timeout: 32_000 });
+    } else if (round === 4 && size.mobile) {
+      await page.getByRole("button", { name: /skip/i }).click();
     } else {
       await input.fill(answers[round]);
       await input.press("Enter");
     }
-    const next = page.getByRole("button", { name: /next question|park the car/i });
-    await next.waitFor();
-    await page.waitForFunction(() => !document.body.innerText.includes("Driving"), null, { timeout: 15_000 });
-    if (round === 1) await shot("3-reveal");
-    log.push(await page.locator('[aria-label="Answer result"]').innerText());
-    await next.click();
+    const result = page.getByRole("region", { name: "Answer result" });
+    await result.waitFor({ timeout: 10_000 });
+    log.push((await result.innerText()).replace(/\n/g, " | "));
+    // No Next button: the game advances by itself once the car stops.
+    if (await page.getByRole("button", { name: /next question|park the car/i }).count()) throw new Error("Next button present");
+    await result.waitFor({ state: "detached", timeout: 20_000 });
   }
-  await page.getByRole("region", { name: "Results" }).waitFor({ timeout: 15_000 });
-  await page.getByText("Accepted answers").first().waitFor({ timeout: 5_000 });
-  await shot("4-results");
+  await page.getByRole("region", { name: "Results" }).waitFor({ timeout: 30_000 });
+  await page.getByRole("button", { name: /see answers/i }).click();
+  await page.locator("details summary").first().click();
+  await page.getByText(/Accepted answers \(\d+\)/).first().waitFor({ timeout: 10_000 });
   const text = await page.getByRole("region", { name: "Results" }).innerText();
-  const parked = await page.evaluate(() => document.getElementById("scene-host").dataset.parkedSlot);
+  const host = await page.evaluate(() => ({ ...document.getElementById("scene-host").dataset }));
   console.log(`\n== ${size.name} ==`);
-  console.log(log.map((l) => l.replace(/\n/g, " | ")).join("\n"));
-  console.log(text.split("\n").slice(0, 4).join(" / "), "| parked slot:", parked);
-  const ok = (await canvasOk()) && errors.length === 0 && parked !== undefined;
+  console.log(log.join("\n"));
+  console.log(text.split("\n").slice(0, 4).join(" / "), "| parked slot:", host.parkedSlot, "| metres:", host.metres);
+  const ok = (await canvasOk()) && errors.length === 0 && host.parkedSlot !== undefined;
   console.log("canvas persisted:", await canvasOk(), "| console errors:", errors.length, errors);
   if (!ok) failed = true;
   await browser.close();
